@@ -2,7 +2,7 @@
 
 I’m Pradeep Balaji. This is my CV bot: ask about a system I built, a team I led, or a role I held. It answers in my voice using my CV and work notes, and shows the source so you can check what it says. It can’t look up current facts, remember a previous question or act on my behalf.
 
-**Check the sources, not just the wording.** The [20 current acceptance questions](evaluation/dataset.json) are public examples of what this bot should answer, not a blind test. In the [historical held-out evaluation](evaluation/results/M11.md), both retrieval modes passed **2/20** automated checks. Some answers quoted the wrong job accurately. Those results describe the earlier prompt and corpus, not the current bot or its acceptance score.
+The [saved full-context run](evaluation/results/acceptance/full/acceptance-20261205T132041.488497657Z-f54c47b0de8c.json) passed automated checks on all [20 published questions](evaluation/dataset.json). These questions guided development; the score does not measure accuracy on unseen questions. The [earlier held-out evaluation](evaluation/results/M11.md) used different questions and an earlier version of the bot.
 
 ## Run my CV bot locally
 
@@ -23,10 +23,10 @@ Open [127.0.0.1:8080](http://127.0.0.1:8080/). You can type while the model star
 ```sh
 curl -sS http://127.0.0.1:8080/health
 curl -sS http://127.0.0.1:8080/api/v1/ask \
-  -H 'Content-Type: application/json' -d '{"question":"What is your name?"}'
+  -H 'Content-Type: application/json' -d '{"question":"Hi, tell me about yourself"}'
 ```
 
-Ask “What’s your highest education qualification?” for the highest documented degree in my CV, with its exact source. For generated replies the bot also checks whether the selected quotes answer the question. If evidence is insufficient, it offers a WhatsApp link with your question prefilled. Opening the link shares the question with WhatsApp; the bot does not send a message for you. The browser keeps no transcript or session cookie.
+The introduction above gives my name and professional background in my own voice, with a source you can inspect. A greeting doesn’t change what the evidence supports: “Hi, tell me about your salary” still gets an insufficient-evidence reply. In the chat, that reply includes an optional WhatsApp link with your question prefilled. Opening it shares the question with WhatsApp; the bot does not send a message for you. The browser keeps no transcript or session cookie.
 
 `make setup` fetches about **1.04 GB of weights** (731 MB LFM2.5 + 310 MB EmbeddingGemma), plus the native archive, Go dependencies and notices. First-run transfer time depends on the connection. Setup checks hashes on reuse; inference requires neither a network connection nor an API key. [The lockfile](models.lock.json) pins revisions, hashes and licenses, including Liquid’s commercial-use restriction. Runtime Make targets apply command-line assignments ahead of `.env`, which overrides the shell; direct Go commands use only the process environment. Defaults are two CPU threads and `RETRIEVAL_MODE=full`; six threads reproduce the benchmark settings.
 
