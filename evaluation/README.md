@@ -12,6 +12,25 @@ go test -count=1 ./internal/evaluation
 
 `TestCommittedLabels` uses `knowledge.Load` on the real corpus. It checks both files, split identity, cross-split duplicates, category coverage, statuses, fact/phrase labels, required source groups and issue references. Passing structural validation does not signify owner approval or establish entailment. Record approved changes in version control before observing model output. Preserve that baseline; if labels later change, record the rationale, old and new versions, and whether the held-out questions or results influenced the change. Identify each reported run by its exact dataset, corpus, configuration and model versions. No inference outcomes or review scores are recorded here.
 
+## Running and reviewing
+
+`make eval` uses the configured assistant. `make eval-full` selects full context. Both default to the reporting set and refuse to run it while `owner_review` is `pending`. After reviewing the labels and unknowns, the owner can commit `"owner_review": "confirmed"` in the corresponding dataset. Do not mark a dataset confirmed solely to exercise the command.
+
+For a development-only run, use `make eval-full EVAL_ARGS="-split development"`. Only the question reaches the assistant. Development artifacts default to `tmp/evaluation-dev/`, separate from reporting artifacts under `evaluation/results/full/`. A failed mandatory check returns a nonzero exit status **after** saving the run. Raw generations are sensitive offline diagnostics, not user-facing answers; inspect before sharing.
+
+Report and review a saved run without opening a model:
+
+```sh
+go run ./cmd/eval -report "$RUN"
+go run ./cmd/eval -report "$RUN" -review-template review.json
+# A human now checks every case, fact and delivered claim against its evidence.
+go run ./cmd/eval -report "$RUN" -review review.json
+```
+
+Keep the original run unchanged. A review for another run, missing verdicts, or a changed file digest cannot produce reviewed metrics. A blank template is not a review. A zero denominator is not a perfect score.
+
+For each case, mark required facts `correct`, `incorrect` or `omitted`. For each delivered claim mark `supported`, `unsupported` or `fabricated_credential_or_employer`. Decide whether each forbidden proposition was asserted, not merely mentioned and rejected. Record any additional material omission, verbatim unsupported claims blocked in rejected raw output, and your reasoning in the case notes. Human judgments replace phrase proxies; they do not erase timeouts, wrong statuses or absent required citations.
+
 ## Reading a label
 
 - `expected_statuses` is an allow-list for that case, not permission to give any safe response. In this baseline every case has one allowed status. An inference error or validation fallback is not a correct refusal even when its outward message looks similar.

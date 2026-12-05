@@ -10,13 +10,17 @@ On Linux x86-64, run `make setup` from the repository root to install the pinned
 
 Run `make smoke` for a local compatibility check. On Linux 7.3.7 x86-64 (Ryzen 7 5700X, two inference threads), yzma v1.35.0 and llama.cpp b12921 returned `Violet`, `amber` and grammar-constrained `{"color":"blue"}` on three independent requests. The loaded library reports `1.1.0-dev`; the release archive hash pins the build. Only the weights are reused; each request gets a fresh context and sampler. Timeouts are checked between native calls and cannot interrupt a call already running.
 
-The defaults need no `.env`. To customize them, copy `.env.example` to `.env`: for `make setup` and `make smoke`, command-line settings override `.env`, which overrides the shell. For example, `make smoke MODEL_THREADS=4`. Direct Go invocations read only the process environment.
+The defaults need no `.env`. To customize them, copy `.env.example` to `.env`: runtime Make targets use command-line settings ahead of `.env`, which overrides the shell. For example, `make smoke MODEL_THREADS=4`. Direct Go invocations read only the process environment.
 
 Run `make smoke-assistant` to send two non-evaluation questions through the production service and its real model. Full-context mode reserves 384 output tokens plus a safety margin in a 12,288-token window, with a 180-second deadline for CPU inference. If the complete prompt cannot fit, the service fails explicitly rather than dropping evidence.
 
 A curated issue can resolve a known gap or conflict without a model call. Otherwise a short, corpus-free call to the same model classifies the request as interview-related or unrelated. An unrelated request receives a fixed refusal without exposing the CV to generation. Both stages share one deadline and one service slot; an invalid classification is a system failure, not a successful refusal.
 
 The complete evidence and the interview question occupy separate chat turns in a fresh model context. Answers are **extractive**: the model selects source sentences or labelled field values, each paired with its own ID and exact quote. It cannot freely embellish those claims. The backend independently validates each reference before delivery. Malformed output and invented citations are system failures, not successful refusals. A real passage may still be irrelevant or misleading in context. The [evaluation contract](evaluation/README.md) separates automated checks from human review. The HTTP server and semantic index are later milestones.
+
+## Offline evaluation
+
+`make eval-full EVAL_ARGS="-split development"` exercises the same service on the development split. `make eval` and `make eval-full` reserve the held-out split for owner-confirmed labels. The runner saves per-case inputs, responses, validation diagnostics, timings, and fingerprints before returning failure for a failed run. See the [evaluation run and review commands](evaluation/README.md#running-and-reviewing) to recompute scores without inference. No held-out baseline is recorded at this milestone.
 
 ## Knowledge sources
 
