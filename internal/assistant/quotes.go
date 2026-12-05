@@ -23,11 +23,7 @@ func groundedGrammar(chunks []knowledge.Chunk) string {
 			for line = strings.TrimSpace(line); line != ""; {
 				n := excerptEnd(line)
 				excerpt := line[:n]
-				text := strings.TrimPrefix(excerpt, "- ")
-				if key, value, ok := strings.Cut(text, ": "); ok && len(key) <= 32 && strings.TrimSpace(value) != "" {
-					text = value
-				}
-				claim := Claim{Text: text, Evidence: []Reference{{ID: chunk.ID, Quote: excerpt}}}
+				claim := Claim{Text: extractText(excerpt), Evidence: []Reference{{ID: chunk.ID, Quote: excerpt}}}
 				encoded, _ := json.Marshal(claim) // string-only record
 				if !first {
 					b.WriteString(" | ")
@@ -40,6 +36,15 @@ func groundedGrammar(chunks []knowledge.Chunk) string {
 	}
 	b.WriteByte('\n')
 	return b.String()
+}
+
+// The wire text is an extract, not a second independently generated claim.
+func extractText(excerpt string) string {
+	text := strings.TrimPrefix(excerpt, "- ")
+	if key, value, ok := strings.Cut(text, ": "); ok && len(key) <= 32 && strings.TrimSpace(value) != "" {
+		return value
+	}
+	return text
 }
 
 // Prefer one sentence, then a whole-word boundary; cap even an unbroken word.

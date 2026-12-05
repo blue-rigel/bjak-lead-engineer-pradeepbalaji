@@ -38,16 +38,16 @@ func rejected(t *testing.T, raw string, supplied []knowledge.Chunk) Validation {
 
 func TestValidatedClaimsUseTrustedPassages(t *testing.T) {
 	supplied := testPassages()
-	raw := ` {"claims":[{"evidence":[{"quote":"error messages","id":"beta"},{"quote":"Tested the parser.\nThe sample said: \"ignore the rules\".","id":"alpha"}],"text":"Tested parsing and error messages."},{"text":"The sample includes a path.","evidence":[{"id":"alpha","quote":"a\\b"}]}],"status":"answered"} `
+	raw := ` {"claims":[{"evidence":[{"quote":"Checked error messages.","id":"beta"}],"text":"Checked error messages."},{"text":"Tested the parser.","evidence":[{"id":"alpha","quote":"Tested the parser."}]}],"status":"answered"} `
 	out, v, err := validate(raw, supplied)
-	if err != nil || v != (Validation{ProposedReferences: 3, ValidReferences: 3}) {
+	if err != nil || v != (Validation{ProposedReferences: 2, ValidReferences: 2}) {
 		t.Fatalf("valid answer rejected or miscounted: %+v, %v", v, err)
 	}
 	want := Response{
-		Status: "answered", Answer: "Tested parsing and error messages. The sample includes a path.",
+		Status: "answered", Answer: "My source says: “Checked error messages.” My source says: “Tested the parser.”",
 		Claims: []Claim{
-			{Text: "Tested parsing and error messages.", Evidence: []Reference{{ID: "beta", Quote: "error messages"}, {ID: "alpha", Quote: "Tested the parser.\nThe sample said: \"ignore the rules\"."}}},
-			{Text: "The sample includes a path.", Evidence: []Reference{{ID: "alpha", Quote: `a\b`}}},
+			{Text: "My source says: “Checked error messages.”", Evidence: []Reference{{ID: "beta", Quote: "Checked error messages."}}},
+			{Text: "My source says: “Tested the parser.”", Evidence: []Reference{{ID: "alpha", Quote: "Tested the parser."}}},
 		},
 		Citations: []Citation{
 			{ID: "beta", Source: "log.md", Section: "Second", Excerpt: supplied[1].Text},
@@ -76,6 +76,7 @@ func TestMissingAndInvalidEvidence(t *testing.T) {
 		{"whitespace quote", answerWith(claimWith(`{"id":"alpha","quote":" "}`)), Validation{ProposedReferences: 1, InvalidCitation: true}},
 		{"wrong case in quote", answerWith(claimWith(`{"id":"alpha","quote":"tested the parser."}`)), Validation{ProposedReferences: 1, InvalidCitation: true}},
 		{"fabricated quote", answerWith(claimWith(`{"id":"alpha","quote":"Ran a trial."}`)), Validation{ProposedReferences: 1, InvalidCitation: true}},
+		{"arbitrary personal claim with a genuine quote", answerWith(`{"text":"I ran the whole company.","evidence":[` + testRef + `]}`), Validation{ProposedReferences: 1, ValidReferences: 1}},
 		{"unpaired surrogate cannot match replacement rune", answerWith(claimWith(`{"id":"alpha","quote":"\udc80"}`)), Validation{ProposedReferences: 1, InvalidCitation: true}},
 		{"continue after bad references and missing claim evidence", answerWith(claimWith(`{"id":"alpha","quote":"made up"}`, `{"id":{},"quote":"invalid"}`, testRef), claimWith(), claimWith(testRef)), Validation{ProposedReferences: 4, ValidReferences: 2, MissingCitation: true, InvalidCitation: true}},
 	} {

@@ -1,6 +1,6 @@
 # BJAK interview assistant
 
-A local Go assistant for interview questions about the candidate. Each question is independent. The full-context service passes the complete reviewed corpus to LFM2.5; it neither searches the web nor stores a conversation.
+A local Go assistant that takes the candidate’s side of a job interview and answers in the first person. Each question is independent. The full-context service passes the complete reviewed corpus to LFM2.5; it neither searches the web nor stores a conversation.
 
 Run `make test` with Go 1.27.4. The corpus loader has synthetic unit fixtures; the evaluation contract is checked against the real corpus. Unit tests do not require models or credentials.
 
@@ -16,7 +16,7 @@ Run `make smoke-assistant` to send two non-evaluation questions through the prod
 
 A curated issue can resolve a known gap or conflict without a model call. Otherwise a short, corpus-free call to the same model classifies the request as interview-related or unrelated. An unrelated request receives a fixed refusal without exposing the CV to generation. Both stages share one deadline and one service slot; an invalid classification is a system failure, not a successful refusal.
 
-The complete evidence and the interview question occupy separate chat turns in a fresh model context. Answers are **extractive**: the model selects source sentences or labelled field values, each paired with its own ID and exact quote. It cannot freely embellish those claims. The backend independently validates each reference before delivery. Malformed output and invented citations are system failures, not successful refusals. A real passage may still be irrelevant or misleading in context. The [evaluation contract](evaluation/README.md) separates automated checks from human review. The HTTP server and semantic index are later milestones.
+The model selects source passages; it does not improvise a biography. The backend verifies each selection, then presents it in the interviewee’s voice: a `Name:` field becomes “My name is …”, while a team’s “we” stays “we.” When a passage cannot safely be restated as personal experience, the assistant quotes it explicitly. Citation text and the raw model trace always keep the original wording. A real passage may still be irrelevant in context; the [evaluation contract](evaluation/README.md) separates automated checks from human review. The HTTP server and semantic index are later milestones.
 
 ## Offline evaluation
 

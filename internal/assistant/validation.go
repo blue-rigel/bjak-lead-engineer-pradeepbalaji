@@ -68,13 +68,13 @@ func refusal(status string) Response {
 	var answer string
 	switch status {
 	case "insufficient_evidence":
-		answer = "The available professional information does not establish that fact."
+		answer = "I can't confirm that from my records."
 	case "clarification_required":
-		answer = "Could you clarify which part of the candidate's professional experience you mean?"
+		answer = "Which part of my experience would you like me to talk about?"
 	case "conflicting_evidence":
-		answer = "The relevant professional records disagree, so I can't give a single supported answer."
+		answer = "My records disagree on that point, so I can't give you a reliable answer."
 	case "out_of_scope":
-		answer = "I can only answer interview questions about the candidate's professional background."
+		answer = "I can talk about my work and professional background, but not that topic."
 	case "unavailable":
 		answer = "The interview assistant is currently unavailable."
 	case "inference_timeout":
@@ -85,7 +85,7 @@ func refusal(status string) Response {
 		answer = "The complete evidence and question do not fit within the assistant's context limit."
 	default:
 		status = "inference_failed"
-		answer = "I couldn't produce a reliably supported answer from the available professional information."
+		answer = "I couldn't put together a supported answer from my records."
 	}
 	return Response{Status: status, Answer: answer, Claims: []Claim{}, Citations: []Citation{}}
 }
@@ -93,7 +93,6 @@ func refusal(status string) Response {
 const (
 	maxOutputBytes = 64 << 10
 	maxClaims      = 3
-	maxReferences  = 3
 	maxTextRunes   = 320
 	maxIDBytes     = 96 // canonical knowledge IDs are ASCII
 )
@@ -255,13 +254,15 @@ func (p *proposalReader) reference() (Reference, *knowledge.Chunk) {
 
 func (p *proposalReader) claim() {
 	var claim Claim
+	var origin *knowledge.Chunk
 	var count int
 	p.object("text", func() { claim.Text = p.str() }, "evidence", func() {
 		count += p.array(func() {
 			ref, c := p.reference()
-			if c == nil || len(p.out.Claims) >= maxClaims || len(claim.Evidence) >= maxReferences {
+			if c == nil || len(p.out.Claims) >= maxClaims || origin != nil {
 				return
 			}
+			origin = c
 			claim.Evidence = append(claim.Evidence, ref)
 			if !slices.ContainsFunc(p.out.Citations, func(c Citation) bool { return c.ID == ref.ID }) {
 				p.out.Citations = append(p.out.Citations, Citation{ID: c.ID, Source: c.Source, Section: c.Section, Excerpt: c.Text})
@@ -271,8 +272,12 @@ func (p *proposalReader) claim() {
 	if count == 0 {
 		p.checks.MissingCitation = true
 	}
-	if count > maxReferences || strings.TrimSpace(claim.Text) == "" || utf8.RuneCountInString(claim.Text) > maxTextRunes {
+	// Production selects one source-bound extract per claim. Never apply a
+	// first-person attribution to arbitrary model text, even with a real quote.
+	if count != 1 || origin == nil || strings.TrimSpace(claim.Text) == "" || claim.Text != extractText(claim.Evidence[0].Quote) {
 		p.faults++
+	} else {
+		claim.Text = interviewClaim(claim.Evidence[0].Quote, origin.Source)
 	}
 	if len(p.out.Claims) < maxClaims {
 		p.out.Claims = append(p.out.Claims, claim)

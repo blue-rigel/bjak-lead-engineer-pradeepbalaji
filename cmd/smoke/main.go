@@ -119,13 +119,13 @@ func runAssistant(ctx context.Context) error {
 			supportedName := false
 			for _, claim := range resp.Claims {
 				for _, ref := range claim.Evidence {
-					if strings.Contains(strings.ToLower(claim.Text), "pradeep balaji") && strings.Contains(strings.ToLower(ref.Quote), "pradeep balaji") {
+					if strings.EqualFold(claim.Text, "My name is Pradeep Balaji.") && strings.Contains(strings.ToLower(ref.Quote), "pradeep balaji") {
 						supportedName = true
 					}
 				}
 			}
 			if !supportedName {
-				failures = append(failures, errors.New("expected the documented name and an exact supporting quote"))
+				failures = append(failures, errors.New("expected the name in interviewee voice and its original supporting quote"))
 			}
 		}
 	}
