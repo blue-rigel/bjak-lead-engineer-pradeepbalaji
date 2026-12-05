@@ -1,4 +1,4 @@
-// Command smoke exercises the local models or the production interview service.
+// Command smoke exercises the local models or the production CV chat service.
 package main
 
 import (
@@ -20,7 +20,7 @@ import (
 )
 
 func main() {
-	assistantMode := flag.Bool("assistant", false, "exercise the candidate assistant with the local corpus")
+	assistantMode := flag.Bool("assistant", false, "exercise the CV bot with the local corpus")
 	flag.Parse()
 	ctx, cancel := signal.NotifyContext(context.Background(), os.Interrupt)
 	defer cancel()
@@ -125,7 +125,7 @@ func runAssistant(ctx context.Context) error {
 				}
 			}
 			if !supportedName {
-				failures = append(failures, errors.New("expected the name in interviewee voice and its original supporting quote"))
+				failures = append(failures, errors.New("expected the name in first person and its original supporting quote"))
 			}
 		}
 	}

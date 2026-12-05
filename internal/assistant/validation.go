@@ -77,9 +77,9 @@ func refusal(status string) Response {
 	case "out_of_scope":
 		answer = "I can talk about my work and professional background, but not that topic."
 	case "unavailable":
-		answer = "The interview assistant is currently unavailable."
+		answer = "The chat is currently unavailable."
 	case "inference_timeout":
-		answer = "The interview assistant did not finish before the deadline."
+		answer = "I couldn’t finish answering before the deadline."
 	case "inference_cancelled":
 		answer = "The request was cancelled before an answer was ready."
 	case "context_limit":

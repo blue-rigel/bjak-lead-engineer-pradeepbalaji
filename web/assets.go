@@ -1,4 +1,4 @@
-// Package web contains the static interview page served by the HTTP API.
+// Package web contains the CV chat page served by the HTTP API.
 package web
 
 import "embed"

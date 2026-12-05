@@ -3,22 +3,62 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Interview Q&amp;A</title>
+  <title>Ask Pradeep · CV chat</title>
   <link rel="stylesheet" href="/style.css">
   <script src="/app.js" defer></script>
 </head>
 <body>
+  <aside class="brief" aria-label="About Pradeep">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"></span> Ask Pradeep</div>
+    <div class="profile">
+      <p class="eyebrow">About me</p>
+      <div class="portrait" aria-hidden="true">PB<span></span></div>
+      <p class="name">Pradeep<br>Balaji</p>
+      <p class="specialty">Engineering leadership<br>Cloud &amp; platform engineering</p>
+    </div>
+    <div class="sources">
+      <p class="eyebrow">What I draw on</p>
+      <ul><li>My CV</li><li>My work notes</li></ul>
+    </div>
+  </aside>
   <main>
-    <h1>Interview Q&amp;A</h1>
-    <p>Ask me about my experience. I answer using only my approved interview material. Each question stands alone.</p>
-    <form id="ask" method="post" autocomplete="off">
-      <label for="question">Your interview question</label>
-      <textarea id="question" rows="3" required></textarea>
-      <button id="submit" type="submit" disabled>Ask a question</button>
-    </form>
-    <noscript>This page needs JavaScript to submit a question.</noscript>
-    <p id="status" role="status"></p>
-    <div id="result"></div>
+    <header class="room-head">
+      <div><p class="eyebrow">Pradeep Balaji</p><h1>Chat about my work</h1></div>
+      <button type="button" id="reset" disabled>Clear chat</button>
+    </header>
+    <div id="thread" class="thread" role="region" aria-label="Current exchange" tabindex="0">
+      <div class="lane">
+        <div class="divider">CV chat</div>
+        <div id="welcome">
+          <div class="speaker"><span class="avatar" aria-hidden="true">PB</span> Pradeep <small>CV bot</small></div>
+          <p class="bubble intro">Hi, I’m Pradeep. Ask me what I’ve built, who I’ve worked with, or how I lead a team. If my CV and notes don’t cover it, I’ll say so.</p>
+          <p class="eyebrow starter-label">Try a question</p>
+          <div class="starters">
+            <button type="button">Tell me about your background.</button>
+            <button type="button">What did you build at SPH?</button>
+            <button type="button">How do you support your team?</button>
+          </div>
+        </div>
+        <div id="exchange" hidden>
+          <div class="outgoing"><div class="speaker">You</div><p class="bubble" id="sent"></p></div>
+          <div class="incoming"><div class="speaker"><span class="avatar" aria-hidden="true">PB</span> Pradeep <small>CV bot</small></div>
+            <p id="status" role="status"></p>
+            <div id="result" class="bubble" hidden></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer>
+      <form id="ask" method="post" autocomplete="off">
+        <label class="sr" for="question">Your question for Pradeep</label>
+        <textarea id="question" rows="2" required placeholder="Message Pradeep…" aria-describedby="privacy"></textarea>
+        <button id="submit" type="submit" aria-label="Send question" title="Send question" disabled>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>
+        </button>
+      </form>
+      <p class="hint" id="privacy">Each question stands alone. Only the latest exchange is shown.</p>
+      <noscript>Enable JavaScript to send a question.</noscript>
+    </footer>
   </main>
 </body>
 </html>

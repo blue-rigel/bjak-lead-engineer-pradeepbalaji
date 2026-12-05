@@ -1,28 +1,24 @@
-# BJAK interview assistant
+# Ask Pradeep
 
-A local Go assistant that takes the candidate’s side of a job interview and answers in the first person. Each question is independent. The full-context service passes the complete reviewed corpus to LFM2.5; it neither searches the web nor stores a conversation.
+I’m Pradeep Balaji. This is my CV bot: ask about a system I built, a team I led, or a role I held. It answers in my voice using my CV and work notes, and shows the source so you can check what it says. It can’t look up current facts, remember a previous question or act on my behalf.
 
-Run `make test` with Go 1.27.4. The corpus loader has synthetic unit fixtures; the evaluation contract is checked against the real corpus. Unit tests do not require models or credentials.
+**Check the sources, not just the wording.** In the [recorded evaluation](evaluation/results/M11.md), both retrieval modes passed **2/20** automated checks. Some answers quoted the wrong job accurately. Those runs used the earlier prompt; they are not measurements of the current CV persona.
 
-## Local models
+## Run my CV bot locally
 
-On Linux x86-64, `make setup` installs the pinned CPU runtime, LFM2.5-1.2B-Instruct Q4_K_M (731 MB) and the text-only [EmbeddingGemma 2 Q8_0](https://huggingface.co/ggml-org/embeddinggemma-2-GGUF) (310 MB). These are weight sizes, not runtime memory. Setup needs Go, Bash, curl, jq, GNU tar and coreutils; the runtime needs glibc, libstdc++, libgomp and libffi. Downloads are checksum-verified and kept out of Git. See [`models.lock.json`](models.lock.json) for revisions and license terms, including Liquid’s commercial-use restrictions.
+Tested on Linux x86-64 with glibc, AMD Ryzen 7 5700X, Go 1.27.4. Install GNU Make, Bash, curl, jq, GNU tar/coreutils, libstdc++, libgomp and libffi. Only the Linux amd64 CPU runtime is pinned; macOS, Windows, ARM, musl, GPU and containers are not verified paths.
 
-Run `make smoke` for a local compatibility check. On Linux 7.3.7 x86-64 (Ryzen 7 5700X, two inference threads), yzma v1.35.0 and llama.cpp b12921 returned `Violet`, `amber` and grammar-constrained `{"color":"blue"}` on three independent requests. The loaded library reports `1.1.0-dev`; the release archive hash pins the build. Only the weights are reused; each request gets a fresh context and sampler. Timeouts are checked between native calls and cannot interrupt a call already running.
+From the repository root:
 
-The same smoke command checks real document and query embeddings: related passages must outrank unrelated passages and repeating a question after another request must reproduce its direction. No chat template or multimodal projector is used for embeddings.
+```sh
+make test                 # Go tests; no model downloads or inference credentials
+cp -n .env.example .env   # optional; preserve any existing settings
+make setup                # verifies pinned weights, licenses, CLI and native libraries
+make smoke                # real generation across independent requests + real embeddings
+make run MODEL_THREADS=6  # leave running; Ctrl-C to stop
+```
 
-The defaults need no `.env`. To customize them, copy `.env.example` to `.env`: runtime Make targets use command-line settings ahead of `.env`, which overrides the shell. For example, `make smoke MODEL_THREADS=4`. Direct Go invocations read only the process environment.
-
-Run `make smoke-assistant` to send two non-evaluation questions through the production service and its real model. Full-context mode reserves 384 output tokens plus a safety margin in a 12,288-token window, with a 180-second deadline for CPU inference. If the complete prompt cannot fit, the service fails explicitly rather than dropping evidence.
-
-A curated issue can resolve a known gap or conflict without a model call. Otherwise a short, corpus-free call to the same model classifies the request as interview-related or unrelated. An unrelated request receives a fixed refusal without exposing the CV to generation. Both stages share one deadline and one service slot; an invalid classification is a system failure, not a successful refusal.
-
-The model selects source passages; it does not improvise a biography. The backend verifies each selection, then presents it in the interviewee’s voice: a `Name:` field becomes “My name is …”, while a team’s “we” stays “we.” When a passage cannot safely be restated as personal experience, the assistant quotes it explicitly. Citation text and the raw model trace keep the original wording. A real passage may still be irrelevant in context; the [evaluation contract](evaluation/README.md) separates automated checks from human review.
-
-## Interview in the browser
-
-After `make setup`, run `make run` and open [http://127.0.0.1:8080/](http://127.0.0.1:8080/). Ask one question at a time. An answered claim shows the exact supporting quote, source, section and full excerpt. The next submission replaces the response; there is no conversation history or session cookie.
+Open [127.0.0.1:8080](http://127.0.0.1:8080/). From another terminal:
 
 ```sh
 curl -sS http://127.0.0.1:8080/health
@@ -30,29 +26,86 @@ curl -sS http://127.0.0.1:8080/api/v1/ask \
   -H 'Content-Type: application/json' -d '{"question":"What is your name?"}'
 ```
 
-`/health` returns 503 while loading and 200 when ready. `/api/v1/ask` accepts only `question`: up to 4,096 UTF-8 bytes in a JSON body of up to 16,384 bytes by default. Both answers and knowledge refusals return 200; use `status` to distinguish them. Busy or not ready returns 503, inference failure 502, and an inference deadline 504. The server never returns raw model output or logs question/answer text. Retrieval mode, model filename and measured latency accompany successful responses.
+An answered claim includes the exact quote plus source, section and excerpt. Try “How many years have you worked with Go?” My CV documents Go projects but not a cumulative duration, so the bot replies “I can't confirm that from my records.” The next question replaces the result. The browser keeps no transcript or session cookie.
 
-`make run RETRIEVAL_MODE=semantic` selects the experimental index-backed path; the default is `full`, as in evaluation. The listener binds to loopback by default. This service has no authentication: do not expose it to an untrusted network. Only one inference runs at a time; a concurrent request gets a response immediately rather than waiting in a queue.
+`make setup` fetches about **1.04 GB of weights** (731 MB LFM2.5 + 310 MB EmbeddingGemma), plus the native archive, Go dependencies and notices. First-run transfer time depends on the connection. Setup checks hashes on reuse; inference requires neither a network connection nor an API key. [The lockfile](models.lock.json) pins revisions, hashes and licenses, including Liquid’s commercial-use restriction. Runtime Make targets apply command-line assignments ahead of `.env`, which overrides the shell; direct Go commands use only the process environment. Defaults are two CPU threads and `RETRIEVAL_MODE=full`; six threads reproduce the benchmark settings.
 
-## Offline knowledge index
+## Inspect or reproduce the evaluation
 
-`make index` embeds the reviewed corpus into `data/knowledge-index.json` without loading LFM2.5. Documents use `title: … | text: …`; questions use `task: question answering | query: …`. Each document has a pooled, L2-normalized 768-dimensional vector. Rebuild after source, issue-policy, model, runtime or preprocessing changes; use a new `KNOWLEDGE_INDEX_PATH` for a new artifact rather than overwriting the prior version. Treat indexes as private unless the underlying evidence is approved for sharing.
+The fastest review needs no models. Replay the per-case scores and failure reasons from the original runs:
 
-Set `RETRIEVAL_MODE=semantic` to load the prebuilt index and embedding weights. Each question is embedded once; exact cosine search selects `RETRIEVAL_TOP_K` passages (default five), breaking ties by evidence ID. Linked conflict passages travel together. If the generator's actual token budget is exceeded, the lowest-ranked whole group is dropped; if even the best group cannot fit, the request fails explicitly. The offline trace records raw rankings separately from what the generator actually received. There is no similarity threshold or automatic fallback to full mode.
+```sh
+for run in evaluation/results/full/held_out-*.json evaluation/results/semantic/held_out-*.json; do
+  go run ./cmd/eval -report "$run"
+done
+```
 
-Use `make eval-semantic MODEL_THREADS=6 EVAL_ARGS="-split development"` for a development check. The default remains `full`, which needs neither embedding weights nor an index.
+For **fresh inference**, use `make eval-full MODEL_THREADS=6` or `make eval-semantic MODEL_THREADS=6`. `make eval` follows `RETRIEVAL_MODE`, as does `make run`. These commands save a new result and **exit nonzero when mandatory checks fail**; that is different from failing to run. Use `EVAL_ARGS="-split development"` for changes under development; do not tune on the held-out questions. See the [frozen labels](evaluation/dataset.json), [scorer](internal/evaluation/score.go), [human review procedure](evaluation/README.md#running-and-reviewing) and [original results, including both run hashes](evaluation/results/M11.md).
 
-## Offline evaluation
+| Held-out measurement (same 20 cases, six CPU threads) | Full context | Semantic |
+|---|---:|---:|
+| Automated case passes | 2/20 | 2/20 |
+| Required evidence groups supplied | 13/13 | 11/13 |
+| Exact references in delivered answers | 34/34 | 23/23 |
+| Warm p95, rank 19 of 20 | 44.733 s | 11.925 s |
+| Peak process RSS | 1.55 GiB | 1.95 GiB |
+| Entire command wall time, including warm-up | 806 s | 196.355 s |
+| Estimated allocated compute per run | $0.1119 | $0.0273 |
 
-`make eval-full EVAL_ARGS="-split development"` exercises the development split. `make eval-full MODEL_THREADS=6` and `make eval-semantic MODEL_THREADS=6` run the owner-confirmed held-out split. The [M11 comparison](evaluation/results/M11.md) records both immutable runs, per-case assessments and cost. Both passed 2/20 automated checks. Semantic cut warm p95 from 44.73 s to 11.92 s but supplied only 11/13 required evidence groups, versus 13/13 for full. Keep the simpler `full` reference default; **neither mode meets the release bar**. Human output review remains pending. Use the [offline report commands](evaluation/README.md#running-and-reviewing) to inspect the results without running inference again.
+API spend was $0. The estimate assumes one machine reserved at a hypothetical $0.50/hour for the entire command, no extra idle time; it excludes downloads and index construction. It is not an invoice or a throughput measurement. I confirmed the **expected labels**, not the outputs; human correctness and groundedness remain **unmeasured**. Only 3/20 in either mode had both the required status and citations, already below the 17/20 release bar.
 
-## Knowledge sources
+Two failures explain why we kept the gate: asked about the last Engineering Manager role, semantic ranked the right passage first but answered about an SPH authentication service. Asked about purported Google employment, it described a GovTech lead role without naming GovTech; full context listed Google-issued certifications instead. Conversely, the phrase scorer missed a valid GovTech impact answer (“incidents” vs “incident”). A citation match is not a relevance or entailment judgment.
 
-`knowledge.Load(dir)` reads the owner-supplied October 2026 CV snapshot and the candidate-provided or CV-derived sections of the interview Q&A (`KNOWLEDGE_DIR` defaults to `./knowledge`). Draft hypothetical answers and the fictional interview fixture are excluded. See [`internal/knowledge/testdata/synthetic`](internal/knowledge/testdata/synthetic) for test-only source examples.
+## Architecture and evidence
 
-- `cv.md`: redacted CV. `interview-qa.md`: independently useful approved answers; distinguish hypothetical approaches from past work. Add other reviewed Markdown files only if intended for citation. The loader reads every visible top-level `.md` file in filename order.
-- Start a document with `# Title`. Give each passage a `## Section` followed by `<!-- evidence-id: stable-slug -->` and its body. IDs are unique across sources. Citations retain the filename, heading, exact body line range (one-based, inclusive), and SHA-256 of the entire source after CRLF-to-LF normalization.
-- Sections above 300 words split at paragraph boundaries. The first chunk keeps the section ID; continuations add `-p2`, `-p3`, etc. Break up any individual paragraph over the limit; no evidence is truncated.
-- `issues.json` links a real `gap`, `conflict`, or `stale` fact to evidence IDs, with its topic and response policy. A conflict must cite both sides. Passing validation establishes that the references exist, not that a claim is true.
+```mermaid
+flowchart TD
+    UI[Browser or curl] --> API[Chi HTTP server]
+    API --> A[Single-slot stateless assistant]
+    E[Offline evaluator: question only] --> A
+    K[Approved Markdown and issue register] --> R[Full corpus or semantic top K]
+    K --> I[Offline embedding index]
+    I --> R
+    A --> R
+    R --> P[Issue rules and scope check]
+    P -->|Question about my background| G[Local LFM2.5 with selected records]
+    P -->|Known gap or out of scope| S[Fixed status and message]
+    G --> V[Validate each claim and quote]
+    V --> S
+    V --> C[Cited first-person answer]
+```
 
-**Privacy and provenance:** the supplied CV omits direct contact details and external profile links. Keep raw documents, private identifiers, internal URLs, and confidential employer details out of reviewed inputs: exact source text can become a citation. The overlapping Bhutan engagement is explicitly concurrent, not a conflict. The known gap is exact Go tenure: both sources distinguish overall career length from time spent using an individual technology.
+The bot draws on [my October 2026 CV](knowledge/cv.md) and [my work notes](knowledge/interview-qa.md). Drafts, fictional examples, contact details and external profile links were excluded. [Synthetic fixtures](internal/knowledge/testdata/synthetic) are tests, not my experience. The [issue register](knowledge/issues.json) distinguishes my overall career length from exact Go tenure; it does not assert no Go experience. My Bhutan engagement was a concurrent freelance role, not a conflicting employment date.
+
+To update the corpus, review and redact the source first. Give each `##` section a stable `<!-- evidence-id: slug -->`; the loader normalizes CRLF, hashes the source and records its line range. Sections over 300 words split at paragraph boundaries; oversized paragraphs and duplicate IDs fail rather than silently truncating. Rerun the corpus/label checks and restart the service. Full mode needs no index. For semantic mode `make index KNOWLEDGE_INDEX_PATH=./data/knowledge-index-v2.json` builds a new immutable artifact; use that same path when serving. No rebuild is needed for the committed corpus and index.
+
+Semantic documents use `title: … | text: …` and queries `task: question answering | query: …`, with mean pooling and L2 normalization of 768 dimensions. Exact cosine search selects five passages by default, breaking ties by ID. Linked conflict passages stay together when trimming to budget. Startup rejects a stale or incompatible index; there is no silent fallback. Try it with `make run RETRIEVAL_MODE=semantic`.
+
+### Five decisions and their costs
+
+| Decision | Alternative and reason | Consequence |
+|---|---|---|
+| Run LFM2.5-1.2B Q4_K_M locally via yzma and llama.cpp. | A cloud model would transmit my source material; a larger local model was not benchmarked. The pinned small model ran on the available CPU. | No provider key or inference charge, but measured answer quality is inadequate. |
+| Keep **full** context as the reference. | Semantic search cut latency but lost two required evidence groups without improving case passes. | One model and no index dependency at runtime; full p95 misses the 15 s goal. |
+| Use immutable files, not a database or vector service. | The approved corpus has 29 passages and changes offline; exact search is sufficient. | Evidence and runs can be reproduced by hash; changes require deliberate rebuild/reload. |
+| Validate constrained selections instead of returning raw generation. | Fluency and valid JSON alone do not bind claims to evidence. | The validator checks supplied IDs and verbatim quotes before first-person rendering. It blocks invented references, not wrong-employer implications. |
+| Use one inference slot, no sessions. | An unbounded queue or shared chat history would obscure deadlines and risk mixing conversations. | Weights are reused, request contexts are fresh. Busy callers receive 503; one slow request occupies the replica. |
+
+## Failure and privacy boundaries
+
+`/health` reports 503 during initialization, 200 when ready. `POST /api/v1/ask` accepts only a JSON `question` (default 4,096 UTF-8 bytes; body 16,384 bytes). Knowledge outcomes, including refusals, return 200 with a distinct `status`. Invalid input returns 400, oversized input 413, unsupported media 415. An invalid generation or exhausted context returns 502, busy/not ready 503, and an inference deadline 504. Raw output is not returned on failure. The default generator budget is 12,288 context tokens, 384 output tokens and a 180 s request deadline. Cancellation cannot guarantee that an in-flight native call stops immediately.
+
+Local bind and same-origin checks are not authentication. Do not expose the service to an untrusted network. The model has no tools and cannot execute actions; text from users and sources remains untrusted. The UI renders text, not model-provided HTML. Responses are `no-store`; the service does not log or save questions, answers or excerpts. **Offline evaluation is the exception:** saved runs contain questions, raw output and approved excerpts. Review them before sharing, and treat the derived index as private whenever its source is private.
+
+## What would change in production?
+
+**At 100× traffic**, measure sustained throughput, CPU saturation, queue delay, busy rate, p95 and peak RSS under realistic concurrent requests before choosing replica count. Each process needs warm weights and memory for its live context; a second model raised measured RSS. Retain bounded admission and deadlines, rate-limit and authenticate before the replicas, and scale warmed stateless workers serving the same versioned artifacts. Track counts and timings, not chat text. Move native inference out of the HTTP process if crash isolation or hard cancellation is required: Go recovery cannot isolate a native fault. No 100× load test was performed.
+
+**For money movement**, a grounded sentence is not authorization. Keep the model read-only: deterministic ledger rules must verify identity, permissions, balance, exact amount/currency/rounding and idempotency. Test duplicate requests, stale or missing data, concurrent debits, rejection and rollback against ledger invariants. Require independent approval, reconciliation and an access-controlled audit trail. Gate model, prompt, retrieval and corpus changes on frozen regression cases, shadow replay and a tested rollback. None of these payment capabilities is implemented here.
+
+**Cuts:** no hosting, Docker, account system, persistent conversations, alternative-generator comparison or human output scores. Next three improvements, in order:
+
+1. Independently review each claim and omission against the cited employer, role and time period; record judgments against the immutable run hashes.
+2. On fresh development cases, require evidence for each part of compound questions and reject unsupported premises. Measure coverage as well as abstention before touching the default.
+3. Re-test the validated path with a stronger local generator on a newly frozen split; compare correctness, latency and memory, not a single impressive reply.
+

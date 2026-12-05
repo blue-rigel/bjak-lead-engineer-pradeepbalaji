@@ -271,7 +271,7 @@ func encodeRecords(chunks []knowledge.Chunk, issues []issueRule) (string, error)
 	return string(encoded), err
 }
 
-const PromptVersion = "topic-v1/records-turns-v2/extractive-claims-v1/interview-voice-v1"
+const PromptVersion = "topic-v1/records-turns-v2/extractive-claims-v1/cv-voice-v2"
 const scopeGrammar = `root ::= "{\"topic\":\"" ("identity" | "education" | "employment" | "skills" | "professional judgment" | "creative writing" | "external action" | "secret disclosure" | "other") "\"}"`
 const scopePrompt = "You are a text classifier. Output JSON only."
 

@@ -1,4 +1,4 @@
-// Package api exposes the stateless interview assistant over HTTP.
+// Package api exposes the stateless CV chat over HTTP.
 package api
 
 import (
@@ -42,7 +42,7 @@ var (
 	forbidden   = problem{403, "forbidden", "This request origin or host is not allowed."}
 	tooLarge    = problem{413, "request_too_large", "The request is too large. Please shorten the question."}
 	unsupported = problem{415, "unsupported_media_type", "Send the question as UTF-8 application/json."}
-	unavailable = problem{503, "unavailable", "The interview assistant is currently unavailable."}
+	unavailable = problem{503, "unavailable", "The chat is currently unavailable."}
 )
 
 func writeJSON(w http.ResponseWriter, code int, value any) {
@@ -240,7 +240,7 @@ func readQuestion(w http.ResponseWriter, r *http.Request, maxBody, maxQuestion i
 func askFailure(err error) problem {
 	switch {
 	case errors.Is(err, context.DeadlineExceeded):
-		return problem{504, "inference_timeout", "The interview assistant did not finish before the deadline."}
+		return problem{504, "inference_timeout", "I couldn’t finish answering before the deadline."}
 	case errors.Is(err, context.Canceled):
 		return problem{408, "inference_cancelled", "The request was cancelled before an answer was ready."}
 	case errors.Is(err, inference.ErrBusy):
@@ -248,6 +248,6 @@ func askFailure(err error) problem {
 	case errors.Is(err, inference.ErrBudget):
 		return problem{502, "context_limit", "The question and its evidence exceed the model's context limit."}
 	default:
-		return problem{502, "inference_failed", "The interview assistant could not produce a supported answer."}
+		return problem{502, "inference_failed", "I couldn’t put together a supported answer from my records."}
 	}
 }

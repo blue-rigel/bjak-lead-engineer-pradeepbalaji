@@ -1,4 +1,4 @@
-// Command server runs the local interview browser and stateless JSON API.
+// Command server serves the local CV chat and stateless JSON API.
 package main
 
 import (
@@ -81,10 +81,10 @@ func run(parent context.Context) (err error) {
 	}
 	rt, err = app.Open(cfg, corpus)
 	if err != nil {
-		return fmt.Errorf("open interview runtime: %w", err)
+		return fmt.Errorf("open CV chat runtime: %w", err)
 	}
 	ready.Store(rt.Service)
-	log.Printf("interview ready at http://%s (retrieval=%s)", ln.Addr(), cfg.RetrievalMode)
+	log.Printf("CV chat ready at http://%s (retrieval=%s)", ln.Addr(), cfg.RetrievalMode)
 	<-ctx.Done()
 	return nil
 }
