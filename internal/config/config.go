@@ -13,6 +13,7 @@ type Config struct {
 	ServerPort                                           int
 	MaxQuestionBytes, MaxRequestBodyBytes                int
 	RetrievalMode                                        string
+	DisableFullContextCache                              bool
 	KnowledgeDir                                         string
 	YZMALib, GenerationModelPath                         string
 	EmbeddingModelPath, KnowledgeIndexPath               string
@@ -46,15 +47,20 @@ func load(lookup func(string) (string, bool)) (Config, error) {
 	if mode != "full" && mode != "semantic" {
 		return Config{}, fmt.Errorf("RETRIEVAL_MODE must be full or semantic")
 	}
+	cache, err := strconv.ParseBool(setting("FULL_CONTEXT_CACHE", "true"))
+	if err != nil {
+		return Config{}, fmt.Errorf("FULL_CONTEXT_CACHE: %w", err)
+	}
 	dir := setting("KNOWLEDGE_DIR", "./knowledge")
 	if strings.TrimSpace(dir) == "" {
 		return Config{}, fmt.Errorf("KNOWLEDGE_DIR must not be blank")
 	}
 	c := Config{ServerHost: host, ServerPort: port, RetrievalMode: mode, KnowledgeDir: dir,
-		EmbeddingModelPath:  setting("EMBEDDING_MODEL_PATH", "./models/embeddinggemma-2-Q8_0.gguf"),
-		KnowledgeIndexPath:  setting("KNOWLEDGE_INDEX_PATH", "./data/knowledge-index.json"),
-		YZMALib:             setting("YZMA_LIB", "./lib"),
-		GenerationModelPath: setting("GENERATION_MODEL_PATH", "./models/LFM2.5-1.2B-Instruct-Q4_K_M.gguf")}
+		DisableFullContextCache: !cache,
+		EmbeddingModelPath:      setting("EMBEDDING_MODEL_PATH", "./models/embeddinggemma-2-Q8_0.gguf"),
+		KnowledgeIndexPath:      setting("KNOWLEDGE_INDEX_PATH", "./data/knowledge-index.json"),
+		YZMALib:                 setting("YZMA_LIB", "./lib"),
+		GenerationModelPath:     setting("GENERATION_MODEL_PATH", "./models/LFM2.5-1.2B-Instruct-Q4_K_M.gguf")}
 	if strings.TrimSpace(c.YZMALib) == "" || strings.TrimSpace(c.GenerationModelPath) == "" {
 		return Config{}, fmt.Errorf("YZMA_LIB and GENERATION_MODEL_PATH must not be blank")
 	}

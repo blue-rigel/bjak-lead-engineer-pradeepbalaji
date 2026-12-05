@@ -29,6 +29,7 @@ type Asker interface {
 
 type Metadata struct {
 	Mode             string            `json:"mode"`
+	FullContextCache bool              `json:"full_context_cache,omitempty"`
 	Model            string            `json:"model"`
 	ModelDescription string            `json:"model_description,omitempty"`
 	ModelSHA256      string            `json:"model_sha256,omitempty"`

@@ -91,7 +91,7 @@ func command(ctx context.Context) error {
 		}
 	}
 	start = time.Now()
-	rt, loadErr := app.Open(cfg, corpus)
+	rt, loadErr := app.Open(ctx, cfg, corpus)
 	opts.ColdLoad = corpusLoad + time.Since(start)
 	opts.Metadata, err = metadata(cfg, rt)
 	opts.StartupError = errors.Join(loadErr, err)

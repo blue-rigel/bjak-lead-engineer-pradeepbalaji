@@ -11,6 +11,8 @@ func TestLoad(t *testing.T) {
 		RequestTimeoutSeconds: 180, ModelTemperature: float64(float32(0.1)), ModelRepeatPenalty: float64(float32(1.05)), ModelSeed: 42}
 	override := defaults
 	override.ServerHost, override.ServerPort, override.KnowledgeDir, override.ModelThreads = "::1", 65535, "/reviewed", 4
+	uncached := defaults
+	uncached.DisableFullContextCache = true
 	semantic := defaults
 	semantic.RetrievalMode = "semantic"
 	for _, tc := range []struct {
@@ -19,6 +21,8 @@ func TestLoad(t *testing.T) {
 		want Config
 	}{
 		{"defaults", nil, defaults},
+		{"uncached full context", map[string]string{"FULL_CONTEXT_CACHE": "false"}, uncached},
+		{"invalid cache setting", map[string]string{"FULL_CONTEXT_CACHE": "auto"}, Config{}},
 		{"overrides", map[string]string{"SERVER_HOST": "::1", "SERVER_PORT": "65535", "KNOWLEDGE_DIR": "/reviewed", "MODEL_THREADS": "4"}, override},
 		{"empty library path", map[string]string{"YZMA_LIB": ""}, Config{}},
 		{"zero embedding context", map[string]string{"EMBEDDING_CONTEXT_SIZE": "0"}, Config{}},

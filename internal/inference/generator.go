@@ -28,6 +28,7 @@ type Generator struct {
 	vocab                           llama.Vocab
 	cfg                             config.Config
 	frame, recordsFrame             chatFrame
+	prefix                          *prefixSnapshot
 	NativeVersion, ModelDescription string
 }
 
@@ -132,6 +133,7 @@ func renderFrame(vocab llama.Vocab, tmpl string, chat []llama.ChatMessage, slots
 func (g *Generator) Close() {
 	g.mu.Lock()
 	defer g.mu.Unlock()
+	g.prefix = nil
 	if g.model != 0 {
 		llama.ModelFree(g.model)
 		g.model = 0
@@ -142,6 +144,8 @@ func (g *Generator) Close() {
 type Result struct {
 	Text                       string
 	PromptTokens, OutputTokens int // OutputTokens includes EOG
+	CachedPrefixTokens         int // prompt tokens restored by this call (zero on miss)
+	PrefixSnapshotBytes        int // serialized native bytes captured or restored by this call
 }
 
 // Keep a few positions free for model end/turn tokens even at the boundary.
@@ -154,19 +158,34 @@ func checkBudget(prompt, output, window int) error {
 	return nil
 }
 
+type promptMode uint8
+
+const (
+	plainPrompt promptMode = iota
+	recordsPrompt
+	recordsPrefixOnly
+)
+
 // Generate accepts an optional trusted application GBNF grammar with a root rule.
-// Each request gets a new recurrent/KV context and sampler, retaining only weights.
+// Each request gets a new recurrent/KV context and sampler.
 func (g *Generator) Generate(ctx context.Context, system, user, grammar string) (Result, error) {
-	return g.generate(ctx, g.frame, grammar, system, user)
+	return g.generate(ctx, g.frame, plainPrompt, grammar, system, user)
 }
 
 // GenerateWithRecords keeps the records and the user's question in distinct
 // user turns, separated by RecordsAcknowledgment. Callers cannot set the roles.
 func (g *Generator) GenerateWithRecords(ctx context.Context, system, records, question, grammar string) (Result, error) {
-	return g.generate(ctx, g.recordsFrame, grammar, system, records, question)
+	return g.generate(ctx, g.recordsFrame, recordsPrompt, grammar, system, records, question)
 }
 
-func (g *Generator) generate(ctx context.Context, frame chatFrame, grammar string, messages ...string) (Result, error) {
+// WarmRecords prefills only the shared records frame. No question, sampler or
+// generated output participates in startup.
+func (g *Generator) WarmRecords(ctx context.Context, system, records string) error {
+	_, err := g.generate(ctx, g.recordsFrame, recordsPrefixOnly, "", system, records)
+	return err
+}
+
+func (g *Generator) generate(ctx context.Context, frame chatFrame, mode promptMode, grammar string, messages ...string) (Result, error) {
 	if err := ctx.Err(); err != nil {
 		return Result{}, err
 	}
@@ -177,22 +196,25 @@ func (g *Generator) generate(ctx context.Context, frame chatFrame, grammar strin
 	if g.model == 0 {
 		return Result{}, errors.New("generator is closed")
 	}
-	ctx, cancel := context.WithTimeout(ctx, time.Duration(g.cfg.RequestTimeoutSeconds)*time.Second)
-	defer cancel()
-	bodies := make([][]llama.Token, len(messages))
-	n := frame.tokens
-	for i, message := range messages {
-		if message == "" || !utf8.ValidString(message) {
-			return Result{}, errors.New("expected nonempty UTF-8 chat messages")
-		}
-		// Even literal role delimiters in the records or question are plain text.
-		bodies[i] = llama.Tokenize(g.vocab, message, false, false)
-		if len(bodies[i]) == 0 {
-			return Result{}, errors.New("message tokenization failed")
-		}
-		n += len(bodies[i])
+	warmOnly := mode == recordsPrefixOnly
+	reuseRecords := mode != plainPrompt && g.cfg.RetrievalMode == "full" && !g.cfg.DisableFullContextCache
+	if warmOnly && !reuseRecords {
+		return Result{}, nil
 	}
-	if err := checkBudget(n, g.cfg.ModelMaxOutputTokens, g.cfg.ModelContextSize); err != nil {
+	if !warmOnly {
+		var cancel context.CancelFunc
+		ctx, cancel = context.WithTimeout(ctx, time.Duration(g.cfg.RequestTimeoutSeconds)*time.Second)
+		defer cancel()
+	}
+	var hit *prefixSnapshot
+	if reuseRecords && g.prefix != nil && g.prefix.system == messages[0] && g.prefix.records == messages[1] {
+		hit = g.prefix
+		if warmOnly {
+			return Result{}, nil
+		}
+	}
+	prompt, err := g.tokenizePrompt(frame, messages, hit)
+	if err != nil {
 		return Result{}, err
 	}
 	p := llama.ContextDefaultParams()
@@ -209,14 +231,17 @@ func (g *Generator) generate(ctx context.Context, frame chatFrame, grammar strin
 		return Result{}, err
 	}
 	defer llama.Free(lc)
-	if err := checkBudget(n, g.cfg.ModelMaxOutputTokens, int(llama.NCtxSeq(lc))); err != nil {
+	if err := checkBudget(prompt.total, g.cfg.ModelMaxOutputTokens, int(llama.NCtxSeq(lc))); err != nil {
 		return Result{}, err
 	}
-	chain, err := g.sampler(grammar)
-	if err != nil {
-		return Result{}, err
+	var chain llama.Sampler
+	if !warmOnly {
+		chain, err = g.sampler(grammar)
+		if err != nil {
+			return Result{}, err
+		}
+		defer llama.SamplerFree(chain)
 	}
-	defer llama.SamplerFree(chain)
 	batchSize := int(llama.NBatch(lc))
 	if batchSize < 1 {
 		return Result{}, errors.New("invalid native batch size")
@@ -235,23 +260,51 @@ func (g *Generator) generate(ctx context.Context, frame chatFrame, grammar strin
 		}
 		return nil
 	}
-	prompt := make([]llama.Token, 0, n)
-	for i, body := range bodies {
-		prompt = append(prompt, frame.literals[i]...)
-		prompt = append(prompt, body...)
-	}
-	prompt = append(prompt, frame.literals[len(bodies)]...)
-	for len(prompt) != 0 {
-		k := min(batchSize, len(prompt))
-		if err := decode(prompt[:k]); err != nil {
+	var result Result
+	var captureAt int
+	if hit != nil {
+		if err := ctx.Err(); err != nil {
 			return Result{}, err
 		}
-		prompt = prompt[k:]
+		if err := hit.restore(lc); err != nil {
+			g.prefix = nil
+			return Result{}, err // discard this context, even if a partial restore mutated it
+		}
+		result.CachedPrefixTokens = hit.tokens
+		result.PrefixSnapshotBytes = len(hit.state)
+	} else if reuseRecords {
+		// Do not split a native batch: even the boundary batch containing the
+		// first question token must be decoded just as it is without a cache.
+		captureAt = prompt.beforeQuestion / batchSize * batchSize
 	}
+	decodeEnd := len(prompt.pending)
+	if warmOnly {
+		decodeEnd = captureAt
+	}
+	for start := 0; start < decodeEnd; start += batchSize {
+		end := min(start+batchSize, decodeEnd)
+		if err := decode(prompt.pending[start:end]); err != nil {
+			return result, err
+		}
+		if end == captureAt {
+			if err := ctx.Err(); err != nil {
+				return result, err
+			}
+			snapshot, err := capturePrefix(lc, messages[0], messages[1], end, prompt.pending[end:prompt.beforeQuestion])
+			if err != nil {
+				return result, err
+			}
+			g.prefix = snapshot
+			result.PrefixSnapshotBytes = len(snapshot.state)
+		}
+	}
+	if warmOnly {
+		return result, ctx.Err()
+	}
+	result.PromptTokens = prompt.total // only a complete prefill counts as supplied evidence
 	var text bytes.Buffer
 	piece := make([]byte, 128)
 	var next [1]llama.Token
-	result := Result{PromptTokens: n}
 	vocabSize := llama.Token(llama.VocabNTokens(g.vocab))
 	finish := func(err error) (Result, error) {
 		result.Text = text.String()

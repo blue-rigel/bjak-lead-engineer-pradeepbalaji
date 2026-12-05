@@ -79,7 +79,7 @@ func run(parent context.Context) (err error) {
 	if err != nil {
 		return fmt.Errorf("load knowledge: %w", err)
 	}
-	rt, err = app.Open(cfg, corpus)
+	rt, err = app.Open(ctx, cfg, corpus)
 	if err != nil {
 		return fmt.Errorf("open CV chat runtime: %w", err)
 	}

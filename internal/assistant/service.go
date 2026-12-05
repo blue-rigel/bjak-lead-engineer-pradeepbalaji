@@ -36,12 +36,13 @@ func (f FullContext) Retrieve(ctx context.Context, _ string) ([]knowledge.Chunk,
 }
 
 type Service struct {
-	retriever Retriever
-	generator Generator
-	issues    []issueRule
-	conflicts map[string]string
-	timeout   time.Duration
-	slot      sync.Mutex
+	retriever                Retriever
+	generator                Generator
+	issues                   []issueRule
+	conflicts                map[string]string
+	timeout                  time.Duration
+	slot                     sync.Mutex
+	fullRecords, fullGrammar string // immutable across full-context questions; guarded by slot
 }
 
 type issueRule struct {
@@ -69,6 +70,22 @@ func New(retriever Retriever, generator Generator, issues []knowledge.Issue, tim
 		s.issues = append(s.issues, rule)
 	}
 	return s
+}
+
+// WarmFullContext prepares exactly the same records and grammar used by Ask.
+// Ranked retrieval has no fixed records to prepare.
+func (s *Service) WarmFullContext(ctx context.Context, warm func(context.Context, string, string) error) error {
+	full, ok := s.retriever.(FullContext)
+	if !ok || len(full.Chunks) == 0 {
+		return nil
+	}
+	s.slot.Lock()
+	defer s.slot.Unlock()
+	records, _, err := s.recordsPrompt(full.Chunks)
+	if err != nil {
+		return err
+	}
+	return warm(ctx, SystemPrompt, records)
 }
 
 // Ask occupies the only slot through retrieval, synchronous native work and
@@ -132,11 +149,11 @@ func (s *Service) ask(ctx context.Context, question string) (Response, Trace, er
 		if err = ctx.Err(); err != nil {
 			return failure(err, trace)
 		}
-		records, encodeErr := encodeRecords(chunks, s.issues)
+		records, grammar, encodeErr := s.recordsPrompt(chunks)
 		if encodeErr != nil {
 			return failure(encodeErr, trace)
 		}
-		result, err = s.generator.GenerateWithRecords(ctx, SystemPrompt, records, question, groundedGrammar(chunks))
+		result, err = s.generator.GenerateWithRecords(ctx, SystemPrompt, records, question, grammar)
 		// Native ErrBudget precedes prefill. Only semantic mode can remove
 		// lower-ranked evidence; never drop the last group or split a conflict.
 		if !ranked || !errors.Is(err, inference.ErrBudget) {
@@ -149,6 +166,8 @@ func (s *Service) ask(ctx context.Context, question string) (Response, Trace, er
 		chunks = chunks[:n]
 	}
 	trace.Raw, trace.PromptTokens, trace.OutputTokens = result.Text, result.PromptTokens, result.OutputTokens
+	trace.CachedPrefixTokens = result.CachedPrefixTokens
+	trace.PrefixSnapshotBytes = result.PrefixSnapshotBytes
 	// PromptTokens is positive only after the entire prompt was supplied, not
 	// merely retrieved, tokenized, or partially submitted for prefill.
 	if result.PromptTokens > 0 {
@@ -247,6 +266,21 @@ type promptIssue struct {
 	Policy      string   `json:"policy"`
 	Note        string   `json:"note,omitempty"`
 	EvidenceIDs []string `json:"evidence_ids"`
+}
+
+func (s *Service) recordsPrompt(chunks []knowledge.Chunk) (string, string, error) {
+	if s.fullRecords != "" {
+		return s.fullRecords, s.fullGrammar, nil
+	}
+	records, err := encodeRecords(chunks, s.issues)
+	if err != nil {
+		return "", "", err
+	}
+	grammar := groundedGrammar(chunks)
+	if _, fixed := s.retriever.(FullContext); fixed {
+		s.fullRecords, s.fullGrammar = records, grammar
+	}
+	return records, grammar, nil
 }
 
 func encodeRecords(chunks []knowledge.Chunk, issues []issueRule) (string, error) {

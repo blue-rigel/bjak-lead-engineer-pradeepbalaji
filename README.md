@@ -30,6 +30,10 @@ An answered claim includes the exact quote plus source, section and excerpt. Try
 
 `make setup` fetches about **1.04 GB of weights** (731 MB LFM2.5 + 310 MB EmbeddingGemma), plus the native archive, Go dependencies and notices. First-run transfer time depends on the connection. Setup checks hashes on reuse; inference requires neither a network connection nor an API key. [The lockfile](models.lock.json) pins revisions, hashes and licenses, including Liquid’s commercial-use restriction. Runtime Make targets apply command-line assignments ahead of `.env`, which overrides the shell; direct Go commands use only the process environment. Defaults are two CPU threads and `RETRIEVAL_MODE=full`; six threads reproduce the benchmark settings.
 
+Full mode processes the shared instructions and all CV records **at startup** and keeps the model state in RAM. `/health` returns `503` during preparation and `200` when the first chat can use the cache. Each question gets a fresh context; no question, reply or sampler state is saved. A restart rebuilds the snapshot from the current records. Semantic mode skips this step. To trade slower replies for faster startup and lower memory use, run `make run FULL_CONTEXT_CACHE=false`.
+
+To measure the tradeoff on your machine, run `CVBOT_COMPARE_CACHE=1 MODEL_THREADS=6 go test -count=1 -v -run '^TestFullContextCacheComparison$' ./internal/app`. It times startup and individual questions separately, checks that the first grounded request restores cached tokens, and compares answers, citations and all ordered evidence IDs with the uncached run.
+
 ## Inspect or reproduce the evaluation
 
 The fastest review needs no models. Replay the per-case scores and failure reasons from the original runs:
@@ -86,7 +90,7 @@ Semantic documents use `title: … | text: …` and queries `task: question answ
 | Decision | Alternative and reason | Consequence |
 |---|---|---|
 | Run LFM2.5-1.2B Q4_K_M locally via yzma and llama.cpp. | A cloud model would transmit my source material; a larger local model was not benchmarked. The pinned small model ran on the available CPU. | No provider key or inference charge, but measured answer quality is inadequate. |
-| Keep **full** context as the reference. | Semantic search cut latency but lost two required evidence groups without improving case passes. | One model and no index dependency at runtime; full p95 misses the 15 s goal. |
+| Keep **full** context as the reference. | Semantic search cut latency but lost two required evidence groups without improving case passes. | One model, all evidence and no index dependency at runtime. The original uncached full-context p95 missed the 15 s goal. |
 | Use immutable files, not a database or vector service. | The approved corpus has 29 passages and changes offline; exact search is sufficient. | Evidence and runs can be reproduced by hash; changes require deliberate rebuild/reload. |
 | Validate constrained selections instead of returning raw generation. | Fluency and valid JSON alone do not bind claims to evidence. | The validator checks supplied IDs and verbatim quotes before first-person rendering. It blocks invented references, not wrong-employer implications. |
 | Use one inference slot, no sessions. | An unbounded queue or shared chat history would obscure deadlines and risk mixing conversations. | Weights are reused, request contexts are fresh. Busy callers receive 503; one slow request occupies the replica. |
@@ -98,6 +102,8 @@ Semantic documents use `title: … | text: …` and queries `task: question answ
 Local bind and same-origin checks are not authentication. Do not expose the service to an untrusted network. The model has no tools and cannot execute actions; text from users and sources remains untrusted. The UI renders text, not model-provided HTML. Responses are `no-store`; the service does not log or save questions, answers or excerpts. **Offline evaluation is the exception:** saved runs contain questions, raw output and approved excerpts. Review them before sharing, and treat the derived index as private whenever its source is private.
 
 ## What would change in production?
+
+**Persistent CV cache (out of scope for this assessment).** Build the full-context snapshot once per approved knowledge-base version and save it to disk. On restart, load it only if the records, prompt, model and runtime settings still match; otherwise rebuild it. This would shorten the wait for the server to become ready without dropping evidence or storing conversations. Once the server is ready, replies already use the in-memory cache.
 
 **At 100× traffic**, measure sustained throughput, CPU saturation, queue delay, busy rate, p95 and peak RSS under realistic concurrent requests before choosing replica count. Each process needs warm weights and memory for its live context; a second model raised measured RSS. Retain bounded admission and deadlines, rate-limit and authenticate before the replicas, and scale warmed stateless workers serving the same versioned artifacts. Track counts and timings, not chat text. Move native inference out of the HTTP process if crash isolation or hard cancellation is required: Go recovery cannot isolate a native fault. No 100× load test was performed.
 

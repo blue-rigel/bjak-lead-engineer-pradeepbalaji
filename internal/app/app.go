@@ -2,6 +2,7 @@
 package app
 
 import (
+	"context"
 	"fmt"
 	"time"
 
@@ -19,7 +20,7 @@ type Runtime struct {
 	IndexSHA256, EmbeddingSHA256 string
 }
 
-func Open(cfg config.Config, corpus knowledge.Corpus) (*Runtime, error) {
+func Open(ctx context.Context, cfg config.Config, corpus knowledge.Corpus) (*Runtime, error) {
 	var rt Runtime
 	retriever, err := rt.loadRetriever(cfg, corpus)
 	if err != nil {
@@ -33,6 +34,12 @@ func Open(cfg config.Config, corpus knowledge.Corpus) (*Runtime, error) {
 	}
 	rt.Generator = g
 	rt.Service = assistant.New(retriever, g, corpus.Issues, time.Duration(cfg.RequestTimeoutSeconds)*time.Second)
+	if !cfg.DisableFullContextCache {
+		if err := rt.Service.WarmFullContext(ctx, g.WarmRecords); err != nil {
+			rt.Close()
+			return nil, fmt.Errorf("warm full-context cache: %w", err)
+		}
+	}
 	return &rt, nil
 }
 

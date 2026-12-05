@@ -94,7 +94,7 @@ func runAssistant(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
-	rt, err := app.Open(cfg, corpus)
+	rt, err := app.Open(ctx, cfg, corpus)
 	if err != nil {
 		return err
 	}

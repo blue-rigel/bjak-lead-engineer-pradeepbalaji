@@ -23,6 +23,7 @@ func metadata(c config.Config, rt *app.Runtime) (evaluation.Metadata, error) {
 		CPU: cpuName(), BuildVersion: buildVersion(), Threads: c.ModelThreads, ContextTokens: c.ModelContextSize, MaxOutputTokens: c.ModelMaxOutputTokens,
 		GPULayers: c.ModelGPULayers, TopK: c.ModelTopK, TimeoutSeconds: c.RequestTimeoutSeconds, Temperature: c.ModelTemperature, RepeatPenalty: c.ModelRepeatPenalty,
 		Seed: c.ModelSeed, PromptVersion: assistant.PromptVersion, PromptSHA256: assistant.PromptSHA256}
+	m.FullContextCache = c.RetrievalMode == "full" && !c.DisableFullContextCache
 	if kernel, err := os.ReadFile("/proc/sys/kernel/osrelease"); err == nil {
 		m.OS += " " + strings.TrimSpace(string(kernel))
 	}
