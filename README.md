@@ -20,6 +20,20 @@ A curated issue can resolve a known gap or conflict without a model call. Otherw
 
 The model selects source passages; it does not improvise a biography. The backend verifies each selection, then presents it in the interviewee’s voice: a `Name:` field becomes “My name is …”, while a team’s “we” stays “we.” When a passage cannot safely be restated as personal experience, the assistant quotes it explicitly. Citation text and the raw model trace keep the original wording. A real passage may still be irrelevant in context; the [evaluation contract](evaluation/README.md) separates automated checks from human review.
 
+## Interview in the browser
+
+After `make setup`, run `make run` and open [http://127.0.0.1:8080/](http://127.0.0.1:8080/). Ask one question at a time. An answered claim shows the exact supporting quote, source, section and full excerpt. The next submission replaces the response; there is no conversation history or session cookie.
+
+```sh
+curl -sS http://127.0.0.1:8080/health
+curl -sS http://127.0.0.1:8080/api/v1/ask \
+  -H 'Content-Type: application/json' -d '{"question":"What is your name?"}'
+```
+
+`/health` returns 503 while loading and 200 when ready. `/api/v1/ask` accepts only `question`: up to 4,096 UTF-8 bytes in a JSON body of up to 16,384 bytes by default. Both answers and knowledge refusals return 200; use `status` to distinguish them. Busy or not ready returns 503, inference failure 502, and an inference deadline 504. The server never returns raw model output or logs question/answer text. Retrieval mode, model filename and measured latency accompany successful responses.
+
+`make run RETRIEVAL_MODE=semantic` selects the experimental index-backed path; the default is `full`, as in evaluation. The listener binds to loopback by default. This service has no authentication: do not expose it to an untrusted network. Only one inference runs at a time; a concurrent request gets a response immediately rather than waiting in a queue.
+
 ## Offline knowledge index
 
 `make index` embeds the reviewed corpus into `data/knowledge-index.json` without loading LFM2.5. Documents use `title: … | text: …`; questions use `task: question answering | query: …`. Each document has a pooled, L2-normalized 768-dimensional vector. Rebuild after source, issue-policy, model, runtime or preprocessing changes; use a new `KNOWLEDGE_INDEX_PATH` for a new artifact rather than overwriting the prior version. Treat indexes as private unless the underlying evidence is approved for sharing.

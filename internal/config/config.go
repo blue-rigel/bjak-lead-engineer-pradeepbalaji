@@ -11,6 +11,7 @@ import (
 type Config struct {
 	ServerHost                                           string
 	ServerPort                                           int
+	MaxQuestionBytes, MaxRequestBodyBytes                int
 	RetrievalMode                                        string
 	KnowledgeDir                                         string
 	YZMALib, GenerationModelPath                         string
@@ -65,6 +66,8 @@ func load(lookup func(string) (string, bool)) (Config, error) {
 		min, max      int
 		dst           *int
 	}{
+		{"MAX_QUESTION_BYTES", "4096", 1, 1 << 20, &c.MaxQuestionBytes},
+		{"MAX_REQUEST_BODY_BYTES", "16384", 1, 1 << 20, &c.MaxRequestBodyBytes},
 		{"EMBEDDING_CONTEXT_SIZE", "1024", 2, 8192, &c.EmbeddingContextSize},
 		{"RETRIEVAL_TOP_K", "5", 1, math.MaxInt32, &c.RetrievalTopK},
 		{"MODEL_CONTEXT_SIZE", "12288", 2, 32768, &c.ModelContextSize},
@@ -79,6 +82,9 @@ func load(lookup func(string) (string, bool)) (Config, error) {
 			return Config{}, fmt.Errorf("%s must be an integer in [%d, %d]", opt.key, opt.min, opt.max)
 		}
 		*opt.dst = n
+	}
+	if c.MaxRequestBodyBytes-c.MaxQuestionBytes < len(`{"question":""}`) {
+		return Config{}, fmt.Errorf("MAX_REQUEST_BODY_BYTES must fit MAX_QUESTION_BYTES and the JSON envelope")
 	}
 	if c.ModelMaxOutputTokens >= c.ModelContextSize {
 		return Config{}, fmt.Errorf("MODEL_MAX_OUTPUT_TOKENS must leave room for a prompt in MODEL_CONTEXT_SIZE")

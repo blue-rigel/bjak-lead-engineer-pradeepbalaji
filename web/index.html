@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interview Q&amp;A</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Interview Q&amp;A</h1>
+    <p>Ask me about my experience. I answer using only my approved interview material. Each question stands alone.</p>
+    <form id="ask" method="post" autocomplete="off">
+      <label for="question">Your interview question</label>
+      <textarea id="question" rows="3" required></textarea>
+      <button id="submit" type="submit" disabled>Ask a question</button>
+    </form>
+    <noscript>This page needs JavaScript to submit a question.</noscript>
+    <p id="status" role="status"></p>
+    <div id="result"></div>
+  </main>
+</body>
+</html>

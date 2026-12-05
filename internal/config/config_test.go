@@ -4,6 +4,7 @@ import "testing"
 
 func TestLoad(t *testing.T) {
 	defaults := Config{ServerHost: "127.0.0.1", ServerPort: 8080, RetrievalMode: "full", KnowledgeDir: "./knowledge",
+		MaxQuestionBytes: 4096, MaxRequestBodyBytes: 16384,
 		YZMALib: "./lib", GenerationModelPath: "./models/LFM2.5-1.2B-Instruct-Q4_K_M.gguf",
 		EmbeddingModelPath: "./models/embeddinggemma-2-Q8_0.gguf", KnowledgeIndexPath: "./data/knowledge-index.json", EmbeddingContextSize: 1024, RetrievalTopK: 5,
 		ModelContextSize: 12288, ModelMaxOutputTokens: 384, ModelThreads: 2, ModelTopK: 50,
@@ -32,6 +33,8 @@ func TestLoad(t *testing.T) {
 		{"blank knowledge directory", map[string]string{"KNOWLEDGE_DIR": " "}, Config{}},
 		{"blank host", map[string]string{"SERVER_HOST": " "}, Config{}},
 		{"blank port", map[string]string{"SERVER_PORT": ""}, Config{}},
+		{"zero question limit", map[string]string{"MAX_QUESTION_BYTES": "0"}, Config{}},
+		{"insufficient request envelope", map[string]string{"MAX_REQUEST_BODY_BYTES": "4100"}, Config{}},
 		{"zero port", map[string]string{"SERVER_PORT": "0"}, Config{}},
 		{"port overflow", map[string]string{"SERVER_PORT": "65536"}, Config{}},
 		{"semantic", map[string]string{"RETRIEVAL_MODE": "semantic"}, semantic},

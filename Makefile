@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := test
-.PHONY: test setup smoke smoke-assistant index eval eval-full eval-semantic
+.PHONY: test setup run smoke smoke-assistant index eval eval-full eval-semantic
 test:
 	go test ./...
 
@@ -7,7 +7,7 @@ setup:
 	bash scripts/setup.sh
 
 # Make command-line assignments override .env, which overrides the shell.
-ifneq ($(filter setup smoke smoke-assistant index eval eval-full eval-semantic,$(MAKECMDGOALS)),)
+ifneq ($(filter setup run smoke smoke-assistant index eval eval-full eval-semantic,$(MAKECMDGOALS)),)
 -include .env
 export
 endif
@@ -26,4 +26,5 @@ eval-semantic: override export RETRIEVAL_MODE := semantic
 eval eval-full eval-semantic:
 	go run ./cmd/eval $(EVAL_ARGS)
 
-# Pending later milestone: run.
+run:
+	go run ./cmd/server
