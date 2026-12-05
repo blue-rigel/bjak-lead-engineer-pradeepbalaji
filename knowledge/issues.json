@@ -1,0 +1,12 @@
+{
+  "issues": [
+    {
+      "id": "gap-go-tenure",
+      "type": "gap",
+      "topic": "Exact years of Go experience",
+      "evidence_ids": ["cv-technical-expertise", "qa-experience-gaps"],
+      "policy": "do_not_infer_missing_value",
+      "note": "Both sources explicitly distinguish total engineering experience from per-technology tenure. The SPH Go project demonstrates use, not a continuous, dated Go timeline. Do not give an exact duration or infer no experience."
+    }
+  ]
+}
