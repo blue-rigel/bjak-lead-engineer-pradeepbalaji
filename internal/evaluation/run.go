@@ -35,6 +35,9 @@ type Metadata struct {
 	NativeVersion    string            `json:"native_version,omitempty"`
 	NativeSHA256     map[string]string `json:"native_sha256,omitempty"`
 	IndexSHA256      string            `json:"index_sha256,omitempty"`
+	EmbeddingSHA256  string            `json:"embedding_sha256,omitempty"`
+	RetrievalTopK    int               `json:"retrieval_top_k,omitempty"`
+	EmbeddingContext int               `json:"embedding_context_tokens,omitempty"`
 	PromptVersion    string            `json:"prompt_version"`
 	PromptSHA256     string            `json:"prompt_sha256"`
 	BuildVersion     string            `json:"build_version"`

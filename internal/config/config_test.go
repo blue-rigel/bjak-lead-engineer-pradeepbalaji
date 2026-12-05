@@ -10,6 +10,8 @@ func TestLoad(t *testing.T) {
 		RequestTimeoutSeconds: 180, ModelTemperature: float64(float32(0.1)), ModelRepeatPenalty: float64(float32(1.05)), ModelSeed: 42}
 	override := defaults
 	override.ServerHost, override.ServerPort, override.KnowledgeDir, override.ModelThreads = "::1", 65535, "/reviewed", 4
+	semantic := defaults
+	semantic.RetrievalMode = "semantic"
 	for _, tc := range []struct {
 		name string
 		env  map[string]string
@@ -32,7 +34,9 @@ func TestLoad(t *testing.T) {
 		{"blank port", map[string]string{"SERVER_PORT": ""}, Config{}},
 		{"zero port", map[string]string{"SERVER_PORT": "0"}, Config{}},
 		{"port overflow", map[string]string{"SERVER_PORT": "65536"}, Config{}},
-		{"semantic unavailable", map[string]string{"RETRIEVAL_MODE": "semantic"}, Config{}},
+		{"semantic", map[string]string{"RETRIEVAL_MODE": "semantic"}, semantic},
+		{"missing semantic index", map[string]string{"RETRIEVAL_MODE": "semantic", "KNOWLEDGE_INDEX_PATH": ""}, Config{}},
+		{"unknown retrieval mode", map[string]string{"RETRIEVAL_MODE": "automatic"}, Config{}},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			got, err := load(func(key string) (string, bool) {

@@ -27,7 +27,11 @@ func metadata(c config.Config, rt *app.Runtime) (evaluation.Metadata, error) {
 		m.OS += " " + strings.TrimSpace(string(kernel))
 	}
 	if rt != nil {
+		m.IndexSHA256, m.EmbeddingSHA256 = rt.IndexSHA256, rt.EmbeddingSHA256
 		m.ModelDescription, m.NativeVersion = rt.Generator.ModelDescription, rt.Generator.NativeVersion
+	}
+	if c.RetrievalMode == "semantic" {
+		m.RetrievalTopK, m.EmbeddingContext = c.RetrievalTopK, c.EmbeddingContextSize
 	}
 	var errModel, errNative error
 	m.ModelSHA256, errModel = digestFile(c.GenerationModelPath)

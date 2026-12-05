@@ -14,11 +14,15 @@ go test -count=1 ./internal/evaluation
 
 ## Running and reviewing
 
-`make eval` uses the configured assistant. `make eval-full` selects full context. Both default to the reporting set and refuse to run it while `owner_review` is `pending`. After reviewing the labels and unknowns, the owner can commit `"owner_review": "confirmed"` in the corresponding dataset. Do not mark a dataset confirmed solely to exercise the command.
+`make eval` uses the configured assistant; `make eval-full` and `make eval-semantic` explicitly select the retrieval mode. All default to the reporting set and refuse to run it while `owner_review` is `pending`. Do not mark a dataset confirmed solely to exercise a command.
 
 The [M07 baseline](results/full/M07.md) links the immutable first full-context run, diagnostic examples and measured latency. Its outputs have not received a human review.
 
-For a development-only run, use `make eval-full EVAL_ARGS="-split development"`. Only the question reaches the assistant. Development artifacts default to `tmp/evaluation-dev/`, separate from reporting artifacts under `evaluation/results/full/`. A failed mandatory check returns a nonzero exit status **after** saving the run. Raw generations are sensitive offline diagnostics, not user-facing answers; inspect before sharing.
+Use `EVAL_ARGS="-split development"` for development-only runs. Only the question reaches the assistant. Development artifacts default to `tmp/evaluation-dev/`, separate from reporting artifacts under `evaluation/results/{full,semantic}/`. The semantic trace distinguishes the original top-K IDs and cosine scores from the actual records supplied after conflict expansion and budgeting; only the latter count toward recall. Failed mandatory checks return nonzero **after** saving the run. Raw generations are sensitive offline diagnostics; inspect before sharing.
+
+**M09 development comparison (not held-out scores).** On the same three development questions, corpus, generator, prompt, seed and six-thread CPU settings, semantic passed 1/3 automated checks and full context passed 0/3. Nearest-rank p95 (the slowest of only three calls) was 10.35 s semantic versus 43.32 s full; peak process RSS was 1,956,092 versus 1,503,636 KiB. Both scored 0/1 on supplied evidence recall: semantic ranked the volunteering passage first, but the scope classifier rejected the question before generation. Both answered the undocumented promotion question instead of abstaining. Semantic refused the live currency request; full context answered it. This check exercises retrieval and timing, not a release decision or a human correctness measurement. The M11 held-out comparison remains outstanding.
+
+On the independent warm-up (“Tell me one documented fact about your professional background”), semantic returned a first-person fact about industries and technologies, quoted from its top-ranked `qa-introduction` record. The separate name smoke did **not** pass in semantic mode: it gave that career summary rather than the name; its unrelated-request refusal did pass. Neither check is included in the development scores. No prompt, top-K or labels were tuned to repair these results.
 
 Report and review a saved run without opening a model:
 

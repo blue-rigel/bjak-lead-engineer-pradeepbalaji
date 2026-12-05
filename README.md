@@ -24,6 +24,10 @@ The model selects source passages; it does not improvise a biography. The backen
 
 `make index` embeds the reviewed corpus into `data/knowledge-index.json` without loading LFM2.5. Documents use `title: … | text: …`; questions use `task: question answering | query: …`. Each document has a pooled, L2-normalized 768-dimensional vector. Rebuild after source, issue-policy, model, runtime or preprocessing changes; use a new `KNOWLEDGE_INDEX_PATH` for a new artifact rather than overwriting the prior version. Treat indexes as private unless the underlying evidence is approved for sharing.
 
+Set `RETRIEVAL_MODE=semantic` to load the prebuilt index and embedding weights. Each question is embedded once; exact cosine search selects `RETRIEVAL_TOP_K` passages (default five), breaking ties by evidence ID. Linked conflict passages travel together. If the generator's actual token budget is exceeded, the lowest-ranked whole group is dropped; if even the best group cannot fit, the request fails explicitly. The offline trace records raw rankings separately from what the generator actually received. There is no similarity threshold or automatic fallback to full mode.
+
+Use `make eval-semantic MODEL_THREADS=6 EVAL_ARGS="-split development"` for a development check. The default remains `full`, which needs neither embedding weights nor an index.
+
 ## Offline evaluation
 
 `make eval-full EVAL_ARGS="-split development"` exercises the same service on the development split. `make eval-full` defaults to the owner-confirmed held-out split. The [first full-context baseline](evaluation/results/full/M07.md) records the 20-case result, failures, latency and limitations. To inspect it without rerunning inference, use the [offline report and review commands](evaluation/README.md#running-and-reviewing).

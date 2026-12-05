@@ -39,6 +39,7 @@ type Service struct {
 	retriever Retriever
 	generator Generator
 	issues    []issueRule
+	conflicts map[string]string
 	timeout   time.Duration
 	slot      sync.Mutex
 }
@@ -51,7 +52,7 @@ type issueRule struct {
 // New takes immutable corpus metadata. Literal alternatives within a group are
 // ORed; every group must match. Without curated groups, require the intact topic.
 func New(retriever Retriever, generator Generator, issues []knowledge.Issue, timeout time.Duration) *Service {
-	s := &Service{retriever: retriever, generator: generator, timeout: timeout}
+	s := &Service{retriever: retriever, generator: generator, timeout: timeout, conflicts: ConflictGroups(issues)}
 	for _, issue := range issues {
 		rule := issueRule{issue: issue}
 		groups := issue.MatchGroups
@@ -91,23 +92,31 @@ func (s *Service) Ask(ctx context.Context, question string) (Response, Trace, er
 }
 
 func (s *Service) ask(ctx context.Context, question string) (Response, Trace, error) {
-	chunks, err := s.retriever.Retrieve(ctx, question)
+	var chunks []knowledge.Chunk
+	var trace Trace
+	var err error
+	ranker, ranked := s.retriever.(rankedRetriever)
+	if ranked {
+		chunks, trace.Ranked, err = ranker.RetrieveRanked(ctx, question)
+	} else {
+		chunks, err = s.retriever.Retrieve(ctx, question)
+	}
 	if err != nil {
-		return failure(err, Trace{})
+		return failure(err, trace)
 	}
 	if err := ctx.Err(); err != nil {
-		return failure(err, Trace{})
+		return failure(err, trace)
 	}
 	if len(chunks) == 0 {
-		return refusal("insufficient_evidence"), Trace{}, nil
+		return refusal("insufficient_evidence"), trace, nil
 	}
 	if response, matched := s.knownIssue(question, chunks); matched {
-		return response, Trace{}, nil
+		return response, trace, nil
 	}
 	// Route without the corpus: an unrelated instruction must not prompt the
 	// answer decoder to select the closest available professional fact.
 	scope, err := s.generator.Generate(ctx, scopePrompt, scopeInput(question), scopeGrammar)
-	trace := Trace{Scope: scope.Text, ScopePromptTokens: scope.PromptTokens, ScopeOutputTokens: scope.OutputTokens}
+	trace.Scope, trace.ScopePromptTokens, trace.ScopeOutputTokens = scope.Text, scope.PromptTokens, scope.OutputTokens
 	if err != nil {
 		return failure(err, trace)
 	}
@@ -118,14 +127,27 @@ func (s *Service) ask(ctx context.Context, question string) (Response, Trace, er
 	default:
 		return failure(errors.New("invalid scope classification"), trace)
 	}
-	records, err := encodeRecords(chunks, s.issues)
-	if err != nil {
-		return failure(err, trace)
+	var result inference.Result
+	for {
+		if err = ctx.Err(); err != nil {
+			return failure(err, trace)
+		}
+		records, encodeErr := encodeRecords(chunks, s.issues)
+		if encodeErr != nil {
+			return failure(encodeErr, trace)
+		}
+		result, err = s.generator.GenerateWithRecords(ctx, SystemPrompt, records, question, groundedGrammar(chunks))
+		// Native ErrBudget precedes prefill. Only semantic mode can remove
+		// lower-ranked evidence; never drop the last group or split a conflict.
+		if !ranked || !errors.Is(err, inference.ErrBudget) {
+			break
+		}
+		n := lastGroupStart(chunks, s.conflicts)
+		if n == 0 {
+			break
+		}
+		chunks = chunks[:n]
 	}
-	if err := ctx.Err(); err != nil {
-		return failure(err, trace)
-	}
-	result, err := s.generator.GenerateWithRecords(ctx, SystemPrompt, records, question, groundedGrammar(chunks))
 	trace.Raw, trace.PromptTokens, trace.OutputTokens = result.Text, result.PromptTokens, result.OutputTokens
 	// PromptTokens is positive only after the entire prompt was supplied, not
 	// merely retrieved, tokenized, or partially submitted for prefill.

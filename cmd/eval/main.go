@@ -31,7 +31,7 @@ func main() {
 func command(ctx context.Context) error {
 	split := flag.String("split", "held_out", "held_out (owner-confirmed reporting set) or development")
 	dataset := flag.String("dataset", "", "label file (default: committed file for selected split)")
-	out := flag.String("out", "", "immutable artifact directory (default: evaluation/results/full or tmp/evaluation-dev)")
+	out := flag.String("out", "", "immutable artifact directory (default: evaluation/results/MODE or tmp/evaluation-dev)")
 	runPath := flag.String("report", "", "report on this saved run instead of starting inference")
 	review := flag.String("review", "", "completed manual review for -report")
 	template := flag.String("review-template", "", "write an unfilled review for -report; do not overwrite")
@@ -56,9 +56,6 @@ func command(ctx context.Context) error {
 		if *dataset == "" {
 			*dataset = "evaluation/dataset.json"
 		}
-		if *out == "" {
-			*out = "evaluation/results/full"
-		}
 	case "development":
 		if *dataset == "" {
 			*dataset = "evaluation/dev.json"
@@ -72,6 +69,9 @@ func command(ctx context.Context) error {
 	cfg, err := config.Load()
 	if err != nil {
 		return err
+	}
+	if *out == "" {
+		*out = filepath.Join("evaluation/results", cfg.RetrievalMode)
 	}
 	start := time.Now()
 	corpus, err := knowledge.Load(cfg.KnowledgeDir)

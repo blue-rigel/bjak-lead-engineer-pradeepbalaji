@@ -45,14 +45,15 @@ type Citation struct {
 
 // Trace is for offline diagnostics, never part of the user-facing response.
 type Trace struct {
-	Scope             string     `json:"scope,omitempty"`
-	ScopePromptTokens int        `json:"scope_prompt_tokens,omitempty"`
-	ScopeOutputTokens int        `json:"scope_output_tokens,omitempty"`
-	SuppliedIDs       []string   `json:"supplied_ids"`
-	Raw               string     `json:"raw"`
-	PromptTokens      int        `json:"prompt_tokens"`
-	OutputTokens      int        `json:"output_tokens"`
-	Validation        Validation `json:"validation"`
+	Ranked            []RankedEvidence `json:"ranked,omitempty"`
+	Scope             string           `json:"scope,omitempty"`
+	ScopePromptTokens int              `json:"scope_prompt_tokens,omitempty"`
+	ScopeOutputTokens int              `json:"scope_output_tokens,omitempty"`
+	SuppliedIDs       []string         `json:"supplied_ids"`
+	Raw               string           `json:"raw"`
+	PromptTokens      int              `json:"prompt_tokens"`
+	OutputTokens      int              `json:"output_tokens"`
+	Validation        Validation       `json:"validation"`
 }
 
 type Validation struct {

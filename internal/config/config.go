@@ -42,8 +42,8 @@ func load(lookup func(string) (string, bool)) (Config, error) {
 		return Config{}, fmt.Errorf("SERVER_PORT must be an integer from 1 to 65535")
 	}
 	mode := setting("RETRIEVAL_MODE", "full")
-	if mode != "full" {
-		return Config{}, fmt.Errorf("RETRIEVAL_MODE must be full; semantic retrieval is not implemented")
+	if mode != "full" && mode != "semantic" {
+		return Config{}, fmt.Errorf("RETRIEVAL_MODE must be full or semantic")
 	}
 	dir := setting("KNOWLEDGE_DIR", "./knowledge")
 	if strings.TrimSpace(dir) == "" {
@@ -56,6 +56,9 @@ func load(lookup func(string) (string, bool)) (Config, error) {
 		GenerationModelPath: setting("GENERATION_MODEL_PATH", "./models/LFM2.5-1.2B-Instruct-Q4_K_M.gguf")}
 	if strings.TrimSpace(c.YZMALib) == "" || strings.TrimSpace(c.GenerationModelPath) == "" {
 		return Config{}, fmt.Errorf("YZMA_LIB and GENERATION_MODEL_PATH must not be blank")
+	}
+	if mode == "semantic" && (strings.TrimSpace(c.EmbeddingModelPath) == "" || strings.TrimSpace(c.KnowledgeIndexPath) == "") {
+		return Config{}, fmt.Errorf("semantic mode requires EMBEDDING_MODEL_PATH and KNOWLEDGE_INDEX_PATH")
 	}
 	for _, opt := range []struct {
 		key, fallback string
