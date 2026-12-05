@@ -18,7 +18,7 @@ make smoke                # real generation across independent requests + real e
 make run MODEL_THREADS=6  # leave running; Ctrl-C to stop
 ```
 
-Open [127.0.0.1:8080](http://127.0.0.1:8080/). From another terminal:
+Open [127.0.0.1:8080](http://127.0.0.1:8080/). You can type while the model starts; Send unlocks automatically when the server is ready. From another terminal, check `/health` and wait for `ready` before sending a question:
 
 ```sh
 curl -sS http://127.0.0.1:8080/health
@@ -26,7 +26,7 @@ curl -sS http://127.0.0.1:8080/api/v1/ask \
   -H 'Content-Type: application/json' -d '{"question":"What is your name?"}'
 ```
 
-An answered claim includes the exact quote plus source, section and excerpt. Try “How many years have you worked with Go?” My CV documents Go projects but not a cumulative duration, so the bot replies “I can't confirm that from my records.” The next question replaces the result. The browser keeps no transcript or session cookie.
+Ask “What’s your highest education qualification?” for the highest documented degree in my CV, with its exact source. For generated replies the bot also checks whether the selected quotes answer the question. If evidence is insufficient, it offers a WhatsApp link with your question prefilled. Opening the link shares the question with WhatsApp; the bot does not send a message for you. The browser keeps no transcript or session cookie.
 
 `make setup` fetches about **1.04 GB of weights** (731 MB LFM2.5 + 310 MB EmbeddingGemma), plus the native archive, Go dependencies and notices. First-run transfer time depends on the connection. Setup checks hashes on reuse; inference requires neither a network connection nor an API key. [The lockfile](models.lock.json) pins revisions, hashes and licenses, including Liquid’s commercial-use restriction. Runtime Make targets apply command-line assignments ahead of `.env`, which overrides the shell; direct Go commands use only the process environment. Defaults are two CPU threads and `RETRIEVAL_MODE=full`; six threads reproduce the benchmark settings.
 

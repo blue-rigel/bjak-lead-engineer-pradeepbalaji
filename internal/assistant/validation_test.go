@@ -44,10 +44,10 @@ func TestValidatedClaimsUseTrustedPassages(t *testing.T) {
 		t.Fatalf("valid answer rejected or miscounted: %+v, %v", v, err)
 	}
 	want := Response{
-		Status: "answered", Answer: "My source says: “Checked error messages.” My source says: “Tested the parser.”",
+		Status: "answered", Answer: "“Checked error messages.” (log.md) “Tested the parser.” (notes.md)",
 		Claims: []Claim{
-			{Text: "My source says: “Checked error messages.”", Evidence: []Reference{{ID: "beta", Quote: "Checked error messages."}}},
-			{Text: "My source says: “Tested the parser.”", Evidence: []Reference{{ID: "alpha", Quote: "Tested the parser."}}},
+			{Text: "“Checked error messages.” (log.md)", Evidence: []Reference{{ID: "beta", Quote: "Checked error messages."}}},
+			{Text: "“Tested the parser.” (notes.md)", Evidence: []Reference{{ID: "alpha", Quote: "Tested the parser."}}},
 		},
 		Citations: []Citation{
 			{ID: "beta", Source: "log.md", Section: "Second", Excerpt: supplied[1].Text},
@@ -56,6 +56,21 @@ func TestValidatedClaimsUseTrustedPassages(t *testing.T) {
 	}
 	if !reflect.DeepEqual(out, want) {
 		t.Errorf("delivered response = %+v; want %+v", out, want)
+	}
+}
+
+func TestVoiceChangesTheAnswerNotItsEvidence(t *testing.T) {
+	const quote = "- Achieved sub-2-second page loads in the pilot, not in production."
+	chunk := knowledge.Chunk{ID: "pilot", Source: "cv.md", Section: "Delivery", Text: "Responsibilities:\n" + quote}
+	raw := `{"status":"answered","claims":[{"text":"Achieved sub-2-second page loads in the pilot, not in production.","evidence":[{"id":"pilot","quote":"` + quote + `"}]}]}`
+	out, _, err := validate(raw, []knowledge.Chunk{chunk})
+	const want = "I achieved sub-2-second page loads in the pilot, not in production."
+	if err != nil || out.Answer != want || !reflect.DeepEqual(out.Claims, []Claim{
+		{Text: want, Evidence: []Reference{{ID: chunk.ID, Quote: quote}}},
+	}) || !reflect.DeepEqual(out.Citations, []Citation{
+		{ID: chunk.ID, Source: chunk.Source, Section: chunk.Section, Excerpt: chunk.Text},
+	}) {
+		t.Fatalf("rendered achievement or its provenance changed: %+v, err=%v", out, err)
 	}
 }
 

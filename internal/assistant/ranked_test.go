@@ -44,7 +44,7 @@ func TestRankedBudgetKeepsConflictComponentsAtomic(t *testing.T) {
 				return inference.Result{Text: `{"status":"answered","claims":[{"text":"A source.","evidence":[{"id":"a","quote":"A source."}]}]}`, PromptTokens: 32}, nil
 			})
 			r := rankedFixture{FullContext{tc.corpus}, ranks}
-			resp, trace, err := New(r, gen, issues, time.Minute).Ask(t.Context(), "Example?")
+			resp, trace, err := New(r, gen, issues, time.Minute).Ask(t.Context(), "Which source?")
 			if resp.Status != tc.status || !slices.Equal(sizes, tc.wantCalls) || !slices.Equal(trace.Ranked, ranks) {
 				t.Fatalf("outcome=%v attempts=%v trace=%+v err=%v", resp.Status, sizes, trace, err)
 			}

@@ -75,6 +75,7 @@ func run(parent context.Context) (err error) {
 			rt.Close()
 		}
 	}()
+	log.Printf("CV chat starting at http://%s (retrieval=%s); wait for the ready message before sending questions", ln.Addr(), cfg.RetrievalMode)
 	corpus, err := knowledge.Load(cfg.KnowledgeDir)
 	if err != nil {
 		return fmt.Errorf("load knowledge: %w", err)

@@ -168,7 +168,7 @@ The CV lists the following technical expertise across the candidate's background
 - AI / ML Infra: Vertex AI, Kubeflow, MLflow, LLM Serving, RAG Pipelines.
 ## Education
 <!-- evidence-id: cv-education -->
-Master of Business Administration (MBA) — Change & Leadership Management
+My highest educational qualification is a Master of Business Administration (MBA) in Change & Leadership Management from the University of Roehampton.
 - Institution: University of Roehampton.
 - Location: London, UK.
 - Period: April 2024 – April 2025.

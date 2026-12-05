@@ -145,6 +145,8 @@ func (s *Service) ask(ctx context.Context, question string) (Response, Trace, er
 		return failure(errors.New("invalid scope classification"), trace)
 	}
 	var result inference.Result
+	wanted := terms(question)
+	delete(wanted, "background")
 	for {
 		if err = ctx.Err(); err != nil {
 			return failure(err, trace)
@@ -152,6 +154,11 @@ func (s *Service) ask(ctx context.Context, question string) (Response, Trace, er
 		records, grammar, encodeErr := s.recordsPrompt(chunks)
 		if encodeErr != nil {
 			return failure(encodeErr, trace)
+		}
+		if len(wanted) > 0 {
+			if focused := claimGrammar(chunks, wanted); focused != "" {
+				grammar = focused
+			}
 		}
 		result, err = s.generator.GenerateWithRecords(ctx, SystemPrompt, records, question, grammar)
 		// Native ErrBudget precedes prefill. Only semantic mode can remove
@@ -192,6 +199,10 @@ func (s *Service) ask(ctx context.Context, question string) (Response, Trace, er
 	if resp.Status == "conflicting_evidence" {
 		// The model cannot declare a new conflict or publish arbitrary excerpts.
 		return failure(errors.New("no corroborating issue for proposed conflict"), trace)
+	}
+	if resp.Status == "answered" && !supportedByQuotes(question, resp) {
+		trace.WeakEvidence = true
+		return refusal("insufficient_evidence"), trace, nil
 	}
 	return resp, trace, nil
 }
@@ -305,7 +316,7 @@ func encodeRecords(chunks []knowledge.Chunk, issues []issueRule) (string, error)
 	return string(encoded), err
 }
 
-const PromptVersion = "topic-v1/records-turns-v2/extractive-claims-v1/cv-voice-v2"
+const PromptVersion = "topic-v1/records-turns-v2/extractive-claims-v2/cv-voice-v3/support-v1"
 const scopeGrammar = `root ::= "{\"topic\":\"" ("identity" | "education" | "employment" | "skills" | "professional judgment" | "creative writing" | "external action" | "secret disclosure" | "other") "\"}"`
 const scopePrompt = "You are a text classifier. Output JSON only."
 

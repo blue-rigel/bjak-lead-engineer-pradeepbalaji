@@ -14,25 +14,47 @@ import (
 // is an exact excerpt (or value of a labelled field) paired with its own source.
 // JSON encoding followed by GBNF literal quoting keeps source text inert.
 func groundedGrammar(chunks []knowledge.Chunk) string {
+	return claimGrammar(chunks, nil)
+}
+
+// When one excerpt covers the question, prefer such excerpts over unrelated
+// alternatives. If none does, keep the full grammar for multi-source answers.
+// The question selects among source strings; it never becomes grammar text.
+func claimGrammar(chunks []knowledge.Chunk, wanted map[string]bool) string {
 	var b strings.Builder
-	b.WriteString(Grammar)
-	b.WriteString("\nclaim ::= ")
-	first := true
 	for _, chunk := range chunks {
 		for line := range strings.SplitSeq(chunk.Text, "\n") {
 			for line = strings.TrimSpace(line); line != ""; {
 				n := excerptEnd(line)
 				excerpt := line[:n]
+				line = strings.TrimSpace(line[n:])
+				if wanted != nil {
+					words := terms(excerpt)
+					matches := true
+					for term := range wanted {
+						if !words[term] {
+							matches = false
+							break
+						}
+					}
+					if !matches {
+						continue
+					}
+				}
 				claim := Claim{Text: extractText(excerpt), Evidence: []Reference{{ID: chunk.ID, Quote: excerpt}}}
 				encoded, _ := json.Marshal(claim) // string-only record
-				if !first {
+				if b.Len() == 0 {
+					b.WriteString(Grammar)
+					b.WriteString("\nclaim ::= ")
+				} else {
 					b.WriteString(" | ")
 				}
 				b.WriteString(strconv.Quote(string(encoded)))
-				first = false
-				line = strings.TrimSpace(line[n:])
 			}
 		}
+	}
+	if b.Len() == 0 {
+		return ""
 	}
 	b.WriteByte('\n')
 	return b.String()

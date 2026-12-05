@@ -49,6 +49,7 @@ type Trace struct {
 	Scope               string           `json:"scope,omitempty"`
 	ScopePromptTokens   int              `json:"scope_prompt_tokens,omitempty"`
 	ScopeOutputTokens   int              `json:"scope_output_tokens,omitempty"`
+	WeakEvidence        bool             `json:"weak_evidence,omitempty"`
 	SuppliedIDs         []string         `json:"supplied_ids"`
 	Raw                 string           `json:"raw"`
 	PromptTokens        int              `json:"prompt_tokens"`
@@ -71,7 +72,7 @@ func refusal(status string) Response {
 	var answer string
 	switch status {
 	case "insufficient_evidence":
-		answer = "I can't confirm that from my records."
+		answer = "I don't have enough data to answer that question."
 	case "clarification_required":
 		answer = "Which part of my experience would you like me to talk about?"
 	case "conflicting_evidence":

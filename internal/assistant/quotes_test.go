@@ -4,6 +4,8 @@ import (
 	"strings"
 	"testing"
 	"unicode/utf8"
+
+	"github.com/blue-rigel/bjak-lead-engineer-pradeepbalaji/internal/knowledge"
 )
 
 func TestCitationExcerptsRemainExactAndBounded(t *testing.T) {
@@ -22,5 +24,16 @@ func TestCitationExcerptsRemainExactAndBounded(t *testing.T) {
 			}
 			rest = strings.TrimSpace(rest[n:])
 		}
+	}
+}
+
+func TestFocusedClaimsUseOnlyCompleteEvidence(t *testing.T) {
+	chunks := []knowledge.Chunk{{ID: "ops", Text: "My primary platform is Alpine. My previous platform was Debian."}}
+	grammar := claimGrammar(chunks, terms("What is your primary platform?"))
+	if !strings.Contains(grammar, "Alpine") || strings.Contains(grammar, "Debian") {
+		t.Fatal("allowed an unrelated platform, or omitted the supported one")
+	}
+	if claimGrammar(chunks, terms("What is your primary platform version?")) != "" {
+		t.Fatal("a platform name alone cannot establish its version")
 	}
 }

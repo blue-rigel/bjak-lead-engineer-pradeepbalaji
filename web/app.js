@@ -10,6 +10,8 @@ const welcome = document.querySelector("#welcome");
 const exchange = document.querySelector("#exchange");
 const sent = document.querySelector("#sent");
 const reset = document.querySelector("#reset");
+const readiness = document.querySelector("#readiness");
+let ready = false;
 let pending = false;
 
 const outcomes = new Map([
@@ -37,11 +39,21 @@ function citation(record) {
   return group;
 }
 
-function render(data) {
+function render(data, askedQuestion) {
   const outcome = outcomes.get(data.status);
   if (!outcome || typeof data.answer !== "string") throw new Error("Invalid response");
   const view = document.createDocumentFragment();
-  view.append(text("p", data.answer));
+  const message = text("p", data.answer);
+  if (data.status === "insufficient_evidence") {
+    const link = text("a", "Contact me directly on WhatsApp.");
+    const url = new URL("https://wa.me/6596300302");
+    url.searchParams.set("text", askedQuestion);
+    link.href = url.href;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    message.append(" ", link);
+  }
+  view.append(message);
   if (data.status === "answered") {
     const evidence = document.createElement("details");
     evidence.className = "evidence";
@@ -66,9 +78,29 @@ function render(data) {
 }
 
 function controls() {
-  submit.disabled = pending || !question.value.trim();
+  submit.disabled = !ready || pending || !question.value.trim();
   reset.disabled = pending || (exchange.hidden && !question.value);
 }
+
+async function checkReadiness() {
+  try {
+    const response = await fetch("/health", { cache: "no-store" });
+    if (response.ok && (await response.json()).status === "ready") {
+      ready = true;
+      readiness.textContent = "";
+      readiness.hidden = true;
+      controls();
+      return;
+    }
+    if (response.status !== 503) throw new Error("Unexpected health response");
+    readiness.textContent = "Preparing my records. You can type now; Send will unlock when I’m ready.";
+  } catch {
+    readiness.textContent = "Can’t reach the chat server. Reconnecting…";
+  }
+  window.setTimeout(checkReadiness, 2000);
+}
+
+checkReadiness();
 
 question.addEventListener("input", controls);
 question.addEventListener("keydown", event => {
@@ -80,7 +112,9 @@ question.addEventListener("keydown", event => {
 for (const starter of document.querySelectorAll(".starters button")) {
   starter.addEventListener("click", () => {
     question.value = starter.textContent;
-    form.requestSubmit();
+    controls();
+    if (ready) form.requestSubmit();
+    else question.focus();
   });
 }
 reset.addEventListener("click", () => {
@@ -96,7 +130,7 @@ reset.addEventListener("click", () => {
 form.addEventListener("submit", async event => {
   event.preventDefault();
   const value = question.value.trim();
-  if (pending || !value) return;
+  if (!ready || pending || !value) return;
   pending = true;
   welcome.hidden = true;
   exchange.hidden = false;
@@ -115,14 +149,20 @@ form.addEventListener("submit", async event => {
       headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: value }),
     });
     if (!response.ok) {
-      statusLine.textContent = response.status === 503 ? "Service unavailable." :
+      if (response.status === 503) {
+        if (!question.value) question.value = value;
+        ready = false;
+        readiness.hidden = false;
+        checkReadiness();
+      }
+      statusLine.textContent = response.status === 503 ? "Chat unavailable for this request. Please try again." :
         response.status === 504 ? "Request timed out." :
         response.status < 500 ? "Question not accepted." : "Service error.";
       const error = await response.json().catch(() => null);
       if (typeof error?.answer === "string") result.append(text("p", error.answer));
       return;
     }
-    render(await response.json());
+    render(await response.json(), value);
   } catch {
     result.replaceChildren();
     statusLine.textContent = "Could not get a response. Please try again.";
