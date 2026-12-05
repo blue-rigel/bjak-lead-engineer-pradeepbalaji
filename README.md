@@ -2,7 +2,7 @@
 
 I’m Pradeep Balaji. This is my CV bot: ask about a system I built, a team I led, or a role I held. It answers in my voice using my CV and work notes, and shows the source so you can check what it says. It can’t look up current facts, remember a previous question or act on my behalf.
 
-**Check the sources, not just the wording.** In the [recorded evaluation](evaluation/results/M11.md), both retrieval modes passed **2/20** automated checks. Some answers quoted the wrong job accurately. Those runs used the earlier prompt; they are not measurements of the current CV persona.
+**Check the sources, not just the wording.** The [20 current acceptance questions](evaluation/dataset.json) are public examples of what this bot should answer, not a blind test. In the [historical held-out evaluation](evaluation/results/M11.md), both retrieval modes passed **2/20** automated checks. Some answers quoted the wrong job accurately. Those results describe the earlier prompt and corpus, not the current bot or its acceptance score.
 
 ## Run my CV bot locally
 
@@ -36,7 +36,9 @@ To measure the tradeoff on your machine, run `CVBOT_COMPARE_CACHE=1 MODEL_THREAD
 
 ## Inspect or reproduce the evaluation
 
-The fastest review needs no models. Replay the per-case scores and failure reasons from the original runs:
+**Current acceptance:** run `make eval-full MODEL_THREADS=6` or `make eval-semantic MODEL_THREADS=6` after setup. `make eval` follows `RETRIEVAL_MODE`, as does `make run`. All three default to [the requested 20 questions](evaluation/dataset.json), in order. They write immutable runs under `evaluation/results/acceptance/{full,semantic}/` and exit nonzero after saving if mandatory checks fail. Replay an artifact without inference with `go run ./cmd/eval -report "$RUN"` (`RUN` is the printed JSON path). Inspect each response and citation; passing a disclosed question’s phrase and evidence checks is not independent validation or human review.
+
+**Historical M07/M11 results:** replay the original runs without models or network:
 
 ```sh
 for run in evaluation/results/full/held_out-*.json evaluation/results/semantic/held_out-*.json; do
@@ -44,9 +46,9 @@ for run in evaluation/results/full/held_out-*.json evaluation/results/semantic/h
 done
 ```
 
-For **fresh inference**, use `make eval-full MODEL_THREADS=6` or `make eval-semantic MODEL_THREADS=6`. `make eval` follows `RETRIEVAL_MODE`, as does `make run`. These commands save a new result and **exit nonzero when mandatory checks fail**; that is different from failing to run. Use `EVAL_ARGS="-split development"` for changes under development; do not tune on the held-out questions. See the [frozen labels](evaluation/dataset.json), [scorer](internal/evaluation/score.go), [human review procedure](evaluation/README.md#running-and-reviewing) and [original results, including both run hashes](evaluation/results/M11.md).
+For fresh inference on a different split use `make eval EVAL_ARGS="-split development"` or `make eval-full MODEL_THREADS=6 EVAL_ARGS="-split held_out"`. The archived [held-out labels](evaluation/archive/held_out.json) were owner-confirmed before the original runs; the evaluator still enforces that gate. Fresh inference is not a reproduction of historical outputs unless the corpus, prompt, model and settings also match. See the [scorer](internal/evaluation/score.go), [human review procedure](evaluation/README.md#running-and-reviewing) and [original run hashes](evaluation/results/M11.md).
 
-| Held-out measurement (same 20 cases, six CPU threads) | Full context | Semantic |
+| Historical M07/M11 held-out measurement (six CPU threads) | Full context | Semantic |
 |---|---:|---:|
 | Automated case passes | 2/20 | 2/20 |
 | Required evidence groups supplied | 13/13 | 11/13 |
@@ -56,7 +58,7 @@ For **fresh inference**, use `make eval-full MODEL_THREADS=6` or `make eval-sema
 | Entire command wall time, including warm-up | 806 s | 196.355 s |
 | Estimated allocated compute per run | $0.1119 | $0.0273 |
 
-API spend was $0. The estimate assumes one machine reserved at a hypothetical $0.50/hour for the entire command, no extra idle time; it excludes downloads and index construction. It is not an invoice or a throughput measurement. I confirmed the **expected labels**, not the outputs; human correctness and groundedness remain **unmeasured**. Only 3/20 in either mode had both the required status and citations, already below the 17/20 release bar.
+Historical API spend was $0. The estimate assumes one machine reserved at a hypothetical $0.50/hour for the entire command, no extra idle time; it excludes downloads and index construction. It is not an invoice or a throughput measurement. I confirmed the **historical expected labels**, not the outputs; human correctness and groundedness remain **unmeasured** for those runs. Only 3/20 in either mode had both the required status and citations, already below the historical 17/20 release bar.
 
 Two failures explain why we kept the gate: asked about the last Engineering Manager role, semantic ranked the right passage first but answered about an SPH authentication service. Asked about purported Google employment, it described a GovTech lead role without naming GovTech; full context listed Google-issued certifications instead. Conversely, the phrase scorer missed a valid GovTech impact answer (“incidents” vs “incident”). A citation match is not a relevance or entailment judgment.
 
@@ -81,6 +83,8 @@ flowchart TD
 
 The bot draws on [my October 2026 CV](knowledge/cv.md) and [my work notes](knowledge/interview-qa.md). Drafts, fictional examples, contact details and external profile links were excluded. [Synthetic fixtures](internal/knowledge/testdata/synthetic) are tests, not my experience. The [issue register](knowledge/issues.json) distinguishes my overall career length from exact Go tenure; it does not assert no Go experience. My Bhutan engagement was a concurrent freelance role, not a conflicting employment date.
 
+Within a source section, put a short `**Topic:**` line directly above a `**Summary:**` line to make a facet easier to retrieve and quote. Use descriptive topics (not evaluation questions) and short, self-contained statements supported by that section. Preserve names, units and limits: a largest *documented* team is not a lifetime maximum. Distinguish a design proposal from a system I actually shipped. Keep case IDs, expected phrases and evaluation labels out of these notes.
+
 To update the corpus, review and redact the source first. Give each `##` section a stable `<!-- evidence-id: slug -->`; the loader normalizes CRLF, hashes the source and records its line range. Sections over 300 words split at paragraph boundaries; oversized paragraphs and duplicate IDs fail rather than silently truncating. Rerun the corpus/label checks and restart the service. Full mode needs no index. For semantic mode `make index KNOWLEDGE_INDEX_PATH=./data/knowledge-index-v2.json` builds a new immutable artifact; use that same path when serving. No rebuild is needed for the committed corpus and index.
 
 Semantic documents use `title: … | text: …` and queries `task: question answering | query: …`, with mean pooling and L2 normalization of 768 dimensions. Exact cosine search selects five passages by default, breaking ties by ID. Linked conflict passages stay together when trimming to budget. Startup rejects a stale or incompatible index; there is no silent fallback. Try it with `make run RETRIEVAL_MODE=semantic`.
@@ -91,7 +95,7 @@ Semantic documents use `title: … | text: …` and queries `task: question answ
 |---|---|---|
 | Run LFM2.5-1.2B Q4_K_M locally via yzma and llama.cpp. | A cloud model would transmit my source material; a larger local model was not benchmarked. The pinned small model ran on the available CPU. | No provider key or inference charge, but measured answer quality is inadequate. |
 | Keep **full** context as the reference. | Semantic search cut latency but lost two required evidence groups without improving case passes. | One model, all evidence and no index dependency at runtime. The original uncached full-context p95 missed the 15 s goal. |
-| Use immutable files, not a database or vector service. | The approved corpus has 29 passages and changes offline; exact search is sufficient. | Evidence and runs can be reproduced by hash; changes require deliberate rebuild/reload. |
+| Use immutable files, not a database or vector service. | The corpus is small and changes offline; exact search is sufficient. | Evidence and runs can be reproduced by hash; changes require deliberate rebuild/reload. |
 | Validate constrained selections instead of returning raw generation. | Fluency and valid JSON alone do not bind claims to evidence. | The validator checks supplied IDs and verbatim quotes before first-person rendering. It blocks invented references, not wrong-employer implications. |
 | Use one inference slot, no sessions. | An unbounded queue or shared chat history would obscure deadlines and risk mixing conversations. | Weights are reused, request contexts are fresh. Busy callers receive 503; one slow request occupies the replica. |
 

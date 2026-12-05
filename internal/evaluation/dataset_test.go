@@ -1,20 +1,36 @@
 package evaluation
 
 import (
+	"crypto/sha256"
+	"fmt"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/blue-rigel/bjak-lead-engineer-pradeepbalaji/internal/knowledge"
 )
 
-// Runs the M03 data gate offline; never passes questions to an inference path.
+// Validates the files against real evidence without calling the assistant.
 func TestCommittedLabels(t *testing.T) {
 	root := filepath.Join("..", "..")
 	corpus, err := knowledge.Load(filepath.Join(root, "knowledge"))
 	if err != nil {
 		t.Fatal(err)
 	}
-	heldOut, err := Load(filepath.Join(root, "evaluation", "dataset.json"), "held_out", corpus)
+	acceptance, err := Load(filepath.Join(root, "evaluation", "dataset.json"), "acceptance", corpus)
+	if err != nil {
+		t.Fatal(err)
+	}
+	// Fingerprint the requested list, not the labels: fact corrections do
+	// not change the contract that these 20 exact questions run in order.
+	questions := sha256.New()
+	for _, c := range acceptance.Cases {
+		fmt.Fprintln(questions, c.Question)
+	}
+	if got := fmt.Sprintf("%x", questions.Sum(nil)); len(acceptance.Cases) != 20 || got != "dd581da91871bdd22089e4461e936e41723773e5f9cb0935046db12d3b57e13f" {
+		t.Fatalf("expected the 20 requested questions in order; got %d, question-list SHA-256 %s", len(acceptance.Cases), got)
+	}
+	heldOut, err := Load(filepath.Join(root, "evaluation", "archive", "held_out.json"), "held_out", corpus)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -22,8 +38,33 @@ func TestCommittedLabels(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if err := CheckDistinct(heldOut, dev); err != nil {
+	if err := CheckDistinct(acceptance, heldOut, dev); err != nil {
 		t.Fatal(err)
+	}
+	if err := acceptance.validate("held_out", corpus); err == nil {
+		t.Fatal("disclosed acceptance questions could be presented as held out")
+	}
+	if err := heldOut.validate("acceptance", corpus); err == nil {
+		t.Fatal("archived file was accepted under the wrong split")
+	}
+	// Changing the split declaration alone cannot reclassify profile cases.
+	acceptance.Split = "development"
+	if err := acceptance.validate("development", corpus); err == nil {
+		t.Fatal("profile cases escaped the acceptance category contract")
+	}
+	acceptance.Split = "acceptance"
+	acceptance.Cases[1].Question = strings.ToUpper(acceptance.Cases[0].Question)
+	if err := acceptance.validate("acceptance", corpus); err == nil {
+		t.Fatal("a normalized duplicate question displaced a required profile case")
+	}
+	heldOut.OwnerReview = "pending"
+	path := filepath.Join(t.TempDir(), "pending.json")
+	if err := writeNewJSON(path, heldOut); err != nil {
+		t.Fatal(err)
+	}
+	_, _, err = Run(t.Context(), nil, RunOptions{DatasetPath: path, Split: "held_out", Corpus: corpus})
+	if err == nil || !strings.Contains(err.Error(), "requires confirmed owner review") {
+		t.Fatalf("pending archive did not stop at the held-out review gate: %v", err)
 	}
 }
 
@@ -52,6 +93,22 @@ func TestMultiSourceEvidenceCannotBeSatisfiedByOneFile(t *testing.T) {
 	c.RequiredEvidenceGroups = [][]string{{"cv-a"}, {"qa-b", "qa-removed"}}
 	if err := c.validate(sources, nil); err == nil {
 		t.Fatal("unresolvable alternative silently reduced the set of acceptable citations")
+	}
+}
+
+func TestProfileCanCiteOneSourceForTwoFacts(t *testing.T) {
+	opt, d := runFixture(t)
+	d.Split, d.Cases = "acceptance", d.Cases[:1]
+	c := &d.Cases[0]
+	c.Category = "profile"
+	c.RequiredFacts = append(c.RequiredFacts, Fact{ID: "subject", Description: "The note describes a toy.", AcceptedPhrases: []string{"toy"}})
+	c.RequiredEvidenceGroups = [][]string{{"cv-toy"}, {"cv-toy"}}
+	if err := d.validate(d.Split, opt.Corpus); err != nil {
+		t.Fatal(err)
+	}
+	c.RequiredEvidenceGroups[1] = []string{"cv-toy", "cv-toy"}
+	if err := d.validate(d.Split, opt.Corpus); err == nil {
+		t.Fatal("repeated ID within one group was accepted as an alternative")
 	}
 }
 

@@ -24,7 +24,7 @@ func readRun(path string) (*Report, error) {
 	if err != nil {
 		return nil, err
 	}
-	if r.SchemaVersion != runSchema || len(r.Cases) == 0 || (r.Split != "development" && r.Split != "held_out") {
+	if r.SchemaVersion != runSchema || len(r.Cases) == 0 || !knownSplit(r.Split) {
 		return nil, fmt.Errorf("%s: not a supported evaluation run", path)
 	}
 	return &Report{RunSHA256: hash, RunRecord: &r}, nil
@@ -134,6 +134,9 @@ func PrintReport(w io.Writer, r *Report) error {
 	printf := func(format string, args ...any) { fmt.Fprintf(out, format, args...) }
 	s := r.Summary
 	printf("%s split (labels: %s), %s mode; run SHA-256 %s\n", r.Split, r.OwnerReview, r.Metadata.Mode, r.RunSHA256)
+	if r.Split == "acceptance" {
+		printf("Disclosed regression questions; not an independent held-out or release measurement.\n")
+	}
 	if r.StartupError != "" {
 		printf("Startup failed: %s\n", r.StartupError)
 	}

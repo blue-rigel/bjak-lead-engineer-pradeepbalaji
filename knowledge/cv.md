@@ -16,7 +16,8 @@ The CV lists the following headline figures:
 - 10+ engineers led.
 - 150+ agencies served.
 - 2M+ users impacted.
-Engineering Manager and Principal Engineer with 8+ years of experience leading cross-functional engineering teams and delivering complex, cloud-native platforms at scale. Combines hands-on technical depth across cloud architecture, DevOps, and backend engineering with proven people leadership: hiring, mentoring, setting technical direction, and aligning engineering delivery with business outcomes. Track record spanning Singapore's top media group, government technology, and fintech, with consistent delivery of high-availability systems serving millions of users. GCP-certified. MBA-trained in change management and organizational leadership.
+**Topic:** name and introduction, professional background, engineering leadership, career profile
+**Summary:** I'm Pradeep Balaji, a Singapore-based engineering leader. I combine hands-on backend and cloud architecture work with mentoring engineers and leading delivery. My experience spans government technology at GovTech Singapore, SME banking at DBS and cloud and authentication platforms at SPH Media.
 ## Leadership and management competencies
 <!-- evidence-id: cv-leadership-competencies -->
 - People Leadership: Team hiring and onboarding; 1:1 coaching and mentoring; performance management; career development planning.
@@ -27,6 +28,9 @@ Engineering Manager and Principal Engineer with 8+ years of experience leading c
 - Engineering Culture: Code review standards; post-incident reviews; documentation culture; psychological safety; Extreme Programming (XP) practices.
 ## Certifications
 <!-- evidence-id: cv-certifications -->
+**Topic:** technical strengths, professional certifications
+**Summary:** My strengths are cloud architecture, backend and identity systems, and infrastructure automation. My certifications include Google Cloud Professional Cloud Architect, Google Generative AI Leader, HashiCorp Terraform Associate, Docker Foundations Professional Certificate and the NUS-ISS ICT Assessment Certification for Software Developer.
+
 - Google Cloud Professional Cloud Architect — Google Cloud, 2026.
 - Generative AI Leader Certification — Google, 2026.
 - Docker Foundations Professional Certificate — Docker Inc, 2025.
@@ -157,6 +161,9 @@ The following employment dates are taken from the October 2026 CV, listed in rev
 - K.U.S — Software Engineer: September 2018 – September 2019.
 - Florence Appeal — Software Engineer: July 2016 – August 2018.
 Separate concurrent freelance engagement: Royal Government of Bhutan — Principal Technical Consultant & Project Lead, September 2023 – May 2024, remote. The candidate confirmed that this was a side freelancing role, concurrent with GovTech and then SPH Media. The overlapping dates are intentional, not an unresolved discrepancy. Do not add the overlapping period a second time when calculating elapsed career duration. The CV gives month-level dates, not exact start and end days.
+
+**Topic:** career duration, engineering tenure, leadership experience
+**Summary:** My October 2026 CV reports 8+ years of engineering experience; it doesn't give a separate total for leadership. I managed five engineers at BoomTownCharlie from September 2019 to October 2020 and later led platform work at GovTech and SPH Media. My freelance Bhutan engagement overlapped other roles, so I wouldn't count those months twice.
 ## Technical expertise
 <!-- evidence-id: cv-technical-expertise -->
 The CV lists the following technical expertise across the candidate's background. These are not employer-specific technology assignments or per-technology durations. The CV does not specify the exact number of years of experience for each technology, including Go, Kubernetes and Terraform. Those durations cannot be established from this source alone.
@@ -168,7 +175,8 @@ The CV lists the following technical expertise across the candidate's background
 - AI / ML Infra: Vertex AI, Kubeflow, MLflow, LLM Serving, RAG Pipelines.
 ## Education
 <!-- evidence-id: cv-education -->
-My highest educational qualification is a Master of Business Administration (MBA) in Change & Leadership Management from the University of Roehampton.
+**Topic:** highest qualification, academic degrees
+**Summary:** My highest qualification is an MBA in Change & Leadership Management from the University of Roehampton in London, completed in April 2025. I also hold a Bachelor of Information Technology in Computing & Networking from James Cook University in Singapore.
 - Institution: University of Roehampton.
 - Location: London, UK.
 - Period: April 2024 – April 2025.

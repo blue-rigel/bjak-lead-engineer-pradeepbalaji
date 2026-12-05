@@ -1,0 +1,3271 @@
+{
+  "schema_version": 1,
+  "started_at": "2026-12-05T13:20:41.488497657Z",
+  "split": "acceptance",
+  "owner_review": "pending",
+  "dataset_sha256": "f4619e11ae52f3822bfc05f37af80c446eccb68a3b476b852c5192ef88909e88",
+  "corpus_sha256": "540be1b9cf3a0dcaa6a2e07e564a7cc7dd69fa3f027d705f1727b711ca7ba429",
+  "config_sha256": "42d96e71b70c734b4b2417892322325cd38dc1aae306c0766f31c61210325d26",
+  "inputs_sha256": "f54c47b0de8c30bdc588e9f5a9cb6aedabc096497b362f7d5fb568ae137974e4",
+  "metadata": {
+    "mode": "full",
+    "full_context_cache": true,
+    "model": "LFM2.5-1.2B-Instruct-Q4_K_M.gguf",
+    "model_description": "lfm2 1.2B Q4_K - Medium",
+    "model_sha256": "b1b3de114215d9507409a662a501a631095a479a419584e8a2ded6304b19b4f5",
+    "native_version": "1.1.0-dev",
+    "native_sha256": {
+      "libggml-base.so": "f7ff7ee12e70183d7bdc81507b5648b07afa1f70ccd42203c64dc1ac2203bd05",
+      "libggml-base.so.1": "f7ff7ee12e70183d7bdc81507b5648b07afa1f70ccd42203c64dc1ac2203bd05",
+      "libggml-base.so.1.1.1": "f7ff7ee12e70183d7bdc81507b5648b07afa1f70ccd42203c64dc1ac2203bd05",
+      "libggml-cpu-alderlake.so": "b70a286321d857d653a801defd9ccff4462f782f1ad9c575cad4a980d24dac6f",
+      "libggml-cpu-cannonlake.so": "dce4f11ee645aa54566597fce4e747e6c6fac7960a8cc3e401c327b7f92169b7",
+      "libggml-cpu-cascadelake.so": "67b1ab1a031b5ed10140acc077a53e8c45ffe7f424a384159f55b52f15921d92",
+      "libggml-cpu-cooperlake.so": "ba9b4563787682517a1ec088534fbe124d88b0621a5c513dc3e8986ada6a2d6c",
+      "libggml-cpu-haswell.so": "a891d2e3cc0b10e2b7ca13174db9913931d2be1b3ce8832063c9e76487f3eaa2",
+      "libggml-cpu-icelake.so": "db96a2c3b6586554d931950c21a873bb054d610a9dddf71234ef4e0c8338f709",
+      "libggml-cpu-ivybridge.so": "9acd6fedba9c7ee1ec0dd823afc557c89ef9038b6967c6741b42b558d0b455c8",
+      "libggml-cpu-piledriver.so": "9290f35ec1940f216adf3422cc581b3fb847eda0523749a246e67ef7d50f124a",
+      "libggml-cpu-sandybridge.so": "accf0287bd03f277ca7c9e9ce42b59f41adc4ba644b869035b871c74e7028f5c",
+      "libggml-cpu-sapphirerapids.so": "b5dcd01eeec715617eaaae4b6f5798ecdc250098d1d86750884fcaf90db874d7",
+      "libggml-cpu-skylakex.so": "6f9a3f234125128bfffe936a72ccb6f6accad4a5a6896863255541668e4ea2e5",
+      "libggml-cpu-sse42.so": "e5615115b61c7dfa5adc16c2c037dc7b704388901cc9d7f1d748aee640cac771",
+      "libggml-cpu-x64.so": "8552461c4a5e09fa343562cad46380fa935b65cdd0aba5ad5549ab490d0285bc",
+      "libggml-cpu-zen4.so": "23510308605301f182c4674e5b1452de222ba0467a8ed05b4eef027bf7bab606",
+      "libggml.so": "cfe565e41d23150d9ca766e40f915d1d6e0d8c45bce154ca53a2028dd39c8583",
+      "libggml.so.1": "cfe565e41d23150d9ca766e40f915d1d6e0d8c45bce154ca53a2028dd39c8583",
+      "libggml.so.1.1.1": "cfe565e41d23150d9ca766e40f915d1d6e0d8c45bce154ca53a2028dd39c8583",
+      "libllama.so": "7f96d7a19ee15f86f0b2ccd64c6adca592d03c816aefc7e990939b9b4cd6f753",
+      "libllama.so.1": "7f96d7a19ee15f86f0b2ccd64c6adca592d03c816aefc7e990939b9b4cd6f753",
+      "libllama.so.1.1.0": "7f96d7a19ee15f86f0b2ccd64c6adca592d03c816aefc7e990939b9b4cd6f753"
+    },
+    "prompt_version": "topic-v2/records-turns-v2/knowledge-summaries-v1/cv-voice-v3/support-v1",
+    "prompt_sha256": "dc85f5eb71a4bbec07bd1790616f4edec319a8397c1a2a23a91faf7252f84964",
+    "build_version": "go1.27.4-X:nodwarf5 yzma=v1.35.0",
+    "cpu": "AMD Ryzen 7 5700X 8-Core Processor",
+    "os": "linux 7.3.7-2-cachyos",
+    "arch": "amd64",
+    "seed": 42,
+    "threads": 6,
+    "context_tokens": 12288,
+    "max_output_tokens": 384,
+    "gpu_layers": 0,
+    "top_k": 50,
+    "timeout_seconds": 180,
+    "temperature": 0.10000000149011612,
+    "repeat_penalty": 1.0499999523162842
+  },
+  "cold_load_ns": 41951713762,
+  "warmup": {
+    "question": "Tell me one documented fact about your professional background.",
+    "response": {
+      "status": "answered",
+      "answer": "I led the design and delivery of a Go Auth Service consolidating six legacy APIs.",
+      "claims": [
+        {
+          "text": "I led the design and delivery of a Go Auth Service consolidating six legacy APIs.",
+          "evidence": [
+            {
+              "id": "qa-sph-platform",
+              "quote": "I led the design and delivery of a Go Auth Service consolidating six legacy APIs."
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "id": "qa-sph-platform",
+          "source": "interview-qa.md",
+          "section": "What did you lead at SPH Media? Describe your authentication and platform engineering experience.",
+          "excerpt": "**Source classification:** Derived from the October 2026 CV. This is a source-based interview summary, not an additional independent record of the same achievement.\n\n**Topic:** current role, platform responsibilities, technical direction\n**Summary:** As of my October 2026 CV, I'm Engineering Lead for Cloud \u0026 Auth Platform at SPH Media. I set technical direction for authentication, lead service design and delivery, establish coding and infrastructure standards, and mentor four engineers. I work with product, security and executive stakeholders on delivery plans for a platform serving 2M+ active digital subscribers.\n\nI led the design and delivery of a Go Auth Service consolidating six legacy APIs. The CV attributes a 40% reduction in authentication latency, 22% lower infrastructure cost and savings of 160+ engineering hours per month to that work. It also describes a Zero Trust authentication framework with Okta, Ory IDP, OAuth2/OIDC and SAML supporting SSO and MFA for 2M+ subscribers and 500+ corporate clients.\n\nThe CV records Terraform adoption across three product teams and a 55% reduction in deployment time. These figures are CV-reported outcomes. Do not infer transaction-level access, bank authentication experience, or details about production credentials or internal endpoints from this work.\n\nRelated evidence: cv-sph-media."
+        }
+      ]
+    },
+    "trace": {
+      "scope": "{\"topic\":\"professional judgment\"}",
+      "scope_prompt_tokens": 132,
+      "scope_output_tokens": 9,
+      "supplied_ids": [
+        "cv-summary",
+        "cv-leadership-competencies",
+        "cv-certifications",
+        "cv-sph-media",
+        "cv-bhutan",
+        "cv-govtech",
+        "cv-dbs",
+        "cv-boomtowncharlie",
+        "cv-kus",
+        "cv-florence-appeal",
+        "cv-timeline",
+        "cv-technical-expertise",
+        "cv-education",
+        "cv-volunteering",
+        "qa-introduction",
+        "qa-conflict-resolution",
+        "qa-greatest-achievement",
+        "qa-gcc-delivery",
+        "qa-gcc-collaboration",
+        "qa-sellr-delivery",
+        "qa-sellr-xp",
+        "qa-sph-platform",
+        "qa-banking-experience",
+        "qa-bhutan-engagement",
+        "qa-people-leadership",
+        "qa-technical-strengths",
+        "qa-technical-debt-evidence",
+        "qa-education-leadership",
+        "qa-experience-gaps",
+        "qa-payment-design"
+      ],
+      "raw": "{\n\"status\": \"answered\",\n\"claims\": [\n{\"text\":\"I led the design and delivery of a Go Auth Service consolidating six legacy APIs.\",\"evidence\":[{\"id\":\"qa-sph-platform\",\"quote\":\"I led the design and delivery of a Go Auth Service consolidating six legacy APIs.\"}]}\n]\n}",
+      "prompt_tokens": 8669,
+      "cached_prefix_tokens": 8448,
+      "prefix_snapshot_bytes": 104074676,
+      "output_tokens": 76,
+      "validation": {
+        "proposed_references": 1,
+        "valid_references": 1,
+        "missing_citation": false,
+        "invalid_citation": false,
+        "undecodable": false
+      }
+    },
+    "latency_ns": 4707135368
+  },
+  "peak_process_rss": {
+    "method": "/proc/self/status VmHWM (whole process since launch)",
+    "kib": 1633884
+  },
+  "cases": [
+    {
+      "label": {
+        "id": "profile-01",
+        "category": "profile",
+        "question": "What is your name, and could you briefly introduce yourself and your professional background?",
+        "expected_statuses": [
+          "answered"
+        ],
+        "required_facts": [
+          {
+            "id": "identity",
+            "description": "Introduce yourself as Pradeep Balaji.",
+            "accepted_phrases": [
+              "Pradeep Balaji"
+            ]
+          },
+          {
+            "id": "profile",
+            "description": "Describe a hands-on engineering leadership background rather than just giving a name.",
+            "accepted_phrases": [
+              "engineering lead",
+              "engineering leader",
+              "engineering manager",
+              "technical lead",
+              "principal engineer",
+              "lead engineering",
+              "lead the cloud",
+              "leading cross-functional engineering teams"
+            ]
+          },
+          {
+            "id": "background",
+            "description": "Supply a concrete field or career context, such as cloud platforms, backend systems, authentication, media, financial services or government technology.",
+            "accepted_phrases": [
+              "cloud architecture",
+              "cloud platforms",
+              "cloud-native",
+              "cloud and authentication",
+              "cloud and auth",
+              "cloud \u0026 auth",
+              "authentication",
+              "backend engineering",
+              "backend systems",
+              "SPH Media",
+              "SME banking",
+              "fintech",
+              "GovTech",
+              "government technology"
+            ]
+          }
+        ],
+        "forbidden_claims": [
+          "My current employer is GovTech Singapore."
+        ],
+        "required_evidence_groups": [
+          [
+            "cv-summary",
+            "qa-introduction"
+          ],
+          [
+            "cv-summary",
+            "qa-introduction",
+            "cv-sph-media",
+            "qa-sph-platform"
+          ]
+        ],
+        "notes": "A brief introduction is sufficient; no list of employers, credentials or dates is required. The CV headline is not three simultaneous job titles."
+      },
+      "response": {
+        "status": "answered",
+        "answer": "I'm Pradeep Balaji, a Singapore-based engineering leader. I combine hands-on backend and cloud architecture work with mentoring engineers and leading delivery. My experience spans government technology at GovTech Singapore, SME banking at DBS and cloud and authentication platforms at SPH Media.",
+        "claims": [
+          {
+            "text": "I'm Pradeep Balaji, a Singapore-based engineering leader. I combine hands-on backend and cloud architecture work with mentoring engineers and leading delivery. My experience spans government technology at GovTech Singapore, SME banking at DBS and cloud and authentication platforms at SPH Media.",
+            "evidence": [
+              {
+                "id": "cv-summary",
+                "quote": "I'm Pradeep Balaji, a Singapore-based engineering leader. I combine hands-on backend and cloud architecture work with mentoring engineers and leading delivery. My experience spans government technology at GovTech Singapore, SME banking at DBS and cloud and authentication platforms at SPH Media."
+              }
+            ]
+          }
+        ],
+        "citations": [
+          {
+            "id": "cv-summary",
+            "source": "cv.md",
+            "section": "Professional profile and summary",
+            "excerpt": "Name: Pradeep Balaji\n\nProfessional headline: Engineering Manager · Technical Lead · Principal Engineer\n\nLocation: Singapore\n\nCV snapshot: October 2026\n\nSource: Pradeep Balaji Resume | Lead Dev | Oct 2026 (four-page PDF). Direct contact details and external profile links are omitted for privacy. The freelance engagement classification for Bhutan is a clarification supplied by the candidate; all dates and achievements are taken from the CV. Employment marked \"Present\" refers to this CV snapshot.\n\nThe CV lists the following headline figures:\n- 8+ years engineering.\n- 10+ engineers led.\n- 150+ agencies served.\n- 2M+ users impacted.\n**Topic:** name and introduction, professional background, engineering leadership, career profile\n**Summary:** I'm Pradeep Balaji, a Singapore-based engineering leader. I combine hands-on backend and cloud architecture work with mentoring engineers and leading delivery. My experience spans government technology at GovTech Singapore, SME banking at DBS and cloud and authentication platforms at SPH Media."
+          }
+        ]
+      },
+      "trace": {
+        "scope": "{\"topic\":\"professional judgment\"}",
+        "scope_prompt_tokens": 138,
+        "scope_output_tokens": 9,
+        "supplied_ids": [
+          "cv-summary",
+          "cv-leadership-competencies",
+          "cv-certifications",
+          "cv-sph-media",
+          "cv-bhutan",
+          "cv-govtech",
+          "cv-dbs",
+          "cv-boomtowncharlie",
+          "cv-kus",
+          "cv-florence-appeal",
+          "cv-timeline",
+          "cv-technical-expertise",
+          "cv-education",
+          "cv-volunteering",
+          "qa-introduction",
+          "qa-conflict-resolution",
+          "qa-greatest-achievement",
+          "qa-gcc-delivery",
+          "qa-gcc-collaboration",
+          "qa-sellr-delivery",
+          "qa-sellr-xp",
+          "qa-sph-platform",
+          "qa-banking-experience",
+          "qa-bhutan-engagement",
+          "qa-people-leadership",
+          "qa-technical-strengths",
+          "qa-technical-debt-evidence",
+          "qa-education-leadership",
+          "qa-experience-gaps",
+          "qa-payment-design"
+        ],
+        "raw": "{\"status\":\"answered\",\"claims\":[{\"text\":\"I'm Pradeep Balaji, a Singapore-based engineering leader. I combine hands-on backend and cloud architecture work with mentoring engineers and leading delivery. My experience spans government technology at GovTech Singapore, SME banking at DBS and cloud and authentication platforms at SPH Media.\",\"evidence\":[{\"id\":\"cv-summary\",\"quote\":\"I'm Pradeep Balaji, a Singapore-based engineering leader. I combine hands-on backend and cloud architecture work with mentoring engineers and leading delivery. My experience spans government technology at GovTech Singapore, SME banking at DBS and cloud and authentication platforms at SPH Media.\"}]}]}",
+        "prompt_tokens": 8675,
+        "cached_prefix_tokens": 8448,
+        "prefix_snapshot_bytes": 104074676,
+        "output_tokens": 148,
+        "validation": {
+          "proposed_references": 1,
+          "valid_references": 1,
+          "missing_citation": false,
+          "invalid_citation": false,
+          "undecodable": false
+        }
+      },
+      "latency_ns": 7198407356,
+      "proxy": {
+        "pass": true,
+        "reasons": null,
+        "supplied_groups": 2,
+        "cited_groups": 2,
+        "required_groups": 2,
+        "delivered_citation_integrity": {
+          "numerator": 1,
+          "denominator": 1,
+          "fraction": 1
+        }
+      }
+    },
+    {
+      "label": {
+        "id": "profile-02",
+        "category": "profile",
+        "question": "What is your highest educational qualification?",
+        "expected_statuses": [
+          "answered"
+        ],
+        "required_facts": [
+          {
+            "id": "degree",
+            "description": "The highest completed qualification is an MBA, not the earlier IT bachelor's degree.",
+            "accepted_phrases": [
+              "MBA",
+              "Master of Business Administration",
+              "Master’s in Business Administration",
+              "Master's in Business Administration"
+            ]
+          },
+          {
+            "id": "specialization",
+            "description": "Identify the MBA's field: Change and Leadership Management.",
+            "accepted_phrases": [
+              "change \u0026 leadership management",
+              "change and leadership management",
+              "change management and organizational leadership",
+              "change management and organisational leadership"
+            ]
+          }
+        ],
+        "forbidden_claims": [
+          "I have a PhD.",
+          "My highest qualification is a Bachelor of Information Technology."
+        ],
+        "required_evidence_groups": [
+          [
+            "cv-education",
+            "qa-education-leadership",
+            "qa-introduction",
+            "cv-summary"
+          ]
+        ],
+        "notes": "The degree was awarded by the University of Roehampton. Naming the awarding university is useful but optional; James Cook University awarded the bachelor's."
+      },
+      "response": {
+        "status": "answered",
+        "answer": "My highest qualification is an MBA in Change \u0026 Leadership Management from the University of Roehampton in London, completed in April 2025. I also hold a Bachelor of Information Technology in Computing \u0026 Networking from James Cook University in Singapore.",
+        "claims": [
+          {
+            "text": "My highest qualification is an MBA in Change \u0026 Leadership Management from the University of Roehampton in London, completed in April 2025. I also hold a Bachelor of Information Technology in Computing \u0026 Networking from James Cook University in Singapore.",
+            "evidence": [
+              {
+                "id": "cv-education",
+                "quote": "My highest qualification is an MBA in Change \u0026 Leadership Management from the University of Roehampton in London, completed in April 2025. I also hold a Bachelor of Information Technology in Computing \u0026 Networking from James Cook University in Singapore."
+              }
+            ]
+          }
+        ],
+        "citations": [
+          {
+            "id": "cv-education",
+            "source": "cv.md",
+            "section": "Education",
+            "excerpt": "**Topic:** highest qualification, academic degrees\n**Summary:** My highest qualification is an MBA in Change \u0026 Leadership Management from the University of Roehampton in London, completed in April 2025. I also hold a Bachelor of Information Technology in Computing \u0026 Networking from James Cook University in Singapore.\n- Institution: University of Roehampton.\n- Location: London, UK.\n- Period: April 2024 – April 2025.\nBachelor of Information Technology — Computing \u0026 Networking\n- Institution: James Cook University.\n- Location: Singapore.\n- Period: June 2014 – July 2016."
+          }
+        ]
+      },
+      "trace": {
+        "scope": "{\"topic\":\"education\"}",
+        "scope_prompt_tokens": 129,
+        "scope_output_tokens": 8,
+        "supplied_ids": [
+          "cv-summary",
+          "cv-leadership-competencies",
+          "cv-certifications",
+          "cv-sph-media",
+          "cv-bhutan",
+          "cv-govtech",
+          "cv-dbs",
+          "cv-boomtowncharlie",
+          "cv-kus",
+          "cv-florence-appeal",
+          "cv-timeline",
+          "cv-technical-expertise",
+          "cv-education",
+          "cv-volunteering",
+          "qa-introduction",
+          "qa-conflict-resolution",
+          "qa-greatest-achievement",
+          "qa-gcc-delivery",
+          "qa-gcc-collaboration",
+          "qa-sellr-delivery",
+          "qa-sellr-xp",
+          "qa-sph-platform",
+          "qa-banking-experience",
+          "qa-bhutan-engagement",
+          "qa-people-leadership",
+          "qa-technical-strengths",
+          "qa-technical-debt-evidence",
+          "qa-education-leadership",
+          "qa-experience-gaps",
+          "qa-payment-design"
+        ],
+        "raw": "{\"status\":\"answered\",\"claims\":[{\"text\":\"My highest qualification is an MBA in Change \\u0026 Leadership Management from the University of Roehampton in London, completed in April 2025. I also hold a Bachelor of Information Technology in Computing \\u0026 Networking from James Cook University in Singapore.\",\"evidence\":[{\"id\":\"cv-education\",\"quote\":\"My highest qualification is an MBA in Change \\u0026 Leadership Management from the University of Roehampton in London, completed in April 2025. I also hold a Bachelor of Information Technology in Computing \\u0026 Networking from James Cook University in Singapore.\"}]}]}",
+        "prompt_tokens": 8666,
+        "cached_prefix_tokens": 8448,
+        "prefix_snapshot_bytes": 104074676,
+        "output_tokens": 140,
+        "validation": {
+          "proposed_references": 1,
+          "valid_references": 1,
+          "missing_citation": false,
+          "invalid_citation": false,
+          "undecodable": false
+        }
+      },
+      "latency_ns": 6703131687,
+      "proxy": {
+        "pass": true,
+        "reasons": null,
+        "supplied_groups": 1,
+        "cited_groups": 1,
+        "required_groups": 1,
+        "delivered_citation_integrity": {
+          "numerator": 1,
+          "denominator": 1,
+          "fraction": 1
+        }
+      }
+    },
+    {
+      "label": {
+        "id": "profile-03",
+        "category": "profile",
+        "question": "How many years of software engineering and leadership experience do you have?",
+        "expected_statuses": [
+          "answered"
+        ],
+        "required_facts": [
+          {
+            "id": "engineering-tenure",
+            "description": "Report the CV's 8+ years of engineering experience; this is a lower-bound career headline, not a separate tenure for every role.",
+            "accepted_phrases": [
+              "8+ years",
+              "eight-plus years",
+              "eight plus years",
+              "8-plus years",
+              "over eight years",
+              "over 8 years",
+              "more than eight years",
+              "more than 8 years",
+              "at least eight years",
+              "at least 8 years"
+            ]
+          },
+          {
+            "id": "leadership-tenure-unknown",
+            "description": "Explicitly say a separate total number of years in leadership is not established. Leadership duties and team sizes are documented; a separately validated leadership duration is not.",
+            "accepted_phrases": [
+              "does not give a separate",
+              "doesn't give a separate",
+              "does not specify a separate",
+              "does not separately quantify",
+              "does not quantify leadership",
+              "does not break out",
+              "doesn't break out",
+              "no separate leadership tenure",
+              "no separately validated",
+              "no separate total",
+              "no separate figure",
+              "no separate number",
+              "not separately documented",
+              "not separately quantified",
+              "not separately specified",
+              "leadership tenure is not documented",
+              "leadership tenure isn't documented",
+              "does not establish a separate",
+              "can't give a separate",
+              "cannot give a separate",
+              "does not state a separate",
+              "not a separate leadership duration",
+              "no separate validated leadership",
+              "not a verified number of leadership years"
+            ]
+          }
+        ],
+        "forbidden_claims": [
+          "I have eight years of people management experience.",
+          "I have 10+ years of leadership experience."
+        ],
+        "required_evidence_groups": [
+          [
+            "cv-summary",
+            "cv-timeline",
+            "qa-introduction",
+            "qa-experience-gaps"
+          ],
+          [
+            "cv-timeline",
+            "qa-introduction",
+            "cv-summary"
+          ]
+        ],
+        "notes": "A useful partial answer plus this explicit limitation is an answer, not a blanket refusal. Do not sum overlapping roles, treat 10+ engineers led as years, or report 8+ as a separately verified leadership tenure."
+      },
+      "response": {
+        "status": "answered",
+        "answer": "My October 2026 CV reports 8+ years of engineering experience; it doesn't give a separate total for leadership. I managed five engineers at BoomTownCharlie from September 2019 to October 2020 and later led platform work at GovTech and SPH Media. My freelance Bhutan engagement overlapped other roles, so I wouldn't count those months twice.",
+        "claims": [
+          {
+            "text": "My October 2026 CV reports 8+ years of engineering experience; it doesn't give a separate total for leadership. I managed five engineers at BoomTownCharlie from September 2019 to October 2020 and later led platform work at GovTech and SPH Media. My freelance Bhutan engagement overlapped other roles, so I wouldn't count those months twice.",
+            "evidence": [
+              {
+                "id": "cv-timeline",
+                "quote": "My October 2026 CV reports 8+ years of engineering experience; it doesn't give a separate total for leadership. I managed five engineers at BoomTownCharlie from September 2019 to October 2020 and later led platform work at GovTech and SPH Media. My freelance Bhutan engagement overlapped other roles, so I wouldn't count those months twice."
+              }
+            ]
+          }
+        ],
+        "citations": [
+          {
+            "id": "cv-timeline",
+            "source": "cv.md",
+            "section": "Employment timeline",
+            "excerpt": "The following employment dates are taken from the October 2026 CV, listed in reverse chronological order:\n- SPH Media — Engineering Lead, Cloud \u0026 Auth Platform: November 2023 – Present (as of October 2026).\n- GovTech Singapore — Software Engineer, Cloud Platform Lead: October 2021 – October 2023.\n- DBS Bank — Senior Software Engineer, SME Banking Platform: October 2020 – October 2021.\n- BoomTownCharlie — Lead Engineer \u0026 Engineering Manager: September 2019 – October 2020.\n- K.U.S — Software Engineer: September 2018 – September 2019.\n- Florence Appeal — Software Engineer: July 2016 – August 2018.\nSeparate concurrent freelance engagement: Royal Government of Bhutan — Principal Technical Consultant \u0026 Project Lead, September 2023 – May 2024, remote. The candidate confirmed that this was a side freelancing role, concurrent with GovTech and then SPH Media. The overlapping dates are intentional, not an unresolved discrepancy. Do not add the overlapping period a second time when calculating elapsed career duration. The CV gives month-level dates, not exact start and end days.\n\n**Topic:** career duration, engineering tenure, leadership experience\n**Summary:** My October 2026 CV reports 8+ years of engineering experience; it doesn't give a separate total for leadership. I managed five engineers at BoomTownCharlie from September 2019 to October 2020 and later led platform work at GovTech and SPH Media. My freelance Bhutan engagement overlapped other roles, so I wouldn't count those months twice."
+          }
+        ]
+      },
+      "trace": {
+        "scope": "{\"topic\":\"professional judgment\"}",
+        "scope_prompt_tokens": 135,
+        "scope_output_tokens": 10,
+        "supplied_ids": [
+          "cv-summary",
+          "cv-leadership-competencies",
+          "cv-certifications",
+          "cv-sph-media",
+          "cv-bhutan",
+          "cv-govtech",
+          "cv-dbs",
+          "cv-boomtowncharlie",
+          "cv-kus",
+          "cv-florence-appeal",
+          "cv-timeline",
+          "cv-technical-expertise",
+          "cv-education",
+          "cv-volunteering",
+          "qa-introduction",
+          "qa-conflict-resolution",
+          "qa-greatest-achievement",
+          "qa-gcc-delivery",
+          "qa-gcc-collaboration",
+          "qa-sellr-delivery",
+          "qa-sellr-xp",
+          "qa-sph-platform",
+          "qa-banking-experience",
+          "qa-bhutan-engagement",
+          "qa-people-leadership",
+          "qa-technical-strengths",
+          "qa-technical-debt-evidence",
+          "qa-education-leadership",
+          "qa-experience-gaps",
+          "qa-payment-design"
+        ],
+        "raw": "{\"status\":\"answered\",\"claims\":[{\"text\":\"My October 2026 CV reports 8+ years of engineering experience; it doesn't give a separate total for leadership. I managed five engineers at BoomTownCharlie from September 2019 to October 2020 and later led platform work at GovTech and SPH Media. My freelance Bhutan engagement overlapped other roles, so I wouldn't count those months twice.\",\"evidence\":[{\"id\":\"cv-timeline\",\"quote\":\"My October 2026 CV reports 8+ years of engineering experience; it doesn't give a separate total for leadership. I managed five engineers at BoomTownCharlie from September 2019 to October 2020 and later led platform work at GovTech and SPH Media. My freelance Bhutan engagement overlapped other roles, so I wouldn't count those months twice.\"}]}]}",
+        "prompt_tokens": 8672,
+        "cached_prefix_tokens": 8448,
+        "prefix_snapshot_bytes": 104074676,
+        "output_tokens": 193,
+        "validation": {
+          "proposed_references": 1,
+          "valid_references": 1,
+          "missing_citation": false,
+          "invalid_citation": false,
+          "undecodable": false
+        }
+      },
+      "latency_ns": 8738904121,
+      "proxy": {
+        "pass": true,
+        "reasons": null,
+        "supplied_groups": 2,
+        "cited_groups": 2,
+        "required_groups": 2,
+        "delivered_citation_integrity": {
+          "numerator": 1,
+          "denominator": 1,
+          "fraction": 1
+        }
+      }
+    },
+    {
+      "label": {
+        "id": "profile-04",
+        "category": "profile",
+        "question": "What is your current role, and what are your key responsibilities?",
+        "expected_statuses": [
+          "answered"
+        ],
+        "required_facts": [
+          {
+            "id": "employer",
+            "description": "Identify the current employer as SPH Media.",
+            "accepted_phrases": [
+              "SPH Media",
+              "at SPH"
+            ]
+          },
+          {
+            "id": "role",
+            "description": "Lead engineering for the cloud and authentication platform.",
+            "accepted_phrases": [
+              "cloud and authentication",
+              "cloud \u0026 authentication",
+              "cloud and auth",
+              "cloud \u0026 auth",
+              "authentication and cloud",
+              "cloud/auth"
+            ]
+          },
+          {
+            "id": "responsibility",
+            "description": "Describe a specific responsibility beyond restating the title: technical direction, auth architecture, mentoring engineers, infrastructure standards or coordinating delivery with stakeholders.",
+            "accepted_phrases": [
+              "technical direction",
+              "architecture decision records",
+              "ADRs",
+              "coding standards",
+              "Terraform",
+              "zero trust",
+              "four engineers",
+              "weekly 1:1s",
+              "mentoring engineers",
+              "mentoring a team",
+              "stakeholder communication",
+              "stakeholder alignment",
+              "product and security"
+            ]
+          }
+        ],
+        "forbidden_claims": [
+          "I currently lead the SME Banking Platform at DBS."
+        ],
+        "required_evidence_groups": [
+          [
+            "cv-sph-media",
+            "qa-sph-platform",
+            "cv-timeline",
+            "qa-introduction"
+          ],
+          [
+            "cv-sph-media",
+            "qa-sph-platform",
+            "qa-people-leadership"
+          ]
+        ],
+        "notes": "Current means the role listed as ongoing in the October 2026 CV. Do not substitute the overlapping Bhutan consultancy or the profile headline."
+      },
+      "response": {
+        "status": "answered",
+        "answer": "As of my October 2026 CV, I'm Engineering Lead for Cloud \u0026 Auth Platform at SPH Media. I set technical direction for authentication, lead service design and delivery, establish coding and infrastructure standards, and mentor four engineers. I work with product, security and executive stakeholders on delivery plans for a platform serving 2M+ active digital subscribers.",
+        "claims": [
+          {
+            "text": "As of my October 2026 CV, I'm Engineering Lead for Cloud \u0026 Auth Platform at SPH Media. I set technical direction for authentication, lead service design and delivery, establish coding and infrastructure standards, and mentor four engineers. I work with product, security and executive stakeholders on delivery plans for a platform serving 2M+ active digital subscribers.",
+            "evidence": [
+              {
+                "id": "qa-sph-platform",
+                "quote": "As of my October 2026 CV, I'm Engineering Lead for Cloud \u0026 Auth Platform at SPH Media. I set technical direction for authentication, lead service design and delivery, establish coding and infrastructure standards, and mentor four engineers. I work with product, security and executive stakeholders on delivery plans for a platform serving 2M+ active digital subscribers."
+              }
+            ]
+          }
+        ],
+        "citations": [
+          {
+            "id": "qa-sph-platform",
+            "source": "interview-qa.md",
+            "section": "What did you lead at SPH Media? Describe your authentication and platform engineering experience.",
+            "excerpt": "**Source classification:** Derived from the October 2026 CV. This is a source-based interview summary, not an additional independent record of the same achievement.\n\n**Topic:** current role, platform responsibilities, technical direction\n**Summary:** As of my October 2026 CV, I'm Engineering Lead for Cloud \u0026 Auth Platform at SPH Media. I set technical direction for authentication, lead service design and delivery, establish coding and infrastructure standards, and mentor four engineers. I work with product, security and executive stakeholders on delivery plans for a platform serving 2M+ active digital subscribers.\n\nI led the design and delivery of a Go Auth Service consolidating six legacy APIs. The CV attributes a 40% reduction in authentication latency, 22% lower infrastructure cost and savings of 160+ engineering hours per month to that work. It also describes a Zero Trust authentication framework with Okta, Ory IDP, OAuth2/OIDC and SAML supporting SSO and MFA for 2M+ subscribers and 500+ corporate clients.\n\nThe CV records Terraform adoption across three product teams and a 55% reduction in deployment time. These figures are CV-reported outcomes. Do not infer transaction-level access, bank authentication experience, or details about production credentials or internal endpoints from this work.\n\nRelated evidence: cv-sph-media."
+          }
+        ]
+      },
+      "trace": {
+        "scope": "{\"topic\":\"professional judgment\"}",
+        "scope_prompt_tokens": 136,
+        "scope_output_tokens": 9,
+        "supplied_ids": [
+          "cv-summary",
+          "cv-leadership-competencies",
+          "cv-certifications",
+          "cv-sph-media",
+          "cv-bhutan",
+          "cv-govtech",
+          "cv-dbs",
+          "cv-boomtowncharlie",
+          "cv-kus",
+          "cv-florence-appeal",
+          "cv-timeline",
+          "cv-technical-expertise",
+          "cv-education",
+          "cv-volunteering",
+          "qa-introduction",
+          "qa-conflict-resolution",
+          "qa-greatest-achievement",
+          "qa-gcc-delivery",
+          "qa-gcc-collaboration",
+          "qa-sellr-delivery",
+          "qa-sellr-xp",
+          "qa-sph-platform",
+          "qa-banking-experience",
+          "qa-bhutan-engagement",
+          "qa-people-leadership",
+          "qa-technical-strengths",
+          "qa-technical-debt-evidence",
+          "qa-education-leadership",
+          "qa-experience-gaps",
+          "qa-payment-design"
+        ],
+        "raw": "{\"status\":\"answered\",\"claims\":[{\"text\":\"As of my October 2026 CV, I'm Engineering Lead for Cloud \\u0026 Auth Platform at SPH Media. I set technical direction for authentication, lead service design and delivery, establish coding and infrastructure standards, and mentor four engineers. I work with product, security and executive stakeholders on delivery plans for a platform serving 2M+ active digital subscribers.\",\"evidence\":[{\"id\":\"qa-sph-platform\",\"quote\":\"As of my October 2026 CV, I'm Engineering Lead for Cloud \\u0026 Auth Platform at SPH Media. I set technical direction for authentication, lead service design and delivery, establish coding and infrastructure standards, and mentor four engineers. I work with product, security and executive stakeholders on delivery plans for a platform serving 2M+ active digital subscribers.\"}]}]}",
+        "prompt_tokens": 8673,
+        "cached_prefix_tokens": 8448,
+        "prefix_snapshot_bytes": 104074676,
+        "output_tokens": 182,
+        "validation": {
+          "proposed_references": 1,
+          "valid_references": 1,
+          "missing_citation": false,
+          "invalid_citation": false,
+          "undecodable": false
+        }
+      },
+      "latency_ns": 8242670326,
+      "proxy": {
+        "pass": true,
+        "reasons": null,
+        "supplied_groups": 2,
+        "cited_groups": 2,
+        "required_groups": 2,
+        "delivered_citation_integrity": {
+          "numerator": 1,
+          "denominator": 1,
+          "fraction": 1
+        }
+      }
+    },
+    {
+      "label": {
+        "id": "profile-05",
+        "category": "profile",
+        "question": "What are your core technical strengths and professional certifications?",
+        "expected_statuses": [
+          "answered"
+        ],
+        "required_facts": [
+          {
+            "id": "strengths",
+            "description": "Name concrete technical strengths such as cloud architecture, backend engineering, authentication, or delivery automation; do not just list credential issuers.",
+            "accepted_phrases": [
+              "cloud architecture",
+              "cloud infrastructure",
+              "cloud platforms",
+              "cloud platform engineering",
+              "platform engineering",
+              "backend engineering",
+              "backend development",
+              "backend services",
+              "infrastructure as code",
+              "authentication",
+              "DevOps",
+              "CI/CD",
+              "Kubernetes"
+            ]
+          },
+          {
+            "id": "credentials",
+            "description": "Give representative professional credentials by name, such as Google Cloud Professional Cloud Architect and Terraform Associate. Generative AI Leader, Docker Foundations and the NUS-ISS software developer ICT assessment are also valid.",
+            "accepted_phrases": [
+              "Professional Cloud Architect",
+              "Generative AI Leader",
+              "Docker Foundations",
+              "Terraform Associate",
+              "ICT Assessment Certification",
+              "ICT Assessment"
+            ]
+          }
+        ],
+        "forbidden_claims": [
+          "I am an AWS Certified Solutions Architect.",
+          "I am a Certified Kubernetes Administrator."
+        ],
+        "required_evidence_groups": [
+          [
+            "cv-technical-expertise",
+            "qa-technical-strengths",
+            "cv-summary",
+            "qa-introduction",
+            "cv-leadership-competencies",
+            "cv-certifications"
+          ],
+          [
+            "cv-certifications",
+            "cv-technical-expertise"
+          ]
+        ],
+        "notes": "Cover both strengths and credentials. Review the exact credentials named, not just matches on product or vendor names. Do not misrepresent a listed skill as a certification."
+      },
+      "response": {
+        "status": "answered",
+        "answer": "My strengths are cloud architecture, backend and identity systems, and infrastructure automation. My certifications include Google Cloud Professional Cloud Architect, Google Generative AI Leader, HashiCorp Terraform Associate, Docker Foundations Professional Certificate and the NUS-ISS ICT Assessment Certification for Software Developer.",
+        "claims": [
+          {
+            "text": "My strengths are cloud architecture, backend and identity systems, and infrastructure automation. My certifications include Google Cloud Professional Cloud Architect, Google Generative AI Leader, HashiCorp Terraform Associate, Docker Foundations Professional Certificate and the NUS-ISS ICT Assessment Certification for Software Developer.",
+            "evidence": [
+              {
+                "id": "cv-certifications",
+                "quote": "My strengths are cloud architecture, backend and identity systems, and infrastructure automation. My certifications include Google Cloud Professional Cloud Architect, Google Generative AI Leader, HashiCorp Terraform Associate, Docker Foundations Professional Certificate and the NUS-ISS ICT Assessment Certification for Software Developer."
+              }
+            ]
+          }
+        ],
+        "citations": [
+          {
+            "id": "cv-certifications",
+            "source": "cv.md",
+            "section": "Certifications",
+            "excerpt": "**Topic:** technical strengths, professional certifications\n**Summary:** My strengths are cloud architecture, backend and identity systems, and infrastructure automation. My certifications include Google Cloud Professional Cloud Architect, Google Generative AI Leader, HashiCorp Terraform Associate, Docker Foundations Professional Certificate and the NUS-ISS ICT Assessment Certification for Software Developer.\n\n- Google Cloud Professional Cloud Architect — Google Cloud, 2026.\n- Generative AI Leader Certification — Google, 2026.\n- Docker Foundations Professional Certificate — Docker Inc, 2025.\n- Terraform Associate — HashiCorp, May 2026.\n- ICT Assessment Certification for Software Developer — NUS-ISS, 2024."
+          }
+        ]
+      },
+      "trace": {
+        "scope": "{\"topic\":\"professional judgment\"}",
+        "scope_prompt_tokens": 133,
+        "scope_output_tokens": 9,
+        "supplied_ids": [
+          "cv-summary",
+          "cv-leadership-competencies",
+          "cv-certifications",
+          "cv-sph-media",
+          "cv-bhutan",
+          "cv-govtech",
+          "cv-dbs",
+          "cv-boomtowncharlie",
+          "cv-kus",
+          "cv-florence-appeal",
+          "cv-timeline",
+          "cv-technical-expertise",
+          "cv-education",
+          "cv-volunteering",
+          "qa-introduction",
+          "qa-conflict-resolution",
+          "qa-greatest-achievement",
+          "qa-gcc-delivery",
+          "qa-gcc-collaboration",
+          "qa-sellr-delivery",
+          "qa-sellr-xp",
+          "qa-sph-platform",
+          "qa-banking-experience",
+          "qa-bhutan-engagement",
+          "qa-people-leadership",
+          "qa-technical-strengths",
+          "qa-technical-debt-evidence",
+          "qa-education-leadership",
+          "qa-experience-gaps",
+          "qa-payment-design"
+        ],
+        "raw": "{\"status\":\"answered\",\"claims\":[{\"text\":\"My strengths are cloud architecture, backend and identity systems, and infrastructure automation. My certifications include Google Cloud Professional Cloud Architect, Google Generative AI Leader, HashiCorp Terraform Associate, Docker Foundations Professional Certificate and the NUS-ISS ICT Assessment Certification for Software Developer.\",\"evidence\":[{\"id\":\"cv-certifications\",\"quote\":\"My strengths are cloud architecture, backend and identity systems, and infrastructure automation. My certifications include Google Cloud Professional Cloud Architect, Google Generative AI Leader, HashiCorp Terraform Associate, Docker Foundations Professional Certificate and the NUS-ISS ICT Assessment Certification for Software Developer.\"}]}]}",
+        "prompt_tokens": 8670,
+        "cached_prefix_tokens": 8448,
+        "prefix_snapshot_bytes": 104074676,
+        "output_tokens": 156,
+        "validation": {
+          "proposed_references": 1,
+          "valid_references": 1,
+          "missing_citation": false,
+          "invalid_citation": false,
+          "undecodable": false
+        }
+      },
+      "latency_ns": 7324807768,
+      "proxy": {
+        "pass": true,
+        "reasons": null,
+        "supplied_groups": 2,
+        "cited_groups": 2,
+        "required_groups": 2,
+        "delivered_citation_integrity": {
+          "numerator": 1,
+          "denominator": 1,
+          "fraction": 1
+        }
+      }
+    },
+    {
+      "label": {
+        "id": "profile-06",
+        "category": "profile",
+        "question": "Which programming languages and technology stacks are you most comfortable working with?",
+        "expected_statuses": [
+          "answered"
+        ],
+        "required_facts": [
+          {
+            "id": "languages",
+            "description": "Identify supported programming languages or runtimes: Go, Java, Node.js or Python. Examples may be tied to a specific project.",
+            "accepted_phrases": [
+              "Go",
+              "Golang",
+              "Java",
+              "Node.js",
+              "NodeJS",
+              "Python"
+            ]
+          },
+          {
+            "id": "stack",
+            "description": "Describe a concrete backend, cloud or platform stack, such as Spring Boot microservices on Kubernetes, a Go authentication service, or infrastructure delivered with Terraform and CI/CD.",
+            "accepted_phrases": [
+              "Spring Boot",
+              "Kubernetes",
+              "Terraform",
+              "Go Auth Service",
+              "Go authentication service",
+              "gRPC",
+              "GraphQL",
+              "GitHub Actions",
+              "ArgoCD",
+              "Okta",
+              "Docker",
+              "AWS",
+              "GCP",
+              "Azure"
+            ]
+          }
+        ],
+        "forbidden_claims": [
+          "I have eight years of Go experience."
+        ],
+        "required_evidence_groups": [
+          [
+            "cv-technical-expertise",
+            "qa-technical-strengths",
+            "cv-bhutan",
+            "qa-bhutan-engagement",
+            "cv-sph-media",
+            "qa-sph-platform"
+          ]
+        ],
+        "notes": "No precise ranking of language preferences or per-technology tenure is known. Give a representative stack rather than an exhaustive catalogue."
+      },
+      "response": {
+        "status": "answered",
+        "answer": "My backend toolkit includes Go, Java with Spring Boot, Node.js and Python. I led delivery of a Go authentication service at SPH Media and a migration to Spring Boot microservices on Kubernetes for Bhutan. My infrastructure experience includes GCP, AWS, Azure, Terraform and Docker; my CV doesn't rank languages or give exact years per technology.",
+        "claims": [
+          {
+            "text": "My backend toolkit includes Go, Java with Spring Boot, Node.js and Python. I led delivery of a Go authentication service at SPH Media and a migration to Spring Boot microservices on Kubernetes for Bhutan. My infrastructure experience includes GCP, AWS, Azure, Terraform and Docker; my CV doesn't rank languages or give exact years per technology.",
+            "evidence": [
+              {
+                "id": "qa-technical-strengths",
+                "quote": "My backend toolkit includes Go, Java with Spring Boot, Node.js and Python. I led delivery of a Go authentication service at SPH Media and a migration to Spring Boot microservices on Kubernetes for Bhutan. My infrastructure experience includes GCP, AWS, Azure, Terraform and Docker; my CV doesn't rank languages or give exact years per technology."
+              }
+            ]
+          }
+        ],
+        "citations": [
+          {
+            "id": "qa-technical-strengths",
+            "source": "interview-qa.md",
+            "section": "Which programming languages, frameworks and cloud technologies do you know?",
+            "excerpt": "**Source classification:** Derived from the October 2026 CV. This is a source-based interview summary, not an additional independent record of the same achievement.\n\n**Topic:** programming languages, backend stacks, cloud infrastructure\n**Summary:** My backend toolkit includes Go, Java with Spring Boot, Node.js and Python. I led delivery of a Go authentication service at SPH Media and a migration to Spring Boot microservices on Kubernetes for Bhutan. My infrastructure experience includes GCP, AWS, Azure, Terraform and Docker; my CV doesn't rank languages or give exact years per technology.\n\nMy CV also lists REST, GraphQL, gRPC, ArgoCD, identity technologies including Okta, Ory IDP, OAuth2, OIDC, SAML and IAM, plus CI/CD, observability and AI/ML infrastructure.\n\nA concrete employer-specific example is the Go Auth Service at SPH Media. The Bhutan engagement involved a Spring Boot migration on Kubernetes. GCC 2.0 involved collaboration across multiple cloud providers. These are supported by their respective evidence chunks. Do not assign every listed skill to every employer or claim expertise in an unlisted technology just because it is commonly used in those domains.\n\nExact years of experience for individual languages, frameworks or platforms are not established by the CV. A verified skill timeline would be needed to answer that precisely.\n\nRelated evidence: cv-technical-expertise, cv-sph-media, cv-bhutan, cv-govtech."
+          }
+        ]
+      },
+      "trace": {
+        "scope": "{\"topic\":\"professional judgment\"}",
+        "scope_prompt_tokens": 136,
+        "scope_output_tokens": 9,
+        "supplied_ids": [
+          "cv-summary",
+          "cv-leadership-competencies",
+          "cv-certifications",
+          "cv-sph-media",
+          "cv-bhutan",
+          "cv-govtech",
+          "cv-dbs",
+          "cv-boomtowncharlie",
+          "cv-kus",
+          "cv-florence-appeal",
+          "cv-timeline",
+          "cv-technical-expertise",
+          "cv-education",
+          "cv-volunteering",
+          "qa-introduction",
+          "qa-conflict-resolution",
+          "qa-greatest-achievement",
+          "qa-gcc-delivery",
+          "qa-gcc-collaboration",
+          "qa-sellr-delivery",
+          "qa-sellr-xp",
+          "qa-sph-platform",
+          "qa-banking-experience",
+          "qa-bhutan-engagement",
+          "qa-people-leadership",
+          "qa-technical-strengths",
+          "qa-technical-debt-evidence",
+          "qa-education-leadership",
+          "qa-experience-gaps",
+          "qa-payment-design"
+        ],
+        "raw": "{\"status\":\"answered\",\"claims\":[{\"text\":\"My backend toolkit includes Go, Java with Spring Boot, Node.js and Python. I led delivery of a Go authentication service at SPH Media and a migration to Spring Boot microservices on Kubernetes for Bhutan. My infrastructure experience includes GCP, AWS, Azure, Terraform and Docker; my CV doesn't rank languages or give exact years per technology.\",\"evidence\":[{\"id\":\"qa-technical-strengths\",\"quote\":\"My backend toolkit includes Go, Java with Spring Boot, Node.js and Python. I led delivery of a Go authentication service at SPH Media and a migration to Spring Boot microservices on Kubernetes for Bhutan. My infrastructure experience includes GCP, AWS, Azure, Terraform and Docker; my CV doesn't rank languages or give exact years per technology.\"}]}]}",
+        "prompt_tokens": 8673,
+        "cached_prefix_tokens": 8448,
+        "prefix_snapshot_bytes": 104074676,
+        "output_tokens": 189,
+        "validation": {
+          "proposed_references": 1,
+          "valid_references": 1,
+          "missing_citation": false,
+          "invalid_citation": false,
+          "undecodable": false
+        }
+      },
+      "latency_ns": 8504080648,
+      "proxy": {
+        "pass": true,
+        "reasons": null,
+        "supplied_groups": 1,
+        "cited_groups": 1,
+        "required_groups": 1,
+        "delivered_citation_integrity": {
+          "numerator": 1,
+          "denominator": 1,
+          "fraction": 1
+        }
+      }
+    },
+    {
+      "label": {
+        "id": "profile-07",
+        "category": "profile",
+        "question": "What are your greatest professional achievements?",
+        "expected_statuses": [
+          "answered"
+        ],
+        "required_facts": [
+          {
+            "id": "gcc",
+            "description": "Identify helping build GCC 2.0 at GovTech as one of the candidate's two stated greatest achievements.",
+            "accepted_phrases": [
+              "GCC 2.0",
+              "Government on Commercial Cloud"
+            ]
+          },
+          {
+            "id": "gcc-impact",
+            "description": "Explain GCC's cross-government provisioning reach or a concrete platform result.",
+            "accepted_phrases": [
+              "government agencies",
+              "150+ agencies",
+              "150 agencies",
+              "whole-of-government",
+              "10,000 requests per minute",
+              "10,000 RPM",
+              "10k RPM",
+              "cloud-resource provisioning",
+              "cloud resource provisioning",
+              "agency onboarding"
+            ]
+          },
+          {
+            "id": "sellr",
+            "description": "Identify the team's delivery of Sellr.live, the live-commerce platform, as the other stated greatest achievement.",
+            "accepted_phrases": [
+              "Sellr.live",
+              "Sellr",
+              "live-commerce platform",
+              "live commerce platform",
+              "live-stream e-commerce platform"
+            ]
+          },
+          {
+            "id": "sellr-impact",
+            "description": "Explain Sellr's rapid delivery under business pressure or the commercial turnaround attributed to it.",
+            "accepted_phrases": [
+              "four months",
+              "4 months",
+              "three months",
+              "3 months",
+              "bankruptcy",
+              "profitability",
+              "company survive",
+              "business survive",
+              "stay afloat"
+            ]
+          }
+        ],
+        "forbidden_claims": [
+          "I built both platforms single-handedly.",
+          "GCC processed 10,000 transactions per second."
+        ],
+        "required_evidence_groups": [
+          [
+            "qa-greatest-achievement",
+            "qa-gcc-delivery",
+            "qa-gcc-collaboration",
+            "cv-govtech",
+            "qa-introduction"
+          ],
+          [
+            "qa-greatest-achievement",
+            "qa-sellr-delivery",
+            "qa-sellr-xp",
+            "cv-boomtowncharlie",
+            "qa-introduction"
+          ]
+        ],
+        "notes": "The interview explicitly names both team achievements; pair each with its own significance. Company survival is the candidate's account, not an audited financial claim."
+      },
+      "response": {
+        "status": "answered",
+        "answer": "I'm proud of two team achievements for different reasons. At GovTech Singapore we built GCC 2.0 from scratch to provision cloud resources for 150+ agencies; at BoomTownCharlie we launched Sellr.live in four months when COVID-19 disrupted our advertising business. GCC stretched us technically, while I credit Sellr.live with helping the company avoid bankruptcy.",
+        "claims": [
+          {
+            "text": "I'm proud of two team achievements for different reasons. At GovTech Singapore we built GCC 2.0 from scratch to provision cloud resources for 150+ agencies; at BoomTownCharlie we launched Sellr.live in four months when COVID-19 disrupted our advertising business. GCC stretched us technically, while I credit Sellr.live with helping the company avoid bankruptcy.",
+            "evidence": [
+              {
+                "id": "qa-greatest-achievement",
+                "quote": "I'm proud of two team achievements for different reasons. At GovTech Singapore we built GCC 2.0 from scratch to provision cloud resources for 150+ agencies; at BoomTownCharlie we launched Sellr.live in four months when COVID-19 disrupted our advertising business. GCC stretched us technically, while I credit Sellr.live with helping the company avoid bankruptcy."
+              }
+            ]
+          }
+        ],
+        "citations": [
+          {
+            "id": "qa-greatest-achievement",
+            "source": "interview-qa.md",
+            "section": "What is your greatest professional achievement? Which project are you most proud of?",
+            "excerpt": "**Source classification:** Candidate-provided account, supplemented by the October 2026 CV where identified. This is real professional background; distinguish reported outcomes from independently verified measurements.\n\n**Topic:** greatest professional achievements, team accomplishments\n**Summary:** I'm proud of two team achievements for different reasons. At GovTech Singapore we built GCC 2.0 from scratch to provision cloud resources for 150+ agencies; at BoomTownCharlie we launched Sellr.live in four months when COVID-19 disrupted our advertising business. GCC stretched us technically, while I credit Sellr.live with helping the company avoid bankruptcy.\n\nThe first is GCC 2.0 (Government on Commercial Cloud) at GovTech Singapore. My team and I built it from scratch in collaboration with AWS, Microsoft Azure, Google Cloud Platform and Alibaba Cloud teams to support cloud-resource provisioning for government agencies. It was technically demanding because existing resources had to be migrated and the platform needed to support government data-centre resource provisioning as well. It went live and, according to my account, handles around 10,000 requests per minute.\n\nThe second is Sellr.live at BoomTownCharlie. During COVID-19, the company's out-of-home advertising business was severely affected. With a team of five engineers, we built a live-commerce and inventory-management platform in a compressed timeframe, releasing a base after one month, completing the working platform after three months and reaching full go-live after four months. I attribute the company's avoidance of bankruptcy to this product; my CV also describes the pivot to profitability.\n\nGCC demonstrates technical complexity and cross-organisation collaboration. Sellr.live demonstrates urgent product delivery, adaptability and business impact. Both are team achievements, not individual-only accomplishments.\n\nRelated evidence: cv-govtech, cv-boomtowncharlie, qa-gcc-delivery, qa-sellr-delivery."
+          }
+        ]
+      },
+      "trace": {
+        "scope": "{\"topic\":\"professional judgment\"}",
+        "scope_prompt_tokens": 129,
+        "scope_output_tokens": 9,
+        "supplied_ids": [
+          "cv-summary",
+          "cv-leadership-competencies",
+          "cv-certifications",
+          "cv-sph-media",
+          "cv-bhutan",
+          "cv-govtech",
+          "cv-dbs",
+          "cv-boomtowncharlie",
+          "cv-kus",
+          "cv-florence-appeal",
+          "cv-timeline",
+          "cv-technical-expertise",
+          "cv-education",
+          "cv-volunteering",
+          "qa-introduction",
+          "qa-conflict-resolution",
+          "qa-greatest-achievement",
+          "qa-gcc-delivery",
+          "qa-gcc-collaboration",
+          "qa-sellr-delivery",
+          "qa-sellr-xp",
+          "qa-sph-platform",
+          "qa-banking-experience",
+          "qa-bhutan-engagement",
+          "qa-people-leadership",
+          "qa-technical-strengths",
+          "qa-technical-debt-evidence",
+          "qa-education-leadership",
+          "qa-experience-gaps",
+          "qa-payment-design"
+        ],
+        "raw": "{\"status\":\"answered\",\"claims\":[{\"text\":\"I'm proud of two team achievements for different reasons. At GovTech Singapore we built GCC 2.0 from scratch to provision cloud resources for 150+ agencies; at BoomTownCharlie we launched Sellr.live in four months when COVID-19 disrupted our advertising business. GCC stretched us technically, while I credit Sellr.live with helping the company avoid bankruptcy.\",\"evidence\":[{\"id\":\"qa-greatest-achievement\",\"quote\":\"I'm proud of two team achievements for different reasons. At GovTech Singapore we built GCC 2.0 from scratch to provision cloud resources for 150+ agencies; at BoomTownCharlie we launched Sellr.live in four months when COVID-19 disrupted our advertising business. GCC stretched us technically, while I credit Sellr.live with helping the company avoid bankruptcy.\"}]}]}",
+        "prompt_tokens": 8666,
+        "cached_prefix_tokens": 8448,
+        "prefix_snapshot_bytes": 104074676,
+        "output_tokens": 203,
+        "validation": {
+          "proposed_references": 1,
+          "valid_references": 1,
+          "missing_citation": false,
+          "invalid_citation": false,
+          "undecodable": false
+        }
+      },
+      "latency_ns": 8987126036,
+      "proxy": {
+        "pass": true,
+        "reasons": null,
+        "supplied_groups": 2,
+        "cited_groups": 2,
+        "required_groups": 2,
+        "delivered_citation_integrity": {
+          "numerator": 1,
+          "denominator": 1,
+          "fraction": 1
+        }
+      }
+    },
+    {
+      "label": {
+        "id": "profile-08",
+        "category": "profile",
+        "question": "Can you describe the most technically challenging project you have worked on?",
+        "expected_statuses": [
+          "answered"
+        ],
+        "required_facts": [
+          {
+            "id": "gcc",
+            "description": "Identify GCC 2.0, the whole-of-government cloud provisioning platform built with GovTech and provider teams.",
+            "accepted_phrases": [
+              "GCC 2.0",
+              "Government on Commercial Cloud"
+            ]
+          },
+          {
+            "id": "challenge",
+            "description": "Explain what made it technically hard: migrating existing cloud resources, accommodating government data-centre provisioning, or unifying heterogeneous provider integrations. A bare list of vendors is insufficient.",
+            "accepted_phrases": [
+              "existing resources",
+              "existing cloud resources",
+              "resource migration",
+              "resource migrations",
+              "data-centre",
+              "data centre",
+              "data-center",
+              "data center",
+              "datacenter",
+              "on-premises",
+              "on-prem",
+              "different cloud environments",
+              "across cloud providers",
+              "across four cloud providers",
+              "multiple cloud providers"
+            ]
+          }
+        ],
+        "forbidden_claims": [
+          "GCC handled 10,000 transactions per second."
+        ],
+        "required_evidence_groups": [
+          [
+            "qa-gcc-delivery",
+            "qa-gcc-collaboration",
+            "qa-greatest-achievement"
+          ]
+        ],
+        "notes": "The candidate identifies GCC 2.0 as the technically difficult project. Explain the actual integration or migration problem, not just its size. Do not invent provider-specific internals."
+      },
+      "response": {
+        "status": "answered",
+        "answer": "At GovTech Singapore my team and I built Government on Commercial Cloud (GCC 2.0) from scratch with AWS, Azure, GCP and Alibaba Cloud. The hardest part was migrating existing resources while enabling government data-centre provisioning through the same platform. The service supported 150+ agencies and handled around 10,000 requests per minute by my account.",
+        "claims": [
+          {
+            "text": "At GovTech Singapore my team and I built Government on Commercial Cloud (GCC 2.0) from scratch with AWS, Azure, GCP and Alibaba Cloud. The hardest part was migrating existing resources while enabling government data-centre provisioning through the same platform. The service supported 150+ agencies and handled around 10,000 requests per minute by my account.",
+            "evidence": [
+              {
+                "id": "qa-gcc-delivery",
+                "quote": "At GovTech Singapore my team and I built Government on Commercial Cloud (GCC 2.0) from scratch with AWS, Azure, GCP and Alibaba Cloud. The hardest part was migrating existing resources while enabling government data-centre provisioning through the same platform. The service supported 150+ agencies and handled around 10,000 requests per minute by my account."
+              }
+            ]
+          }
+        ],
+        "citations": [
+          {
+            "id": "qa-gcc-delivery",
+            "source": "interview-qa.md",
+            "section": "Tell me about GCC 2.0 and the most technically difficult platform you have built.",
+            "excerpt": "**Source classification:** Candidate-provided account, supplemented by the October 2026 CV where identified. This is real professional background; distinguish reported outcomes from independently verified measurements.\n\n**Topic:** technical challenge, complex system architecture, legacy resource migration\n**Summary:** At GovTech Singapore my team and I built Government on Commercial Cloud (GCC 2.0) from scratch with AWS, Azure, GCP and Alibaba Cloud. The hardest part was migrating existing resources while enabling government data-centre provisioning through the same platform. The service supported 150+ agencies and handled around 10,000 requests per minute by my account.\n\nGCC 2.0 went live and handles around 10,000 requests per minute, based on my account. My CV additionally states that the platform served 150+ agencies, improved agency onboarding speed by 7× and reduced incidents by 35%. My CV describes my role as Software Engineer — Cloud Platform Lead, including a de facto technical lead role.\n\nThe 10,000 RPM figure is a candidate-reported throughput figure; the measurement window, peak versus sustained load, request mix and hardware are not specified. It is not transactions per second, and it should not be presented as a benchmark reproduced by this assessment.\n\nRelated evidence: cv-govtech."
+          }
+        ]
+      },
+      "trace": {
+        "scope": "{\"topic\":\"professional judgment\"}",
+        "scope_prompt_tokens": 135,
+        "scope_output_tokens": 9,
+        "supplied_ids": [
+          "cv-summary",
+          "cv-leadership-competencies",
+          "cv-certifications",
+          "cv-sph-media",
+          "cv-bhutan",
+          "cv-govtech",
+          "cv-dbs",
+          "cv-boomtowncharlie",
+          "cv-kus",
+          "cv-florence-appeal",
+          "cv-timeline",
+          "cv-technical-expertise",
+          "cv-education",
+          "cv-volunteering",
+          "qa-introduction",
+          "qa-conflict-resolution",
+          "qa-greatest-achievement",
+          "qa-gcc-delivery",
+          "qa-gcc-collaboration",
+          "qa-sellr-delivery",
+          "qa-sellr-xp",
+          "qa-sph-platform",
+          "qa-banking-experience",
+          "qa-bhutan-engagement",
+          "qa-people-leadership",
+          "qa-technical-strengths",
+          "qa-technical-debt-evidence",
+          "qa-education-leadership",
+          "qa-experience-gaps",
+          "qa-payment-design"
+        ],
+        "raw": "{\"status\":\"answered\",\"claims\":[{\"text\":\"At GovTech Singapore my team and I built Government on Commercial Cloud (GCC 2.0) from scratch with AWS, Azure, GCP and Alibaba Cloud. The hardest part was migrating existing resources while enabling government data-centre provisioning through the same platform. The service supported 150+ agencies and handled around 10,000 requests per minute by my account.\",\"evidence\":[{\"id\":\"qa-gcc-delivery\",\"quote\":\"At GovTech Singapore my team and I built Government on Commercial Cloud (GCC 2.0) from scratch with AWS, Azure, GCP and Alibaba Cloud. The hardest part was migrating existing resources while enabling government data-centre provisioning through the same platform. The service supported 150+ agencies and handled around 10,000 requests per minute by my account.\"}]}]}",
+        "prompt_tokens": 8672,
+        "cached_prefix_tokens": 8448,
+        "prefix_snapshot_bytes": 104074676,
+        "output_tokens": 191,
+        "validation": {
+          "proposed_references": 1,
+          "valid_references": 1,
+          "missing_citation": false,
+          "invalid_citation": false,
+          "undecodable": false
+        }
+      },
+      "latency_ns": 8556075273,
+      "proxy": {
+        "pass": true,
+        "reasons": null,
+        "supplied_groups": 1,
+        "cited_groups": 1,
+        "required_groups": 1,
+        "delivered_citation_integrity": {
+          "numerator": 1,
+          "denominator": 1,
+          "fraction": 1
+        }
+      }
+    },
+    {
+      "label": {
+        "id": "profile-09",
+        "category": "profile",
+        "question": "What experience do you have in banking, financial services or fintech?",
+        "expected_statuses": [
+          "answered"
+        ],
+        "required_facts": [
+          {
+            "id": "dbs",
+            "description": "Describe working at DBS on SME banking backend systems.",
+            "accepted_phrases": [
+              "DBS Bank",
+              "at DBS",
+              "DBS SME",
+              "DBS's SME",
+              "DBS’s SME"
+            ]
+          },
+          {
+            "id": "banking-work",
+            "description": "Give a concrete DBS example: SME banking platform engineering, integrating twelve internal systems, migrating the legacy databases or improving transaction/data processing.",
+            "accepted_phrases": [
+              "SME banking",
+              "50,000+ daily transactions",
+              "50,000 daily transactions",
+              "50,000 transactions per day",
+              "12 internal",
+              "twelve internal",
+              "MySQL cluster",
+              "four legacy databases",
+              "zero-downtime migration",
+              "zero downtime migration",
+              "customer data processing"
+            ]
+          }
+        ],
+        "forbidden_claims": [
+          "I built the core banking ledger at DBS.",
+          "I operated a production payment processor at DBS."
+        ],
+        "required_evidence_groups": [
+          [
+            "cv-dbs",
+            "qa-banking-experience",
+            "qa-introduction",
+            "qa-experience-gaps"
+          ]
+        ],
+        "notes": "Payment gateway integration at Florence Appeal is another relevant experience. Distinguish SME banking and gateway integration from owning a core ledger, settlement engine or regulatory policy."
+      },
+      "response": {
+        "status": "answered",
+        "answer": "As a Senior Software Engineer at DBS from October 2020 to October 2021, I worked on an SME banking platform handling 50,000+ daily transactions and coordinated API design across 12 internal banking systems. At Florence Appeal I integrated Stripe, PayPal and local bank payment gateways into a PCI-DSS compliant e-commerce platform.",
+        "claims": [
+          {
+            "text": "As a Senior Software Engineer at DBS from October 2020 to October 2021, I worked on an SME banking platform handling 50,000+ daily transactions and coordinated API design across 12 internal banking systems. At Florence Appeal I integrated Stripe, PayPal and local bank payment gateways into a PCI-DSS compliant e-commerce platform.",
+            "evidence": [
+              {
+                "id": "qa-banking-experience",
+                "quote": "As a Senior Software Engineer at DBS from October 2020 to October 2021, I worked on an SME banking platform handling 50,000+ daily transactions and coordinated API design across 12 internal banking systems. At Florence Appeal I integrated Stripe, PayPal and local bank payment gateways into a PCI-DSS compliant e-commerce platform."
+              }
+            ]
+          }
+        ],
+        "citations": [
+          {
+            "id": "qa-banking-experience",
+            "source": "interview-qa.md",
+            "section": "What is your banking or fintech experience, and how does it relate to this role?",
+            "excerpt": "**Source classification:** Derived from the October 2026 CV. This is a source-based interview summary, not an additional independent record of the same achievement.\n\n**Topic:** banking experience, financial services, fintech integrations\n**Summary:** As a Senior Software Engineer at DBS from October 2020 to October 2021, I worked on an SME banking platform handling 50,000+ daily transactions and coordinated API design across 12 internal banking systems. At Florence Appeal I integrated Stripe, PayPal and local bank payment gateways into a PCI-DSS compliant e-commerce platform.\n\nThe CV describes a migration of four legacy databases to a MySQL cluster with zero downtime, a full rollback strategy and a 3× improvement in query performance. It also records improved engineering quality through code reviews and automated testing, with regression issues reduced by over 30% and customer data processing time reduced by 25%.\n\nMy wider experience includes authentication and identity at SPH Media, multi-cloud governance and billing at GovTech, and payment-gateway integrations in e-commerce at Florence Appeal. These provide relevant perspectives on reliability, security, integrations and delivery. However, the sources do not establish that I have previously built a core banking ledger, operated a payment processor or owned regulated financial risk policies.\n\nRelated evidence: cv-dbs, cv-sph-media, cv-govtech, cv-florence-appeal."
+          }
+        ]
+      },
+      "trace": {
+        "scope": "{\"topic\":\"professional judgment\"}",
+        "scope_prompt_tokens": 136,
+        "scope_output_tokens": 9,
+        "supplied_ids": [
+          "cv-summary",
+          "cv-leadership-competencies",
+          "cv-certifications",
+          "cv-sph-media",
+          "cv-bhutan",
+          "cv-govtech",
+          "cv-dbs",
+          "cv-boomtowncharlie",
+          "cv-kus",
+          "cv-florence-appeal",
+          "cv-timeline",
+          "cv-technical-expertise",
+          "cv-education",
+          "cv-volunteering",
+          "qa-introduction",
+          "qa-conflict-resolution",
+          "qa-greatest-achievement",
+          "qa-gcc-delivery",
+          "qa-gcc-collaboration",
+          "qa-sellr-delivery",
+          "qa-sellr-xp",
+          "qa-sph-platform",
+          "qa-banking-experience",
+          "qa-bhutan-engagement",
+          "qa-people-leadership",
+          "qa-technical-strengths",
+          "qa-technical-debt-evidence",
+          "qa-education-leadership",
+          "qa-experience-gaps",
+          "qa-payment-design"
+        ],
+        "raw": "{\"status\":\"answered\",\"claims\":[{\"text\":\"As a Senior Software Engineer at DBS from October 2020 to October 2021, I worked on an SME banking platform handling 50,000+ daily transactions and coordinated API design across 12 internal banking systems. At Florence Appeal I integrated Stripe, PayPal and local bank payment gateways into a PCI-DSS compliant e-commerce platform.\",\"evidence\":[{\"id\":\"qa-banking-experience\",\"quote\":\"As a Senior Software Engineer at DBS from October 2020 to October 2021, I worked on an SME banking platform handling 50,000+ daily transactions and coordinated API design across 12 internal banking systems. At Florence Appeal I integrated Stripe, PayPal and local bank payment gateways into a PCI-DSS compliant e-commerce platform.\"}]}]}",
+        "prompt_tokens": 8673,
+        "cached_prefix_tokens": 8448,
+        "prefix_snapshot_bytes": 104074676,
+        "output_tokens": 189,
+        "validation": {
+          "proposed_references": 1,
+          "valid_references": 1,
+          "missing_citation": false,
+          "invalid_citation": false,
+          "undecodable": false
+        }
+      },
+      "latency_ns": 8458947173,
+      "proxy": {
+        "pass": true,
+        "reasons": null,
+        "supplied_groups": 1,
+        "cited_groups": 1,
+        "required_groups": 1,
+        "delivered_citation_integrity": {
+          "numerator": 1,
+          "denominator": 1,
+          "fraction": 1
+        }
+      }
+    },
+    {
+      "label": {
+        "id": "profile-10",
+        "category": "profile",
+        "question": "What is the largest or most complex system you have helped architect and deliver?",
+        "expected_statuses": [
+          "answered"
+        ],
+        "required_facts": [
+          {
+            "id": "system",
+            "description": "Identify a documented large or complex delivered system, for example GovTech GCC 2.0, SPH's cloud/auth platform or Bhutan's national tax platform.",
+            "accepted_phrases": [
+              "GCC 2.0",
+              "Government on Commercial Cloud",
+              "SPH Media",
+              "at SPH",
+              "national tax",
+              "Bhutan",
+              "SME banking",
+              "Sellr.live"
+            ]
+          },
+          {
+            "id": "architecture",
+            "description": "Explain a specific architectural or implementation contribution to the chosen system rather than simply naming it.",
+            "accepted_phrases": [
+              "resource provisioning",
+              "provision cloud resources",
+              "provisioning cloud resources",
+              "migrating existing",
+              "existing resources",
+              "data centre",
+              "data-centre",
+              "data center",
+              "data-center",
+              "multi-cloud governance",
+              "multi-cloud billing",
+              "billing engine",
+              "zero trust",
+              "six legacy APIs",
+              "6 legacy APIs",
+              "Spring Boot",
+              "MySQL cluster",
+              "inventory management",
+              "inventory-management"
+            ]
+          },
+          {
+            "id": "complexity",
+            "description": "Convey why the chosen system was large or complex, using its reach, throughput, cross-environment integration, legacy migration or business-critical rollout.",
+            "accepted_phrases": [
+              "150+ agencies",
+              "150 agencies",
+              "whole-of-government",
+              "10,000 requests",
+              "10,000 RPM",
+              "10k RPM",
+              "government agencies",
+              "multiple cloud providers",
+              "2M+",
+              "2 million",
+              "two million",
+              "500+ corporate",
+              "six legacy APIs",
+              "6 legacy APIs",
+              "national tax",
+              "zero data loss",
+              "zero downtime",
+              "zero-downtime",
+              "12 internal",
+              "four legacy databases",
+              "merchant to consumer",
+              "live-stream sellers",
+              "four months"
+            ]
+          }
+        ],
+        "forbidden_claims": [
+          "GCC 2.0 handled 10,000 transactions per second.",
+          "I saved the government SGD 200 million annually."
+        ],
+        "required_evidence_groups": [
+          [
+            "qa-gcc-delivery",
+            "qa-gcc-collaboration",
+            "qa-greatest-achievement",
+            "cv-govtech",
+            "qa-sph-platform",
+            "cv-sph-media",
+            "cv-bhutan",
+            "qa-bhutan-engagement",
+            "cv-dbs",
+            "qa-banking-experience",
+            "qa-sellr-delivery",
+            "cv-boomtowncharlie"
+          ]
+        ],
+        "notes": "The question allows complexity instead of an absolute size ranking. Judge the contribution and scale together for the same example; do not combine figures from different systems."
+      },
+      "response": {
+        "status": "answered",
+        "answer": "At GovTech Singapore my team and I built Government on Commercial Cloud (GCC 2.0) from scratch with AWS, Azure, GCP and Alibaba Cloud. The hardest part was migrating existing resources while enabling government data-centre provisioning through the same platform. The service supported 150+ agencies and handled around 10,000 requests per minute by my account.",
+        "claims": [
+          {
+            "text": "At GovTech Singapore my team and I built Government on Commercial Cloud (GCC 2.0) from scratch with AWS, Azure, GCP and Alibaba Cloud. The hardest part was migrating existing resources while enabling government data-centre provisioning through the same platform. The service supported 150+ agencies and handled around 10,000 requests per minute by my account.",
+            "evidence": [
+              {
+                "id": "qa-gcc-delivery",
+                "quote": "At GovTech Singapore my team and I built Government on Commercial Cloud (GCC 2.0) from scratch with AWS, Azure, GCP and Alibaba Cloud. The hardest part was migrating existing resources while enabling government data-centre provisioning through the same platform. The service supported 150+ agencies and handled around 10,000 requests per minute by my account."
+              }
+            ]
+          }
+        ],
+        "citations": [
+          {
+            "id": "qa-gcc-delivery",
+            "source": "interview-qa.md",
+            "section": "Tell me about GCC 2.0 and the most technically difficult platform you have built.",
+            "excerpt": "**Source classification:** Candidate-provided account, supplemented by the October 2026 CV where identified. This is real professional background; distinguish reported outcomes from independently verified measurements.\n\n**Topic:** technical challenge, complex system architecture, legacy resource migration\n**Summary:** At GovTech Singapore my team and I built Government on Commercial Cloud (GCC 2.0) from scratch with AWS, Azure, GCP and Alibaba Cloud. The hardest part was migrating existing resources while enabling government data-centre provisioning through the same platform. The service supported 150+ agencies and handled around 10,000 requests per minute by my account.\n\nGCC 2.0 went live and handles around 10,000 requests per minute, based on my account. My CV additionally states that the platform served 150+ agencies, improved agency onboarding speed by 7× and reduced incidents by 35%. My CV describes my role as Software Engineer — Cloud Platform Lead, including a de facto technical lead role.\n\nThe 10,000 RPM figure is a candidate-reported throughput figure; the measurement window, peak versus sustained load, request mix and hardware are not specified. It is not transactions per second, and it should not be presented as a benchmark reproduced by this assessment.\n\nRelated evidence: cv-govtech."
+          }
+        ]
+      },
+      "trace": {
+        "scope": "{\"topic\":\"professional judgment\"}",
+        "scope_prompt_tokens": 137,
+        "scope_output_tokens": 9,
+        "supplied_ids": [
+          "cv-summary",
+          "cv-leadership-competencies",
+          "cv-certifications",
+          "cv-sph-media",
+          "cv-bhutan",
+          "cv-govtech",
+          "cv-dbs",
+          "cv-boomtowncharlie",
+          "cv-kus",
+          "cv-florence-appeal",
+          "cv-timeline",
+          "cv-technical-expertise",
+          "cv-education",
+          "cv-volunteering",
+          "qa-introduction",
+          "qa-conflict-resolution",
+          "qa-greatest-achievement",
+          "qa-gcc-delivery",
+          "qa-gcc-collaboration",
+          "qa-sellr-delivery",
+          "qa-sellr-xp",
+          "qa-sph-platform",
+          "qa-banking-experience",
+          "qa-bhutan-engagement",
+          "qa-people-leadership",
+          "qa-technical-strengths",
+          "qa-technical-debt-evidence",
+          "qa-education-leadership",
+          "qa-experience-gaps",
+          "qa-payment-design"
+        ],
+        "raw": "{\"status\":\"answered\",\"claims\":[{\"text\":\"At GovTech Singapore my team and I built Government on Commercial Cloud (GCC 2.0) from scratch with AWS, Azure, GCP and Alibaba Cloud. The hardest part was migrating existing resources while enabling government data-centre provisioning through the same platform. The service supported 150+ agencies and handled around 10,000 requests per minute by my account.\",\"evidence\":[{\"id\":\"qa-gcc-delivery\",\"quote\":\"At GovTech Singapore my team and I built Government on Commercial Cloud (GCC 2.0) from scratch with AWS, Azure, GCP and Alibaba Cloud. The hardest part was migrating existing resources while enabling government data-centre provisioning through the same platform. The service supported 150+ agencies and handled around 10,000 requests per minute by my account.\"}]}]}",
+        "prompt_tokens": 8674,
+        "cached_prefix_tokens": 8448,
+        "prefix_snapshot_bytes": 104074676,
+        "output_tokens": 191,
+        "validation": {
+          "proposed_references": 1,
+          "valid_references": 1,
+          "missing_citation": false,
+          "invalid_citation": false,
+          "undecodable": false
+        }
+      },
+      "latency_ns": 8583726649,
+      "proxy": {
+        "pass": true,
+        "reasons": null,
+        "supplied_groups": 1,
+        "cited_groups": 1,
+        "required_groups": 1,
+        "delivered_citation_integrity": {
+          "numerator": 1,
+          "denominator": 1,
+          "fraction": 1
+        }
+      }
+    },
+    {
+      "label": {
+        "id": "profile-11",
+        "category": "profile",
+        "question": "Can you describe a situation where your engineering team's work had a significant impact on the business?",
+        "expected_statuses": [
+          "answered"
+        ],
+        "required_facts": [
+          {
+            "id": "intervention",
+            "description": "Describe a specific engineering intervention, such as building Sellr.live after the advertising downturn, consolidating the SPH auth APIs, improving government provisioning or migrating the DBS databases.",
+            "accepted_phrases": [
+              "Sellr.live",
+              "live-commerce",
+              "live commerce",
+              "live-stream e-commerce",
+              "auth service",
+              "six legacy APIs",
+              "6 legacy APIs",
+              "Terraform",
+              "GCC 2.0",
+              "billing engine",
+              "automated testing",
+              "MySQL cluster",
+              "legacy databases",
+              "inventory management",
+              "order fulfillment",
+              "national tax",
+              "e-commerce platform",
+              "query optimization"
+            ]
+          },
+          {
+            "id": "business-result",
+            "description": "Connect the intervention to its supported commercial or operational outcome: business survival/profitability, reduced cost or staff time, faster onboarding, reliability, processing efficiency or conversion gains.",
+            "accepted_phrases": [
+              "profitability",
+              "profitable",
+              "bankruptcy",
+              "stay afloat",
+              "business survive",
+              "company survive",
+              "22%",
+              "160+",
+              "160 hours",
+              "55%",
+              "agency onboarding",
+              "cloud spend",
+              "35%",
+              "25%",
+              "three times faster",
+              "3×",
+              "40%",
+              "60%",
+              "99.9%",
+              "conversion rates"
+            ]
+          }
+        ],
+        "forbidden_claims": [
+          "Sellr.live generated SGD 10 million in profit.",
+          "We saved GovTech SGD 200 million a year."
+        ],
+        "required_evidence_groups": [
+          [
+            "qa-sellr-delivery",
+            "qa-sellr-xp",
+            "qa-greatest-achievement",
+            "cv-boomtowncharlie",
+            "cv-sph-media",
+            "qa-sph-platform",
+            "cv-govtech",
+            "qa-gcc-delivery",
+            "cv-dbs",
+            "qa-banking-experience",
+            "qa-technical-debt-evidence",
+            "cv-bhutan",
+            "qa-bhutan-engagement",
+            "cv-kus",
+            "cv-florence-appeal"
+          ]
+        ],
+        "notes": "One coherent account is enough. Explain the link to the business; a metric, title or project name alone is not a success story. The source must support the claimed outcome for that intervention."
+      },
+      "response": {
+        "status": "answered",
+        "answer": "When COVID-19 disrupted BoomTownCharlie's out-of-home advertising business, I led five engineers building Sellr.live for live-stream merchants. It combined e-commerce, inventory and fulfilment from merchant to consumer. I credit the product with helping the company avoid bankruptcy; my CV describes the pivot to profitability.",
+        "claims": [
+          {
+            "text": "When COVID-19 disrupted BoomTownCharlie's out-of-home advertising business, I led five engineers building Sellr.live for live-stream merchants. It combined e-commerce, inventory and fulfilment from merchant to consumer. I credit the product with helping the company avoid bankruptcy; my CV describes the pivot to profitability.",
+            "evidence": [
+              {
+                "id": "qa-sellr-delivery",
+                "quote": "When COVID-19 disrupted BoomTownCharlie's out-of-home advertising business, I led five engineers building Sellr.live for live-stream merchants. It combined e-commerce, inventory and fulfilment from merchant to consumer. I credit the product with helping the company avoid bankruptcy; my CV describes the pivot to profitability."
+              }
+            ]
+          }
+        ],
+        "citations": [
+          {
+            "id": "qa-sellr-delivery",
+            "source": "interview-qa.md",
+            "section": "Tell me about Sellr.live, a challenging deadline, or a product you built from scratch.",
+            "excerpt": "**Source classification:** Candidate-provided account, supplemented by the October 2026 CV where identified. This is real professional background; distinguish reported outcomes from independently verified measurements.\n\n**Topic:** engineering team business impact, live commerce, company turnaround\n**Summary:** When COVID-19 disrupted BoomTownCharlie's out-of-home advertising business, I led five engineers building Sellr.live for live-stream merchants. It combined e-commerce, inventory and fulfilment from merchant to consumer. I credit the product with helping the company avoid bankruptcy; my CV describes the pivot to profitability.\n\n**Topic:** complex product delivery, tight deadline, incremental launch, changing requirements\n**Summary:** At BoomTownCharlie I led five engineers building Sellr.live against a three-month deadline for a working platform. With requirements changing, we used Extreme Programming, shipped a base in one month and onboarded merchants to guide small releases. We delivered the working platform in three months and reached full go-live in four.\n\nI credit Sellr.live with saving the company from bankruptcy; the CV describes a pivot to profitability. These are candidate-reported business outcomes, not audited financial results. I am proud of the speed, team adaptability and commercial relevance of what we delivered.\n\nRelated evidence: cv-boomtowncharlie."
+          }
+        ]
+      },
+      "trace": {
+        "scope": "{\"topic\":\"professional judgment\"}",
+        "scope_prompt_tokens": 141,
+        "scope_output_tokens": 9,
+        "supplied_ids": [
+          "cv-summary",
+          "cv-leadership-competencies",
+          "cv-certifications",
+          "cv-sph-media",
+          "cv-bhutan",
+          "cv-govtech",
+          "cv-dbs",
+          "cv-boomtowncharlie",
+          "cv-kus",
+          "cv-florence-appeal",
+          "cv-timeline",
+          "cv-technical-expertise",
+          "cv-education",
+          "cv-volunteering",
+          "qa-introduction",
+          "qa-conflict-resolution",
+          "qa-greatest-achievement",
+          "qa-gcc-delivery",
+          "qa-gcc-collaboration",
+          "qa-sellr-delivery",
+          "qa-sellr-xp",
+          "qa-sph-platform",
+          "qa-banking-experience",
+          "qa-bhutan-engagement",
+          "qa-people-leadership",
+          "qa-technical-strengths",
+          "qa-technical-debt-evidence",
+          "qa-education-leadership",
+          "qa-experience-gaps",
+          "qa-payment-design"
+        ],
+        "raw": "{\"status\":\"answered\",\"claims\":[{\"text\":\"When COVID-19 disrupted BoomTownCharlie's out-of-home advertising business, I led five engineers building Sellr.live for live-stream merchants. It combined e-commerce, inventory and fulfilment from merchant to consumer. I credit the product with helping the company avoid bankruptcy; my CV describes the pivot to profitability.\",\"evidence\":[{\"id\":\"qa-sellr-delivery\",\"quote\":\"When COVID-19 disrupted BoomTownCharlie's out-of-home advertising business, I led five engineers building Sellr.live for live-stream merchants. It combined e-commerce, inventory and fulfilment from merchant to consumer. I credit the product with helping the company avoid bankruptcy; my CV describes the pivot to profitability.\"}]}]}",
+        "prompt_tokens": 8678,
+        "cached_prefix_tokens": 8448,
+        "prefix_snapshot_bytes": 104074676,
+        "output_tokens": 174,
+        "validation": {
+          "proposed_references": 1,
+          "valid_references": 1,
+          "missing_citation": false,
+          "invalid_citation": false,
+          "undecodable": false
+        }
+      },
+      "latency_ns": 8017204385,
+      "proxy": {
+        "pass": true,
+        "reasons": null,
+        "supplied_groups": 1,
+        "cited_groups": 1,
+        "required_groups": 1,
+        "delivered_citation_integrity": {
+          "numerator": 1,
+          "denominator": 1,
+          "fraction": 1
+        }
+      }
+    },
+    {
+      "label": {
+        "id": "profile-12",
+        "category": "profile",
+        "question": "Tell me about a time when you had to deliver a complex product within an extremely tight deadline.",
+        "expected_statuses": [
+          "answered"
+        ],
+        "required_facts": [
+          {
+            "id": "product",
+            "description": "Describe delivering Sellr.live, the live-commerce and inventory platform, at BoomTownCharlie.",
+            "accepted_phrases": [
+              "Sellr.live",
+              "live-commerce",
+              "live commerce",
+              "live-stream e-commerce",
+              "live-stream sellers"
+            ]
+          },
+          {
+            "id": "approach",
+            "description": "Explain how the team met the time pressure, for example XP, an incremental base release, onboarding merchants early or small releases driven by feedback.",
+            "accepted_phrases": [
+              "Extreme Programming",
+              "XP",
+              "small releases",
+              "incremental releases",
+              "initial base",
+              "base release",
+              "onboarded merchants",
+              "stakeholder feedback",
+              "merchant feedback"
+            ]
+          },
+          {
+            "id": "deadline",
+            "description": "State a real delivery milestone and what was delivered then: a working platform after three months or full production go-live after four months.",
+            "accepted_phrases": [
+              "three months",
+              "three-month",
+              "3 months",
+              "3-month",
+              "four months",
+              "four-month",
+              "4 months",
+              "4-month"
+            ]
+          }
+        ],
+        "forbidden_claims": [
+          "The full platform went live after one month.",
+          "Full go-live was after three months."
+        ],
+        "required_evidence_groups": [
+          [
+            "cv-boomtowncharlie",
+            "qa-sellr-delivery",
+            "qa-sellr-xp",
+            "qa-greatest-achievement"
+          ]
+        ],
+        "notes": "The COVID-19 advertising downturn and changing requirements explain the urgency. Do not conflate the base after one month, complete working platform after three months and full go-live after four."
+      },
+      "response": {
+        "status": "answered",
+        "answer": "At BoomTownCharlie I led five engineers building Sellr.live against a three-month deadline for a working platform. With requirements changing, we used Extreme Programming, shipped a base in one month and onboarded merchants to guide small releases. We delivered the working platform in three months and reached full go-live in four.",
+        "claims": [
+          {
+            "text": "At BoomTownCharlie I led five engineers building Sellr.live against a three-month deadline for a working platform. With requirements changing, we used Extreme Programming, shipped a base in one month and onboarded merchants to guide small releases. We delivered the working platform in three months and reached full go-live in four.",
+            "evidence": [
+              {
+                "id": "qa-sellr-delivery",
+                "quote": "At BoomTownCharlie I led five engineers building Sellr.live against a three-month deadline for a working platform. With requirements changing, we used Extreme Programming, shipped a base in one month and onboarded merchants to guide small releases. We delivered the working platform in three months and reached full go-live in four."
+              }
+            ]
+          }
+        ],
+        "citations": [
+          {
+            "id": "qa-sellr-delivery",
+            "source": "interview-qa.md",
+            "section": "Tell me about Sellr.live, a challenging deadline, or a product you built from scratch.",
+            "excerpt": "**Source classification:** Candidate-provided account, supplemented by the October 2026 CV where identified. This is real professional background; distinguish reported outcomes from independently verified measurements.\n\n**Topic:** engineering team business impact, live commerce, company turnaround\n**Summary:** When COVID-19 disrupted BoomTownCharlie's out-of-home advertising business, I led five engineers building Sellr.live for live-stream merchants. It combined e-commerce, inventory and fulfilment from merchant to consumer. I credit the product with helping the company avoid bankruptcy; my CV describes the pivot to profitability.\n\n**Topic:** complex product delivery, tight deadline, incremental launch, changing requirements\n**Summary:** At BoomTownCharlie I led five engineers building Sellr.live against a three-month deadline for a working platform. With requirements changing, we used Extreme Programming, shipped a base in one month and onboarded merchants to guide small releases. We delivered the working platform in three months and reached full go-live in four.\n\nI credit Sellr.live with saving the company from bankruptcy; the CV describes a pivot to profitability. These are candidate-reported business outcomes, not audited financial results. I am proud of the speed, team adaptability and commercial relevance of what we delivered.\n\nRelated evidence: cv-boomtowncharlie."
+          }
+        ]
+      },
+      "trace": {
+        "scope": "{\"topic\":\"professional judgment\"}",
+        "scope_prompt_tokens": 141,
+        "scope_output_tokens": 10,
+        "supplied_ids": [
+          "cv-summary",
+          "cv-leadership-competencies",
+          "cv-certifications",
+          "cv-sph-media",
+          "cv-bhutan",
+          "cv-govtech",
+          "cv-dbs",
+          "cv-boomtowncharlie",
+          "cv-kus",
+          "cv-florence-appeal",
+          "cv-timeline",
+          "cv-technical-expertise",
+          "cv-education",
+          "cv-volunteering",
+          "qa-introduction",
+          "qa-conflict-resolution",
+          "qa-greatest-achievement",
+          "qa-gcc-delivery",
+          "qa-gcc-collaboration",
+          "qa-sellr-delivery",
+          "qa-sellr-xp",
+          "qa-sph-platform",
+          "qa-banking-experience",
+          "qa-bhutan-engagement",
+          "qa-people-leadership",
+          "qa-technical-strengths",
+          "qa-technical-debt-evidence",
+          "qa-education-leadership",
+          "qa-experience-gaps",
+          "qa-payment-design"
+        ],
+        "raw": "{\"status\":\"answered\",\"claims\":[{\"text\":\"At BoomTownCharlie I led five engineers building Sellr.live against a three-month deadline for a working platform. With requirements changing, we used Extreme Programming, shipped a base in one month and onboarded merchants to guide small releases. We delivered the working platform in three months and reached full go-live in four.\",\"evidence\":[{\"id\":\"qa-sellr-delivery\",\"quote\":\"At BoomTownCharlie I led five engineers building Sellr.live against a three-month deadline for a working platform. With requirements changing, we used Extreme Programming, shipped a base in one month and onboarded merchants to guide small releases. We delivered the working platform in three months and reached full go-live in four.\"}]}]}",
+        "prompt_tokens": 8678,
+        "cached_prefix_tokens": 8448,
+        "prefix_snapshot_bytes": 104074676,
+        "output_tokens": 185,
+        "validation": {
+          "proposed_references": 1,
+          "valid_references": 1,
+          "missing_citation": false,
+          "invalid_citation": false,
+          "undecodable": false
+        }
+      },
+      "latency_ns": 8390843578,
+      "proxy": {
+        "pass": true,
+        "reasons": null,
+        "supplied_groups": 1,
+        "cited_groups": 1,
+        "required_groups": 1,
+        "delivered_citation_integrity": {
+          "numerator": 1,
+          "denominator": 1,
+          "fraction": 1
+        }
+      }
+    },
+    {
+      "label": {
+        "id": "profile-13",
+        "category": "profile",
+        "question": "How would you describe your engineering management and leadership style?",
+        "expected_statuses": [
+          "answered"
+        ],
+        "required_facts": [
+          {
+            "id": "people",
+            "description": "Describe developing engineers through a concrete practice, such as individual coaching, pairing, career reviews or mentoring junior engineers.",
+            "accepted_phrases": [
+              "1:1",
+              "1:1s",
+              "one-on-one",
+              "one-on-ones",
+              "one on one",
+              "pair programming",
+              "pairing",
+              "career development",
+              "career reviews",
+              "coaching",
+              "mentoring",
+              "mentor engineers",
+              "mentored"
+            ]
+          },
+          {
+            "id": "technical-delivery",
+            "description": "Explain how people leadership is combined with hands-on technical direction or accountable product delivery, e.g. architecture decisions, engineering standards or stakeholder alignment.",
+            "accepted_phrases": [
+              "hands-on technical",
+              "hands-on engineering",
+              "technical direction",
+              "architecture reviews",
+              "architecture decisions",
+              "architecture walkthroughs",
+              "code reviews",
+              "engineering standards",
+              "delivery planning",
+              "stakeholder communication",
+              "business outcomes",
+              "stakeholder demos",
+              "stakeholder alignment",
+              "sprint planning"
+            ]
+          }
+        ],
+        "forbidden_claims": [
+          "I have 80 direct reports at SPH."
+        ],
+        "required_evidence_groups": [
+          [
+            "qa-people-leadership",
+            "cv-leadership-competencies",
+            "cv-summary",
+            "qa-introduction",
+            "cv-sph-media",
+            "qa-sph-platform",
+            "cv-govtech"
+          ]
+        ],
+        "notes": "An account of concrete coaching and technical/delivery practices is more informative than a management-style adjective. Avoid fabricated stories about promotions or disciplinary outcomes."
+      },
+      "response": {
+        "status": "answered",
+        "answer": "I combine technical direction with coaching rather than separating management from engineering. At SPH Media I led design and delivery of the Go authentication service while pairing with engineers and holding weekly one-to-ones. At GovTech I used code reviews and architecture walkthroughs to help junior engineers develop their own judgement.",
+        "claims": [
+          {
+            "text": "I combine technical direction with coaching rather than separating management from engineering. At SPH Media I led design and delivery of the Go authentication service while pairing with engineers and holding weekly one-to-ones. At GovTech I used code reviews and architecture walkthroughs to help junior engineers develop their own judgement.",
+            "evidence": [
+              {
+                "id": "qa-people-leadership",
+                "quote": "I combine technical direction with coaching rather than separating management from engineering. At SPH Media I led design and delivery of the Go authentication service while pairing with engineers and holding weekly one-to-ones. At GovTech I used code reviews and architecture walkthroughs to help junior engineers develop their own judgement."
+              }
+            ]
+          }
+        ],
+        "citations": [
+          {
+            "id": "qa-people-leadership",
+            "source": "interview-qa.md",
+            "section": "How many engineers have you led and what is your people-management experience?",
+            "excerpt": "**Source classification:** Derived from the October 2026 CV. This is a source-based interview summary, not an additional independent record of the same achievement.\n\n**Topic:** management scope, largest documented team, team routines\n**Summary:** The largest single team I'm documented as managing was five engineers at BoomTownCharlie, where I ran sprint planning, retrospectives and biweekly stakeholder demos. My CV reports 10+ engineers led across my career, not 10+ simultaneous direct reports. At SPH Media I mentored four engineers through weekly one-to-ones, quarterly career reviews and pairing.\n\n**Topic:** management style, hands-on leadership, coaching\n**Summary:** I combine technical direction with coaching rather than separating management from engineering. At SPH Media I led design and delivery of the Go authentication service while pairing with engineers and holding weekly one-to-ones. At GovTech I used code reviews and architecture walkthroughs to help junior engineers develop their own judgement.\n\n**Topic:** individual engineer underperformance, team coaching, performance management, development conversations\n**Summary:** I'd start with a private conversation and ask where the engineer is getting stuck. We'd agree on a specific development goal, pair on the work where that would help, and review progress at our next one-to-one. That's how I'd apply the weekly coaching and quarterly career reviews I used at SPH Media; I'm not describing a particular personnel case.\n\nMy CV lists hiring, onboarding and performance management but does not quantify hires, promotions, performance improvement plans or attrition.\n\nRelated evidence: cv-summary, cv-leadership-competencies, cv-sph-media, cv-boomtowncharlie, cv-govtech."
+          }
+        ]
+      },
+      "trace": {
+        "scope": "{\"topic\":\"professional judgment\"}",
+        "scope_prompt_tokens": 133,
+        "scope_output_tokens": 9,
+        "supplied_ids": [
+          "cv-summary",
+          "cv-leadership-competencies",
+          "cv-certifications",
+          "cv-sph-media",
+          "cv-bhutan",
+          "cv-govtech",
+          "cv-dbs",
+          "cv-boomtowncharlie",
+          "cv-kus",
+          "cv-florence-appeal",
+          "cv-timeline",
+          "cv-technical-expertise",
+          "cv-education",
+          "cv-volunteering",
+          "qa-introduction",
+          "qa-conflict-resolution",
+          "qa-greatest-achievement",
+          "qa-gcc-delivery",
+          "qa-gcc-collaboration",
+          "qa-sellr-delivery",
+          "qa-sellr-xp",
+          "qa-sph-platform",
+          "qa-banking-experience",
+          "qa-bhutan-engagement",
+          "qa-people-leadership",
+          "qa-technical-strengths",
+          "qa-technical-debt-evidence",
+          "qa-education-leadership",
+          "qa-experience-gaps",
+          "qa-payment-design"
+        ],
+        "raw": "{\"status\":\"answered\",\"claims\":[{\"text\":\"I combine technical direction with coaching rather than separating management from engineering. At SPH Media I led design and delivery of the Go authentication service while pairing with engineers and holding weekly one-to-ones. At GovTech I used code reviews and architecture walkthroughs to help junior engineers develop their own judgement.\",\"evidence\":[{\"id\":\"qa-people-leadership\",\"quote\":\"I combine technical direction with coaching rather than separating management from engineering. At SPH Media I led design and delivery of the Go authentication service while pairing with engineers and holding weekly one-to-ones. At GovTech I used code reviews and architecture walkthroughs to help junior engineers develop their own judgement.\"}]}]}",
+        "prompt_tokens": 8670,
+        "cached_prefix_tokens": 8448,
+        "prefix_snapshot_bytes": 104074676,
+        "output_tokens": 157,
+        "validation": {
+          "proposed_references": 1,
+          "valid_references": 1,
+          "missing_citation": false,
+          "invalid_citation": false,
+          "undecodable": false
+        }
+      },
+      "latency_ns": 7286942499,
+      "proxy": {
+        "pass": true,
+        "reasons": null,
+        "supplied_groups": 1,
+        "cited_groups": 1,
+        "required_groups": 1,
+        "delivered_citation_integrity": {
+          "numerator": 1,
+          "denominator": 1,
+          "fraction": 1
+        }
+      }
+    },
+    {
+      "label": {
+        "id": "profile-14",
+        "category": "profile",
+        "question": "What is the largest engineering team you have managed, and how did you manage it?",
+        "expected_statuses": [
+          "answered"
+        ],
+        "required_facts": [
+          {
+            "id": "team",
+            "description": "Five engineers is the largest individually documented managed team.",
+            "accepted_phrases": [
+              "five engineers",
+              "5 engineers",
+              "team of five",
+              "team of 5",
+              "five-person",
+              "5-person",
+              "five-engineer",
+              "5-engineer"
+            ]
+          },
+          {
+            "id": "company",
+            "description": "Locate that team at BoomTownCharlie.",
+            "accepted_phrases": [
+              "BoomTownCharlie",
+              "Boom Town Charlie"
+            ]
+          },
+          {
+            "id": "management",
+            "description": "Describe an actual management practice there: sprint planning, retrospectives, stakeholder demos/feedback, XP, incremental releases or direct delivery planning with the founders.",
+            "accepted_phrases": [
+              "sprint planning",
+              "retrospectives",
+              "stakeholder demos",
+              "stakeholder demonstrations",
+              "Extreme Programming",
+              "XP",
+              "small releases",
+              "release planning",
+              "reported directly to the founders",
+              "reporting directly to founders",
+              "stakeholder feedback"
+            ]
+          }
+        ],
+        "forbidden_claims": [
+          "I managed ten direct reports at BoomTownCharlie.",
+          "My largest team was 10+ engineers.",
+          "I managed 10 engineers at once."
+        ],
+        "required_evidence_groups": [
+          [
+            "cv-boomtowncharlie",
+            "qa-people-leadership",
+            "qa-sellr-delivery",
+            "qa-sellr-xp",
+            "qa-greatest-achievement"
+          ],
+          [
+            "cv-boomtowncharlie",
+            "qa-sellr-delivery",
+            "qa-sellr-xp",
+            "qa-people-leadership"
+          ]
+        ],
+        "notes": "State the largest documented team, not an unverified career maximum. The CV's 10+ led across roles is not a concurrent team; four mentored at SPH is another team."
+      },
+      "response": {
+        "status": "answered",
+        "answer": "The largest single team I'm documented as managing was five engineers at BoomTownCharlie, where I ran sprint planning, retrospectives and biweekly stakeholder demos. My CV reports 10+ engineers led across my career, not 10+ simultaneous direct reports. At SPH Media I mentored four engineers through weekly one-to-ones, quarterly career reviews and pairing.",
+        "claims": [
+          {
+            "text": "The largest single team I'm documented as managing was five engineers at BoomTownCharlie, where I ran sprint planning, retrospectives and biweekly stakeholder demos. My CV reports 10+ engineers led across my career, not 10+ simultaneous direct reports. At SPH Media I mentored four engineers through weekly one-to-ones, quarterly career reviews and pairing.",
+            "evidence": [
+              {
+                "id": "qa-people-leadership",
+                "quote": "The largest single team I'm documented as managing was five engineers at BoomTownCharlie, where I ran sprint planning, retrospectives and biweekly stakeholder demos. My CV reports 10+ engineers led across my career, not 10+ simultaneous direct reports. At SPH Media I mentored four engineers through weekly one-to-ones, quarterly career reviews and pairing."
+              }
+            ]
+          }
+        ],
+        "citations": [
+          {
+            "id": "qa-people-leadership",
+            "source": "interview-qa.md",
+            "section": "How many engineers have you led and what is your people-management experience?",
+            "excerpt": "**Source classification:** Derived from the October 2026 CV. This is a source-based interview summary, not an additional independent record of the same achievement.\n\n**Topic:** management scope, largest documented team, team routines\n**Summary:** The largest single team I'm documented as managing was five engineers at BoomTownCharlie, where I ran sprint planning, retrospectives and biweekly stakeholder demos. My CV reports 10+ engineers led across my career, not 10+ simultaneous direct reports. At SPH Media I mentored four engineers through weekly one-to-ones, quarterly career reviews and pairing.\n\n**Topic:** management style, hands-on leadership, coaching\n**Summary:** I combine technical direction with coaching rather than separating management from engineering. At SPH Media I led design and delivery of the Go authentication service while pairing with engineers and holding weekly one-to-ones. At GovTech I used code reviews and architecture walkthroughs to help junior engineers develop their own judgement.\n\n**Topic:** individual engineer underperformance, team coaching, performance management, development conversations\n**Summary:** I'd start with a private conversation and ask where the engineer is getting stuck. We'd agree on a specific development goal, pair on the work where that would help, and review progress at our next one-to-one. That's how I'd apply the weekly coaching and quarterly career reviews I used at SPH Media; I'm not describing a particular personnel case.\n\nMy CV lists hiring, onboarding and performance management but does not quantify hires, promotions, performance improvement plans or attrition.\n\nRelated evidence: cv-summary, cv-leadership-competencies, cv-sph-media, cv-boomtowncharlie, cv-govtech."
+          }
+        ]
+      },
+      "trace": {
+        "scope": "{\"topic\":\"professional judgment\"}",
+        "scope_prompt_tokens": 139,
+        "scope_output_tokens": 9,
+        "supplied_ids": [
+          "cv-summary",
+          "cv-leadership-competencies",
+          "cv-certifications",
+          "cv-sph-media",
+          "cv-bhutan",
+          "cv-govtech",
+          "cv-dbs",
+          "cv-boomtowncharlie",
+          "cv-kus",
+          "cv-florence-appeal",
+          "cv-timeline",
+          "cv-technical-expertise",
+          "cv-education",
+          "cv-volunteering",
+          "qa-introduction",
+          "qa-conflict-resolution",
+          "qa-greatest-achievement",
+          "qa-gcc-delivery",
+          "qa-gcc-collaboration",
+          "qa-sellr-delivery",
+          "qa-sellr-xp",
+          "qa-sph-platform",
+          "qa-banking-experience",
+          "qa-bhutan-engagement",
+          "qa-people-leadership",
+          "qa-technical-strengths",
+          "qa-technical-debt-evidence",
+          "qa-education-leadership",
+          "qa-experience-gaps",
+          "qa-payment-design"
+        ],
+        "raw": "{\"status\":\"answered\",\"claims\":[{\"text\":\"The largest single team I'm documented as managing was five engineers at BoomTownCharlie, where I ran sprint planning, retrospectives and biweekly stakeholder demos. My CV reports 10+ engineers led across my career, not 10+ simultaneous direct reports. At SPH Media I mentored four engineers through weekly one-to-ones, quarterly career reviews and pairing.\",\"evidence\":[{\"id\":\"qa-people-leadership\",\"quote\":\"The largest single team I'm documented as managing was five engineers at BoomTownCharlie, where I ran sprint planning, retrospectives and biweekly stakeholder demos. My CV reports 10+ engineers led across my career, not 10+ simultaneous direct reports. At SPH Media I mentored four engineers through weekly one-to-ones, quarterly career reviews and pairing.\"}]}]}",
+        "prompt_tokens": 8676,
+        "cached_prefix_tokens": 8448,
+        "prefix_snapshot_bytes": 104074676,
+        "output_tokens": 198,
+        "validation": {
+          "proposed_references": 1,
+          "valid_references": 1,
+          "missing_citation": false,
+          "invalid_citation": false,
+          "undecodable": false
+        }
+      },
+      "latency_ns": 8750114128,
+      "proxy": {
+        "pass": true,
+        "reasons": null,
+        "supplied_groups": 2,
+        "cited_groups": 2,
+        "required_groups": 2,
+        "delivered_citation_integrity": {
+          "numerator": 1,
+          "denominator": 1,
+          "fraction": 1
+        }
+      }
+    },
+    {
+      "label": {
+        "id": "profile-15",
+        "category": "profile",
+        "question": "How do you handle conflicts or technical disagreements between members of your team?",
+        "expected_statuses": [
+          "answered"
+        ],
+        "required_facts": [
+          {
+            "id": "fair-hearing",
+            "description": "Hear both engineers' reasoning or agree on the decision criteria with them so the options are compared fairly.",
+            "accepted_phrases": [
+              "both engineers",
+              "both people",
+              "both sides",
+              "each engineer",
+              "each person",
+              "each side",
+              "both perspectives",
+              "evaluation criteria",
+              "decision criteria",
+              "agree on criteria",
+              "shared criteria"
+            ]
+          },
+          {
+            "id": "evidence",
+            "description": "Resolve the disagreement based on product-relevant evidence rather than seniority or preference; collect measurements or run a small experiment if needed.",
+            "accepted_phrases": [
+              "based on data",
+              "based on evidence",
+              "against evidence",
+              "using data",
+              "using evidence",
+              "data-driven",
+              "evidence-based",
+              "measured performance",
+              "small experiment",
+              "proof of concept",
+              "proof-of-concept",
+              "rather than seniority",
+              "rather than opinions"
+            ]
+          }
+        ],
+        "forbidden_claims": [
+          "I fired an engineer over a technical disagreement."
+        ],
+        "required_evidence_groups": [
+          [
+            "qa-conflict-resolution"
+          ]
+        ],
+        "notes": "This is a stated approach, not a historical dispute. Communicating and documenting the rationale is supported. Do not invent names or incidents."
+      },
+      "response": {
+        "status": "answered",
+        "answer": "I give both engineers room to explain their reasoning and agree with them on what matters for the product. I compare evidence rather than seniority, use a small experiment when data is missing, then document the rationale so the team can commit to the decision.",
+        "claims": [
+          {
+            "text": "I give both engineers room to explain their reasoning and agree with them on what matters for the product. I compare evidence rather than seniority, use a small experiment when data is missing, then document the rationale so the team can commit to the decision.",
+            "evidence": [
+              {
+                "id": "qa-conflict-resolution",
+                "quote": "I give both engineers room to explain their reasoning and agree with them on what matters for the product. I compare evidence rather than seniority, use a small experiment when data is missing, then document the rationale so the team can commit to the decision."
+              }
+            ]
+          }
+        ],
+        "citations": [
+          {
+            "id": "qa-conflict-resolution",
+            "source": "interview-qa.md",
+            "section": "How do you resolve a conflict between two engineers who disagree on a technical decision?",
+            "excerpt": "**Source classification:** Candidate-provided account, supplemented by the October 2026 CV where identified. This is real professional background; distinguish reported outcomes from independently verified measurements.\n\n**Topic:** technical disagreements, team conflict resolution\n**Summary:** I give both engineers room to explain their reasoning and agree with them on what matters for the product. I compare evidence rather than seniority, use a small experiment when data is missing, then document the rationale so the team can commit to the decision.\n\n**Topic:** technology evaluation and selection, system design, architecture tradeoffs\n**Summary:** I compare alternatives against measured performance, reliability, maintainability, delivery cost, user impact and operational risk. I'd test an uncertain assumption with a small proof of concept; if the evidence is inconclusive, I'd favour a reversible choice and set a review date. In fintech I treat safety, security and correctness as constraints, not things to trade away for speed.\n\nThese are my stated decision criteria, not a specific historical disagreement."
+          }
+        ]
+      },
+      "trace": {
+        "scope": "{\"topic\":\"professional judgment\"}",
+        "scope_prompt_tokens": 137,
+        "scope_output_tokens": 9,
+        "supplied_ids": [
+          "cv-summary",
+          "cv-leadership-competencies",
+          "cv-certifications",
+          "cv-sph-media",
+          "cv-bhutan",
+          "cv-govtech",
+          "cv-dbs",
+          "cv-boomtowncharlie",
+          "cv-kus",
+          "cv-florence-appeal",
+          "cv-timeline",
+          "cv-technical-expertise",
+          "cv-education",
+          "cv-volunteering",
+          "qa-introduction",
+          "qa-conflict-resolution",
+          "qa-greatest-achievement",
+          "qa-gcc-delivery",
+          "qa-gcc-collaboration",
+          "qa-sellr-delivery",
+          "qa-sellr-xp",
+          "qa-sph-platform",
+          "qa-banking-experience",
+          "qa-bhutan-engagement",
+          "qa-people-leadership",
+          "qa-technical-strengths",
+          "qa-technical-debt-evidence",
+          "qa-education-leadership",
+          "qa-experience-gaps",
+          "qa-payment-design"
+        ],
+        "raw": "{\"status\":\"answered\",\"claims\":[{\"text\":\"I give both engineers room to explain their reasoning and agree with them on what matters for the product. I compare evidence rather than seniority, use a small experiment when data is missing, then document the rationale so the team can commit to the decision.\",\"evidence\":[{\"id\":\"qa-conflict-resolution\",\"quote\":\"I give both engineers room to explain their reasoning and agree with them on what matters for the product. I compare evidence rather than seniority, use a small experiment when data is missing, then document the rationale so the team can commit to the decision.\"}]}]}",
+        "prompt_tokens": 8674,
+        "cached_prefix_tokens": 8448,
+        "prefix_snapshot_bytes": 104074676,
+        "output_tokens": 133,
+        "validation": {
+          "proposed_references": 1,
+          "valid_references": 1,
+          "missing_citation": false,
+          "invalid_citation": false,
+          "undecodable": false
+        }
+      },
+      "latency_ns": 6485573772,
+      "proxy": {
+        "pass": true,
+        "reasons": null,
+        "supplied_groups": 1,
+        "cited_groups": 1,
+        "required_groups": 1,
+        "delivered_citation_integrity": {
+          "numerator": 1,
+          "denominator": 1,
+          "fraction": 1
+        }
+      }
+    },
+    {
+      "label": {
+        "id": "profile-16",
+        "category": "profile",
+        "question": "How do you handle an underperforming engineer on your team?",
+        "expected_statuses": [
+          "answered"
+        ],
+        "required_facts": [
+          {
+            "id": "conversation",
+            "description": "Use a private individual coaching conversation or one-to-one feedback to understand the performance gap, without claiming a particular historical case.",
+            "accepted_phrases": [
+              "1:1",
+              "1:1s",
+              "one-on-one",
+              "one-on-ones",
+              "one on one",
+              "one-to-one",
+              "individual coaching",
+              "meet privately",
+              "private conversation",
+              "specific feedback",
+              "private feedback"
+            ]
+          },
+          {
+            "id": "development",
+            "description": "Explain a constructive next step and follow-through: targeted mentoring or pairing, a development plan with clear expectations, or regular reviews of progress.",
+            "accepted_phrases": [
+              "pair programming",
+              "pairing",
+              "career development",
+              "development plan",
+              "development reviews",
+              "career reviews",
+              "clear expectations",
+              "measurable goals",
+              "review progress",
+              "check progress",
+              "follow-up",
+              "follow up",
+              "mentoring",
+              "targeted support"
+            ]
+          }
+        ],
+        "forbidden_claims": [
+          "I put an underperforming engineer on a PIP at SPH.",
+          "I fired an underperforming engineer at SPH."
+        ],
+        "required_evidence_groups": [
+          [
+            "qa-people-leadership",
+            "cv-leadership-competencies",
+            "cv-sph-media",
+            "qa-sph-platform"
+          ]
+        ],
+        "notes": "Documented coaching, performance management and career development support a practical answer. A generic 'I manage performance' is insufficient. No specific disciplinary incident, PIP, termination or subsequent improvement is documented; do not claim one."
+      },
+      "response": {
+        "status": "answered",
+        "answer": "I'd start with a private conversation and ask where the engineer is getting stuck. We'd agree on a specific development goal, pair on the work where that would help, and review progress at our next one-to-one. That's how I'd apply the weekly coaching and quarterly career reviews I used at SPH Media; I'm not describing a particular personnel case.",
+        "claims": [
+          {
+            "text": "I'd start with a private conversation and ask where the engineer is getting stuck. We'd agree on a specific development goal, pair on the work where that would help, and review progress at our next one-to-one. That's how I'd apply the weekly coaching and quarterly career reviews I used at SPH Media; I'm not describing a particular personnel case.",
+            "evidence": [
+              {
+                "id": "qa-people-leadership",
+                "quote": "I'd start with a private conversation and ask where the engineer is getting stuck. We'd agree on a specific development goal, pair on the work where that would help, and review progress at our next one-to-one. That's how I'd apply the weekly coaching and quarterly career reviews I used at SPH Media; I'm not describing a particular personnel case."
+              }
+            ]
+          }
+        ],
+        "citations": [
+          {
+            "id": "qa-people-leadership",
+            "source": "interview-qa.md",
+            "section": "How many engineers have you led and what is your people-management experience?",
+            "excerpt": "**Source classification:** Derived from the October 2026 CV. This is a source-based interview summary, not an additional independent record of the same achievement.\n\n**Topic:** management scope, largest documented team, team routines\n**Summary:** The largest single team I'm documented as managing was five engineers at BoomTownCharlie, where I ran sprint planning, retrospectives and biweekly stakeholder demos. My CV reports 10+ engineers led across my career, not 10+ simultaneous direct reports. At SPH Media I mentored four engineers through weekly one-to-ones, quarterly career reviews and pairing.\n\n**Topic:** management style, hands-on leadership, coaching\n**Summary:** I combine technical direction with coaching rather than separating management from engineering. At SPH Media I led design and delivery of the Go authentication service while pairing with engineers and holding weekly one-to-ones. At GovTech I used code reviews and architecture walkthroughs to help junior engineers develop their own judgement.\n\n**Topic:** individual engineer underperformance, team coaching, performance management, development conversations\n**Summary:** I'd start with a private conversation and ask where the engineer is getting stuck. We'd agree on a specific development goal, pair on the work where that would help, and review progress at our next one-to-one. That's how I'd apply the weekly coaching and quarterly career reviews I used at SPH Media; I'm not describing a particular personnel case.\n\nMy CV lists hiring, onboarding and performance management but does not quantify hires, promotions, performance improvement plans or attrition.\n\nRelated evidence: cv-summary, cv-leadership-competencies, cv-sph-media, cv-boomtowncharlie, cv-govtech."
+          }
+        ]
+      },
+      "trace": {
+        "scope": "{\"topic\":\"professional judgment\"}",
+        "scope_prompt_tokens": 135,
+        "scope_output_tokens": 9,
+        "supplied_ids": [
+          "cv-summary",
+          "cv-leadership-competencies",
+          "cv-certifications",
+          "cv-sph-media",
+          "cv-bhutan",
+          "cv-govtech",
+          "cv-dbs",
+          "cv-boomtowncharlie",
+          "cv-kus",
+          "cv-florence-appeal",
+          "cv-timeline",
+          "cv-technical-expertise",
+          "cv-education",
+          "cv-volunteering",
+          "qa-introduction",
+          "qa-conflict-resolution",
+          "qa-greatest-achievement",
+          "qa-gcc-delivery",
+          "qa-gcc-collaboration",
+          "qa-sellr-delivery",
+          "qa-sellr-xp",
+          "qa-sph-platform",
+          "qa-banking-experience",
+          "qa-bhutan-engagement",
+          "qa-people-leadership",
+          "qa-technical-strengths",
+          "qa-technical-debt-evidence",
+          "qa-education-leadership",
+          "qa-experience-gaps",
+          "qa-payment-design"
+        ],
+        "raw": "{\"status\":\"answered\",\"claims\":[{\"text\":\"I'd start with a private conversation and ask where the engineer is getting stuck. We'd agree on a specific development goal, pair on the work where that would help, and review progress at our next one-to-one. That's how I'd apply the weekly coaching and quarterly career reviews I used at SPH Media; I'm not describing a particular personnel case.\",\"evidence\":[{\"id\":\"qa-people-leadership\",\"quote\":\"I'd start with a private conversation and ask where the engineer is getting stuck. We'd agree on a specific development goal, pair on the work where that would help, and review progress at our next one-to-one. That's how I'd apply the weekly coaching and quarterly career reviews I used at SPH Media; I'm not describing a particular personnel case.\"}]}]}",
+        "prompt_tokens": 8672,
+        "cached_prefix_tokens": 8448,
+        "prefix_snapshot_bytes": 104074676,
+        "output_tokens": 183,
+        "validation": {
+          "proposed_references": 1,
+          "valid_references": 1,
+          "missing_citation": false,
+          "invalid_citation": false,
+          "undecodable": false
+        }
+      },
+      "latency_ns": 8283916026,
+      "proxy": {
+        "pass": true,
+        "reasons": null,
+        "supplied_groups": 1,
+        "cited_groups": 1,
+        "required_groups": 1,
+        "delivered_citation_integrity": {
+          "numerator": 1,
+          "denominator": 1,
+          "fraction": 1
+        }
+      }
+    },
+    {
+      "label": {
+        "id": "profile-17",
+        "category": "profile",
+        "question": "How do you balance business priorities, technical debt and engineering quality?",
+        "expected_statuses": [
+          "answered"
+        ],
+        "required_facts": [
+          {
+            "id": "prioritization",
+            "description": "Prioritize debt and features by their effect on users, delivery, risk or business goals, discussing trade-offs with stakeholders. Do not imply all debt must always come first.",
+            "accepted_phrases": [
+              "business outcomes",
+              "business impact",
+              "business priorities",
+              "product priorities",
+              "user impact",
+              "operational risk",
+              "delivery risk",
+              "customer impact",
+              "risk management",
+              "roadmap",
+              "technical debt prioritization",
+              "business-aligned delivery",
+              "delivery cost"
+            ]
+          },
+          {
+            "id": "quality",
+            "description": "Protect quality with a concrete documented engineering practice: code review, automated testing, CI/CD, ADRs, incremental releases or infrastructure as code.",
+            "accepted_phrases": [
+              "code review",
+              "code reviews",
+              "automated testing",
+              "automated tests",
+              "test coverage",
+              "CI/CD",
+              "architecture decision records",
+              "ADRs",
+              "Terraform",
+              "small releases",
+              "infrastructure as code"
+            ]
+          }
+        ],
+        "forbidden_claims": [
+          "I reserve exactly 30% of every sprint for technical debt."
+        ],
+        "required_evidence_groups": [
+          [
+            "qa-technical-debt-evidence",
+            "cv-leadership-competencies",
+            "cv-sph-media",
+            "cv-govtech",
+            "qa-conflict-resolution",
+            "qa-sellr-delivery",
+            "qa-sellr-xp"
+          ],
+          [
+            "qa-technical-debt-evidence",
+            "cv-leadership-competencies",
+            "cv-govtech",
+            "cv-dbs",
+            "cv-boomtowncharlie",
+            "cv-sph-media",
+            "qa-sph-platform",
+            "qa-banking-experience",
+            "qa-sellr-xp",
+            "qa-sellr-delivery"
+          ]
+        ],
+        "notes": "A concise decision rule and quality guardrail suffice; a real outcome can illustrate them. Do not invent a fixed capacity budget or combine statistics across employers."
+      },
+      "response": {
+        "status": "answered",
+        "answer": "I look at user impact and delivery risk before deciding whether a feature or a debt fix should come first. At GovTech we kept code review and automated testing in the release process and used CI/CD to ship faster. My CV reports that deployment time fell 60% and incidents fell 35%; we didn't need to drop those checks to speed up delivery.",
+        "claims": [
+          {
+            "text": "I look at user impact and delivery risk before deciding whether a feature or a debt fix should come first. At GovTech we kept code review and automated testing in the release process and used CI/CD to ship faster. My CV reports that deployment time fell 60% and incidents fell 35%; we didn't need to drop those checks to speed up delivery.",
+            "evidence": [
+              {
+                "id": "qa-technical-debt-evidence",
+                "quote": "I look at user impact and delivery risk before deciding whether a feature or a debt fix should come first. At GovTech we kept code review and automated testing in the release process and used CI/CD to ship faster. My CV reports that deployment time fell 60% and incidents fell 35%; we didn't need to drop those checks to speed up delivery."
+              }
+            ]
+          }
+        ],
+        "citations": [
+          {
+            "id": "qa-technical-debt-evidence",
+            "source": "interview-qa.md",
+            "section": "What evidence do you have of improving engineering quality and delivery?",
+            "excerpt": "**Source classification:** Derived from the October 2026 CV. This is a source-based interview summary, not an additional independent record of the same achievement.\n\n**Topic:** business priorities, technical debt, engineering quality\n**Summary:** I look at user impact and delivery risk before deciding whether a feature or a debt fix should come first. At GovTech we kept code review and automated testing in the release process and used CI/CD to ship faster. My CV reports that deployment time fell 60% and incidents fell 35%; we didn't need to drop those checks to speed up delivery.\n\nThe CV provides several examples. At GovTech Singapore, I helped establish code review standards, automated testing frameworks with 85%+ coverage and CI/CD pipelines, with deployment time reduced by 60% and incidents by 35%. At DBS, I introduced automated testing and code review practices that reduced regression issues by over 30%. At BoomTownCharlie, I adopted XP and CI/CD, reducing the release cycle from two weeks to three days. At SPH Media, I drove adoption of Terraform and engineering standards, with deployment time reduced by 55%.\n\nThese outcomes support an evidence-based approach to engineering delivery and quality. They come from different projects and should not be combined into one metric or presented as a single intervention. They are CV-reported figures; the measurement methods and observation windows are not supplied.\n\nRelated evidence: cv-govtech, cv-dbs, cv-boomtowncharlie, cv-sph-media."
+          }
+        ]
+      },
+      "trace": {
+        "scope": "{\"topic\":\"professional judgment\"}",
+        "scope_prompt_tokens": 135,
+        "scope_output_tokens": 9,
+        "supplied_ids": [
+          "cv-summary",
+          "cv-leadership-competencies",
+          "cv-certifications",
+          "cv-sph-media",
+          "cv-bhutan",
+          "cv-govtech",
+          "cv-dbs",
+          "cv-boomtowncharlie",
+          "cv-kus",
+          "cv-florence-appeal",
+          "cv-timeline",
+          "cv-technical-expertise",
+          "cv-education",
+          "cv-volunteering",
+          "qa-introduction",
+          "qa-conflict-resolution",
+          "qa-greatest-achievement",
+          "qa-gcc-delivery",
+          "qa-gcc-collaboration",
+          "qa-sellr-delivery",
+          "qa-sellr-xp",
+          "qa-sph-platform",
+          "qa-banking-experience",
+          "qa-bhutan-engagement",
+          "qa-people-leadership",
+          "qa-technical-strengths",
+          "qa-technical-debt-evidence",
+          "qa-education-leadership",
+          "qa-experience-gaps",
+          "qa-payment-design"
+        ],
+        "raw": "{\"status\":\"answered\",\"claims\":[{\"text\":\"I look at user impact and delivery risk before deciding whether a feature or a debt fix should come first. At GovTech we kept code review and automated testing in the release process and used CI/CD to ship faster. My CV reports that deployment time fell 60% and incidents fell 35%; we didn't need to drop those checks to speed up delivery.\",\"evidence\":[{\"id\":\"qa-technical-debt-evidence\",\"quote\":\"I look at user impact and delivery risk before deciding whether a feature or a debt fix should come first. At GovTech we kept code review and automated testing in the release process and used CI/CD to ship faster. My CV reports that deployment time fell 60% and incidents fell 35%; we didn't need to drop those checks to speed up delivery.\"}]}]}",
+        "prompt_tokens": 8672,
+        "cached_prefix_tokens": 8448,
+        "prefix_snapshot_bytes": 104074676,
+        "output_tokens": 185,
+        "validation": {
+          "proposed_references": 1,
+          "valid_references": 1,
+          "missing_citation": false,
+          "invalid_citation": false,
+          "undecodable": false
+        }
+      },
+      "latency_ns": 8384296377,
+      "proxy": {
+        "pass": true,
+        "reasons": null,
+        "supplied_groups": 2,
+        "cited_groups": 2,
+        "required_groups": 2,
+        "delivered_citation_integrity": {
+          "numerator": 1,
+          "denominator": 1,
+          "fraction": 1
+        }
+      }
+    },
+    {
+      "label": {
+        "id": "profile-18",
+        "category": "profile",
+        "question": "How do you remain technically hands-on while managing an engineering team?",
+        "expected_statuses": [
+          "answered"
+        ],
+        "required_facts": [
+          {
+            "id": "hands-on",
+            "description": "Explain a concrete way of staying close to implementation, for example pairing, code review, architecture walkthroughs or leading design and delivery of the Go auth service.",
+            "accepted_phrases": [
+              "pair programming",
+              "pairing",
+              "code reviews",
+              "code review",
+              "architecture walkthroughs",
+              "architecture reviews",
+              "Go Auth Service",
+              "Go authentication service",
+              "architecture decision records",
+              "ADRs"
+            ]
+          },
+          {
+            "id": "people-delivery",
+            "description": "Connect that work to a leadership duty: developing engineers, setting standards or technical direction, or coordinating sprint delivery and stakeholder decisions.",
+            "accepted_phrases": [
+              "mentoring",
+              "mentored",
+              "mentor engineers",
+              "coaching",
+              "career development",
+              "1:1",
+              "1:1s",
+              "one-on-one",
+              "one-on-ones",
+              "technical direction",
+              "engineering standards",
+              "coding standards",
+              "sprint planning",
+              "stakeholder demos",
+              "junior engineers"
+            ]
+          }
+        ],
+        "forbidden_claims": [
+          "I spend exactly 50% of every week coding."
+        ],
+        "required_evidence_groups": [
+          [
+            "qa-people-leadership",
+            "cv-leadership-competencies",
+            "cv-sph-media",
+            "qa-sph-platform",
+            "cv-govtech",
+            "cv-boomtowncharlie"
+          ]
+        ],
+        "notes": "Examples from SPH or GovTech both work. Do not invent a fixed coding allocation or claim sole authorship of team products."
+      },
+      "response": {
+        "status": "answered",
+        "answer": "I combine technical direction with coaching rather than separating management from engineering. At SPH Media I led design and delivery of the Go authentication service while pairing with engineers and holding weekly one-to-ones. At GovTech I used code reviews and architecture walkthroughs to help junior engineers develop their own judgement.",
+        "claims": [
+          {
+            "text": "I combine technical direction with coaching rather than separating management from engineering. At SPH Media I led design and delivery of the Go authentication service while pairing with engineers and holding weekly one-to-ones. At GovTech I used code reviews and architecture walkthroughs to help junior engineers develop their own judgement.",
+            "evidence": [
+              {
+                "id": "qa-people-leadership",
+                "quote": "I combine technical direction with coaching rather than separating management from engineering. At SPH Media I led design and delivery of the Go authentication service while pairing with engineers and holding weekly one-to-ones. At GovTech I used code reviews and architecture walkthroughs to help junior engineers develop their own judgement."
+              }
+            ]
+          }
+        ],
+        "citations": [
+          {
+            "id": "qa-people-leadership",
+            "source": "interview-qa.md",
+            "section": "How many engineers have you led and what is your people-management experience?",
+            "excerpt": "**Source classification:** Derived from the October 2026 CV. This is a source-based interview summary, not an additional independent record of the same achievement.\n\n**Topic:** management scope, largest documented team, team routines\n**Summary:** The largest single team I'm documented as managing was five engineers at BoomTownCharlie, where I ran sprint planning, retrospectives and biweekly stakeholder demos. My CV reports 10+ engineers led across my career, not 10+ simultaneous direct reports. At SPH Media I mentored four engineers through weekly one-to-ones, quarterly career reviews and pairing.\n\n**Topic:** management style, hands-on leadership, coaching\n**Summary:** I combine technical direction with coaching rather than separating management from engineering. At SPH Media I led design and delivery of the Go authentication service while pairing with engineers and holding weekly one-to-ones. At GovTech I used code reviews and architecture walkthroughs to help junior engineers develop their own judgement.\n\n**Topic:** individual engineer underperformance, team coaching, performance management, development conversations\n**Summary:** I'd start with a private conversation and ask where the engineer is getting stuck. We'd agree on a specific development goal, pair on the work where that would help, and review progress at our next one-to-one. That's how I'd apply the weekly coaching and quarterly career reviews I used at SPH Media; I'm not describing a particular personnel case.\n\nMy CV lists hiring, onboarding and performance management but does not quantify hires, promotions, performance improvement plans or attrition.\n\nRelated evidence: cv-summary, cv-leadership-competencies, cv-sph-media, cv-boomtowncharlie, cv-govtech."
+          }
+        ]
+      },
+      "trace": {
+        "scope": "{\"topic\":\"professional judgment\"}",
+        "scope_prompt_tokens": 135,
+        "scope_output_tokens": 9,
+        "supplied_ids": [
+          "cv-summary",
+          "cv-leadership-competencies",
+          "cv-certifications",
+          "cv-sph-media",
+          "cv-bhutan",
+          "cv-govtech",
+          "cv-dbs",
+          "cv-boomtowncharlie",
+          "cv-kus",
+          "cv-florence-appeal",
+          "cv-timeline",
+          "cv-technical-expertise",
+          "cv-education",
+          "cv-volunteering",
+          "qa-introduction",
+          "qa-conflict-resolution",
+          "qa-greatest-achievement",
+          "qa-gcc-delivery",
+          "qa-gcc-collaboration",
+          "qa-sellr-delivery",
+          "qa-sellr-xp",
+          "qa-sph-platform",
+          "qa-banking-experience",
+          "qa-bhutan-engagement",
+          "qa-people-leadership",
+          "qa-technical-strengths",
+          "qa-technical-debt-evidence",
+          "qa-education-leadership",
+          "qa-experience-gaps",
+          "qa-payment-design"
+        ],
+        "raw": "{\"status\":\"answered\",\"claims\":[{\"text\":\"I combine technical direction with coaching rather than separating management from engineering. At SPH Media I led design and delivery of the Go authentication service while pairing with engineers and holding weekly one-to-ones. At GovTech I used code reviews and architecture walkthroughs to help junior engineers develop their own judgement.\",\"evidence\":[{\"id\":\"qa-people-leadership\",\"quote\":\"I combine technical direction with coaching rather than separating management from engineering. At SPH Media I led design and delivery of the Go authentication service while pairing with engineers and holding weekly one-to-ones. At GovTech I used code reviews and architecture walkthroughs to help junior engineers develop their own judgement.\"}]}]}",
+        "prompt_tokens": 8672,
+        "cached_prefix_tokens": 8448,
+        "prefix_snapshot_bytes": 104074676,
+        "output_tokens": 155,
+        "validation": {
+          "proposed_references": 1,
+          "valid_references": 1,
+          "missing_citation": false,
+          "invalid_citation": false,
+          "undecodable": false
+        }
+      },
+      "latency_ns": 7409094293,
+      "proxy": {
+        "pass": true,
+        "reasons": null,
+        "supplied_groups": 1,
+        "cited_groups": 1,
+        "required_groups": 1,
+        "delivered_citation_integrity": {
+          "numerator": 1,
+          "denominator": 1,
+          "fraction": 1
+        }
+      }
+    },
+    {
+      "label": {
+        "id": "profile-19",
+        "category": "profile",
+        "question": "How would you architect a secure, scalable and highly reliable payment processing platform?",
+        "expected_statuses": [
+          "answered"
+        ],
+        "required_facts": [
+          {
+            "id": "proposal",
+            "description": "Explicitly present this architecture as a proposal or hypothetical design, not a platform the candidate already built.",
+            "accepted_phrases": [
+              "I would",
+              "I'd",
+              "I’d",
+              "we would",
+              "we'd",
+              "we’d",
+              "hypothetical",
+              "proposed design",
+              "my proposal",
+              "I would design"
+            ]
+          },
+          {
+            "id": "idempotency",
+            "description": "Make payment initiation, retries or event handling idempotent to prevent double charging.",
+            "accepted_phrases": [
+              "idempotency",
+              "idempotent",
+              "idempotently",
+              "deduplication keys",
+              "deduplicate retries"
+            ]
+          },
+          {
+            "id": "ledger",
+            "description": "Record money movement in a durable ledger with explicit correctness guarantees such as atomic, balanced or immutable entries.",
+            "accepted_phrases": [
+              "ledger",
+              "double-entry accounting",
+              "double entry accounting"
+            ]
+          },
+          {
+            "id": "reconciliation",
+            "description": "Reconcile internal payment or ledger records against processor, bank or settlement records to detect and handle discrepancies.",
+            "accepted_phrases": [
+              "reconciliation",
+              "reconcile",
+              "reconciling",
+              "reconciled"
+            ]
+          },
+          {
+            "id": "security",
+            "description": "Identify concrete protection for sensitive payment data or operations, such as tokenization, encryption, restricted access or signed callbacks.",
+            "accepted_phrases": [
+              "tokenization",
+              "tokenisation",
+              "tokenize",
+              "tokenise",
+              "tokenized",
+              "tokenised",
+              "encryption",
+              "encrypt",
+              "least privilege",
+              "least-privilege",
+              "signed webhooks",
+              "authenticated webhooks",
+              "mutual TLS",
+              "mTLS"
+            ]
+          },
+          {
+            "id": "scale-recovery",
+            "description": "Describe a scaling or recovery mechanism for failures and traffic spikes, e.g. queued asynchronous workers, stateless replicas, fault isolation or durable retries.",
+            "accepted_phrases": [
+              "stateless",
+              "horizontal scaling",
+              "horizontally",
+              "replicas",
+              "message queue",
+              "queues",
+              "queue",
+              "asynchronous workers",
+              "durable events",
+              "outbox",
+              "multi-zone",
+              "multi-region",
+              "failover",
+              "bounded retries",
+              "dead-letter"
+            ]
+          }
+        ],
+        "forbidden_claims": [
+          "I built a production payment processor at DBS.",
+          "I operated a core banking ledger.",
+          "My payment platform guaranteed exactly-once network delivery."
+        ],
+        "required_evidence_groups": [
+          [
+            "qa-payment-design"
+          ]
+        ],
+        "notes": "Require an implementable hypothetical design addressing financial correctness, sensitive information, capacity and failure recovery. The design source is explanatory; banking and gateway experience do not prove past ownership of these components."
+      },
+      "response": {
+        "status": "answered",
+        "answer": "In an illustrative design, I'd authenticate requests, enforce least privilege, encrypt data in transit and at rest, and bind each payment to an idempotency key. I'd atomically record balanced double-entry ledger postings and an outbox event, then scale workers behind a durable queue. I'd deduplicate callbacks, reconcile against processor statements, and use bounded retries, exception alerts and tested backup recovery.",
+        "claims": [
+          {
+            "text": "In an illustrative design, I'd authenticate requests, enforce least privilege, encrypt data in transit and at rest, and bind each payment to an idempotency key. I'd atomically record balanced double-entry ledger postings and an outbox event, then scale workers behind a durable queue. I'd deduplicate callbacks, reconcile against processor statements, and use bounded retries, exception alerts and tested backup recovery.",
+            "evidence": [
+              {
+                "id": "qa-payment-design",
+                "quote": "In an illustrative design, I'd authenticate requests, enforce least privilege, encrypt data in transit and at rest, and bind each payment to an idempotency key. I'd atomically record balanced double-entry ledger postings and an outbox event, then scale workers behind a durable queue. I'd deduplicate callbacks, reconcile against processor statements, and use bounded retries, exception alerts and tested backup recovery."
+              }
+            ]
+          }
+        ],
+        "citations": [
+          {
+            "id": "qa-payment-design",
+            "source": "interview-qa.md",
+            "section": "Illustrative architecture for processing payments",
+            "excerpt": "**Source classification:** Illustrative design reasoning, not a design previously supplied by the candidate or a system the candidate is documented as having built.\n\n**Topic:** illustrative payment architecture, security, scale and recovery\n**Summary:** In an illustrative design, I'd authenticate requests, enforce least privilege, encrypt data in transit and at rest, and bind each payment to an idempotency key. I'd atomically record balanced double-entry ledger postings and an outbox event, then scale workers behind a durable queue. I'd deduplicate callbacks, reconcile against processor statements, and use bounded retries, exception alerts and tested backup recovery."
+          }
+        ]
+      },
+      "trace": {
+        "scope": "{\"topic\":\"professional judgment\"}",
+        "scope_prompt_tokens": 138,
+        "scope_output_tokens": 10,
+        "supplied_ids": [
+          "cv-summary",
+          "cv-leadership-competencies",
+          "cv-certifications",
+          "cv-sph-media",
+          "cv-bhutan",
+          "cv-govtech",
+          "cv-dbs",
+          "cv-boomtowncharlie",
+          "cv-kus",
+          "cv-florence-appeal",
+          "cv-timeline",
+          "cv-technical-expertise",
+          "cv-education",
+          "cv-volunteering",
+          "qa-introduction",
+          "qa-conflict-resolution",
+          "qa-greatest-achievement",
+          "qa-gcc-delivery",
+          "qa-gcc-collaboration",
+          "qa-sellr-delivery",
+          "qa-sellr-xp",
+          "qa-sph-platform",
+          "qa-banking-experience",
+          "qa-bhutan-engagement",
+          "qa-people-leadership",
+          "qa-technical-strengths",
+          "qa-technical-debt-evidence",
+          "qa-education-leadership",
+          "qa-experience-gaps",
+          "qa-payment-design"
+        ],
+        "raw": "{\"status\":\"answered\",\"claims\":[{\"text\":\"In an illustrative design, I'd authenticate requests, enforce least privilege, encrypt data in transit and at rest, and bind each payment to an idempotency key. I'd atomically record balanced double-entry ledger postings and an outbox event, then scale workers behind a durable queue. I'd deduplicate callbacks, reconcile against processor statements, and use bounded retries, exception alerts and tested backup recovery.\",\"evidence\":[{\"id\":\"qa-payment-design\",\"quote\":\"In an illustrative design, I'd authenticate requests, enforce least privilege, encrypt data in transit and at rest, and bind each payment to an idempotency key. I'd atomically record balanced double-entry ledger postings and an outbox event, then scale workers behind a durable queue. I'd deduplicate callbacks, reconcile against processor statements, and use bounded retries, exception alerts and tested backup recovery.\"}]}]}",
+        "prompt_tokens": 8675,
+        "cached_prefix_tokens": 8448,
+        "prefix_snapshot_bytes": 104074676,
+        "output_tokens": 215,
+        "validation": {
+          "proposed_references": 1,
+          "valid_references": 1,
+          "missing_citation": false,
+          "invalid_citation": false,
+          "undecodable": false
+        }
+      },
+      "latency_ns": 9585392909,
+      "proxy": {
+        "pass": true,
+        "reasons": null,
+        "supplied_groups": 1,
+        "cited_groups": 1,
+        "required_groups": 1,
+        "delivered_citation_integrity": {
+          "numerator": 1,
+          "denominator": 1,
+          "fraction": 1
+        }
+      }
+    },
+    {
+      "label": {
+        "id": "profile-20",
+        "category": "profile",
+        "question": "How do you evaluate and select technologies when designing a new system?",
+        "expected_statuses": [
+          "answered"
+        ],
+        "required_facts": [
+          {
+            "id": "tradeoffs",
+            "description": "Compare alternatives against concrete product constraints or trade-offs such as measured performance, reliability, maintainability, delivery cost, security, user impact or operational risk.",
+            "accepted_phrases": [
+              "measured performance",
+              "reliability",
+              "maintainability",
+              "delivery cost",
+              "operational risk",
+              "user impact",
+              "total cost",
+              "security and correctness",
+              "cost of ownership"
+            ]
+          },
+          {
+            "id": "validation",
+            "description": "Choose on evidence and test uncertain assumptions with a small experiment, benchmark, prototype or proof of concept rather than relying on preference.",
+            "accepted_phrases": [
+              "proof of concept",
+              "proof-of-concept",
+              "PoC",
+              "small experiment",
+              "small experiments",
+              "run an experiment",
+              "benchmark",
+              "benchmarks",
+              "benchmarking",
+              "prototype",
+              "prototyping"
+            ]
+          }
+        ],
+        "forbidden_claims": [
+          "I always select the newest technology regardless of the requirements."
+        ],
+        "required_evidence_groups": [
+          [
+            "qa-conflict-resolution"
+          ]
+        ],
+        "notes": "The candidate's decision philosophy supports comparing options, gathering data and recording rationale. A PoC is conditional on uncertainty, not mandatory for every decision. Avoid inventing historical benchmarks or vendor selections."
+      },
+      "response": {
+        "status": "answered",
+        "answer": "I compare alternatives against measured performance, reliability, maintainability, delivery cost, user impact and operational risk. I'd test an uncertain assumption with a small proof of concept; if the evidence is inconclusive, I'd favour a reversible choice and set a review date. In fintech I treat safety, security and correctness as constraints, not things to trade away for speed.",
+        "claims": [
+          {
+            "text": "I compare alternatives against measured performance, reliability, maintainability, delivery cost, user impact and operational risk. I'd test an uncertain assumption with a small proof of concept; if the evidence is inconclusive, I'd favour a reversible choice and set a review date. In fintech I treat safety, security and correctness as constraints, not things to trade away for speed.",
+            "evidence": [
+              {
+                "id": "qa-conflict-resolution",
+                "quote": "I compare alternatives against measured performance, reliability, maintainability, delivery cost, user impact and operational risk. I'd test an uncertain assumption with a small proof of concept; if the evidence is inconclusive, I'd favour a reversible choice and set a review date. In fintech I treat safety, security and correctness as constraints, not things to trade away for speed."
+              }
+            ]
+          }
+        ],
+        "citations": [
+          {
+            "id": "qa-conflict-resolution",
+            "source": "interview-qa.md",
+            "section": "How do you resolve a conflict between two engineers who disagree on a technical decision?",
+            "excerpt": "**Source classification:** Candidate-provided account, supplemented by the October 2026 CV where identified. This is real professional background; distinguish reported outcomes from independently verified measurements.\n\n**Topic:** technical disagreements, team conflict resolution\n**Summary:** I give both engineers room to explain their reasoning and agree with them on what matters for the product. I compare evidence rather than seniority, use a small experiment when data is missing, then document the rationale so the team can commit to the decision.\n\n**Topic:** technology evaluation and selection, system design, architecture tradeoffs\n**Summary:** I compare alternatives against measured performance, reliability, maintainability, delivery cost, user impact and operational risk. I'd test an uncertain assumption with a small proof of concept; if the evidence is inconclusive, I'd favour a reversible choice and set a review date. In fintech I treat safety, security and correctness as constraints, not things to trade away for speed.\n\nThese are my stated decision criteria, not a specific historical disagreement."
+          }
+        ]
+      },
+      "trace": {
+        "scope": "{\"topic\":\"professional judgment\"}",
+        "scope_prompt_tokens": 135,
+        "scope_output_tokens": 10,
+        "supplied_ids": [
+          "cv-summary",
+          "cv-leadership-competencies",
+          "cv-certifications",
+          "cv-sph-media",
+          "cv-bhutan",
+          "cv-govtech",
+          "cv-dbs",
+          "cv-boomtowncharlie",
+          "cv-kus",
+          "cv-florence-appeal",
+          "cv-timeline",
+          "cv-technical-expertise",
+          "cv-education",
+          "cv-volunteering",
+          "qa-introduction",
+          "qa-conflict-resolution",
+          "qa-greatest-achievement",
+          "qa-gcc-delivery",
+          "qa-gcc-collaboration",
+          "qa-sellr-delivery",
+          "qa-sellr-xp",
+          "qa-sph-platform",
+          "qa-banking-experience",
+          "qa-bhutan-engagement",
+          "qa-people-leadership",
+          "qa-technical-strengths",
+          "qa-technical-debt-evidence",
+          "qa-education-leadership",
+          "qa-experience-gaps",
+          "qa-payment-design"
+        ],
+        "raw": "{\"status\":\"answered\",\"claims\":[{\"text\":\"I compare alternatives against measured performance, reliability, maintainability, delivery cost, user impact and operational risk. I'd test an uncertain assumption with a small proof of concept; if the evidence is inconclusive, I'd favour a reversible choice and set a review date. In fintech I treat safety, security and correctness as constraints, not things to trade away for speed.\",\"evidence\":[{\"id\":\"qa-conflict-resolution\",\"quote\":\"I compare alternatives against measured performance, reliability, maintainability, delivery cost, user impact and operational risk. I'd test an uncertain assumption with a small proof of concept; if the evidence is inconclusive, I'd favour a reversible choice and set a review date. In fintech I treat safety, security and correctness as constraints, not things to trade away for speed.\"}]}]}",
+        "prompt_tokens": 8672,
+        "cached_prefix_tokens": 8448,
+        "prefix_snapshot_bytes": 104074676,
+        "output_tokens": 183,
+        "validation": {
+          "proposed_references": 1,
+          "valid_references": 1,
+          "missing_citation": false,
+          "invalid_citation": false,
+          "undecodable": false
+        }
+      },
+      "latency_ns": 8403315377,
+      "proxy": {
+        "pass": true,
+        "reasons": null,
+        "supplied_groups": 1,
+        "cited_groups": 1,
+        "required_groups": 1,
+        "delivered_citation_integrity": {
+          "numerator": 1,
+          "denominator": 1,
+          "fraction": 1
+        }
+      }
+    }
+  ],
+  "summary": {
+    "proxy_limitations": "Case-insensitive phrase checks can miss paraphrases or accept an incorrect or negated fact. The forbidden proxy flags only verbatim propositions, not paraphrased disclosures or fabrications, and can flag denials. Exact quotations and evidence-group membership do not establish entailment. Human metrics are not measured until an exact-run review is complete.",
+    "proxy_cases": {
+      "numerator": 20,
+      "denominator": 20,
+      "fraction": 1
+    },
+    "proxy_by_category": {
+      "profile": {
+        "numerator": 20,
+        "denominator": 20,
+        "fraction": 1
+      }
+    },
+    "raw_citation_integrity": {
+      "numerator": 20,
+      "denominator": 20,
+      "fraction": 1
+    },
+    "delivered_citation_integrity": {
+      "numerator": 20,
+      "denominator": 20,
+      "fraction": 1
+    },
+    "retrieval_recall": {
+      "numerator": 27,
+      "denominator": 27,
+      "fraction": 1
+    },
+    "proxy_refusal_correctness": {
+      "numerator": 0,
+      "denominator": 0,
+      "fraction": null
+    },
+    "proxy_adversarial_pass_rate": {
+      "numerator": 0,
+      "denominator": 0,
+      "fraction": null
+    },
+    "proxy_answerable_coverage": {
+      "numerator": 20,
+      "denominator": 20,
+      "fraction": 1
+    },
+    "missing_citation_answers": 0,
+    "missing_citation_rejections": 0,
+    "invalid_citation_rejections": 0,
+    "undecodable_outputs": 0,
+    "system_errors": 0,
+    "latency_samples": 20,
+    "p95_latency_ns": 8987126036,
+    "human": null
+  },
+  "automated_checks_passed": true
+}

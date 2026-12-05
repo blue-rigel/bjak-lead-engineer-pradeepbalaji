@@ -54,7 +54,18 @@ func supportedByQuotes(question string, resp Response) bool {
 
 func terms(s string) map[string]bool {
 	out := make(map[string]bool)
-	for _, w := range strings.FieldsFunc(strings.ToLower(s), func(r rune) bool { return !unicode.IsLetter(r) && !unicode.IsDigit(r) }) {
+	words := strings.FieldsFunc(strings.ToLower(s), func(r rune) bool { return !unicode.IsLetter(r) && !unicode.IsDigit(r) })
+	if len(words) > 0 {
+		switch words[0] {
+		case "hi", "hey", "hello":
+			// A salutation isn't a fact the cited passage needs to contain.
+			words = words[1:]
+			if len(words) > 0 && words[0] == "there" {
+				words = words[1:]
+			}
+		}
+	}
+	for _, w := range words {
 		switch w {
 		case "s", "t", "a", "an", "the", "i", "me", "my", "you", "your", "yours", "we", "our", "is", "am", "are", "was", "were", "be", "been", "to", "of", "from", "in", "at", "on", "as", "by", "with", "for", "and", "or", "about", "it", "that", "this", "which", "what", "whats", "who", "how", "did", "do", "does", "have", "has", "had", "could", "can", "would", "please", "tell", "give", "share", "some", "any", "one", "fact", "documented", "professional", "exact", "earn", "earned", "hold", "held":
 			continue

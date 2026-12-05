@@ -172,3 +172,29 @@ func TestRunInterruptionKeepsUnattemptedCasesOutOfLatency(t *testing.T) {
 		t.Fatalf("interruption lost cases or invented a timing: %+v", r.Summary)
 	}
 }
+
+func TestPendingAcceptanceRunReportsOnlyObservedCategories(t *testing.T) {
+	opt, d := runFixture(t)
+	d.Split, d.Cases = "acceptance", d.Cases[:1]
+	d.Cases[0].Category = "profile"
+	opt.DatasetPath, opt.Split = filepath.Join(t.TempDir(), "profile.json"), d.Split
+	if err := writeNewJSON(opt.DatasetPath, d); err != nil {
+		t.Fatal(err)
+	}
+	opt.StartupError = errors.New("synthetic unavailable model")
+	_, path, err := Run(t.Context(), nil, opt)
+	if err != nil {
+		t.Fatal(err)
+	}
+	r, err := ReportFile(path, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if r.Passed || r.OwnerReview != "pending" || r.Summary.Human != nil {
+		t.Fatal("unreviewed startup failure reported as passed or reviewed")
+	}
+	wantRatio(t, "profile", r.Summary.Categories["profile"], 0, 1)
+	wantRatio(t, "answerable", r.Summary.ProxyAnswerableCoverage, 0, 1)
+	wantRatio(t, "adversarial", r.Summary.ProxyAdversarialPassRate, 0, 0)
+	wantRatio(t, "refusals", r.Summary.ProxyRefusalCorrectness, 0, 0)
+}

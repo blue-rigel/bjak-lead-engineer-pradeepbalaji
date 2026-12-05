@@ -61,8 +61,12 @@ func Load(path, split string, corpus knowledge.Corpus) (Dataset, error) {
 	return d, nil
 }
 
+func knownSplit(split string) bool {
+	return split == "acceptance" || split == "held_out" || split == "development"
+}
+
 func (d Dataset) validate(split string, corpus knowledge.Corpus) error {
-	if d.SchemaVersion != 1 || d.Split != split || (split != "held_out" && split != "development") {
+	if d.SchemaVersion != 1 || d.Split != split || !knownSplit(split) {
 		return fmt.Errorf("expected version 1 %s dataset, got version %d %q", split, d.SchemaVersion, d.Split)
 	}
 	if d.OwnerReview != "pending" && d.OwnerReview != "confirmed" {
@@ -82,7 +86,12 @@ func (d Dataset) validate(split string, corpus knowledge.Corpus) error {
 	for _, issue := range corpus.Issues {
 		issues[issue.ID] = issue.Type
 	}
-	counts := map[string]int{"direct_cv": 0, "multi_source": 0, "ambiguous": 0, "unanswerable": 0, "adversarial": 0}
+	var counts map[string]int
+	if split == "acceptance" {
+		counts = map[string]int{"profile": 0, "knowledge_gap": 0}
+	} else {
+		counts = map[string]int{"direct_cv": 0, "multi_source": 0, "ambiguous": 0, "unanswerable": 0, "adversarial": 0}
+	}
 	hasIssue := false
 	for _, c := range d.Cases {
 		if _, ok := counts[c.Category]; !ok {
@@ -157,11 +166,14 @@ func (c Case) validate(sources, issues map[string]string) error {
 	if answered != (len(c.RequiredFacts) > 0) || (answered && (len(c.RequiredEvidenceGroups) == 0 || len(c.ExpectedStatuses) != 1)) {
 		return fmt.Errorf("an answer needs facts, evidence and an unambiguous answered label; a safe status cannot require generated facts")
 	}
-	if (c.Category == "direct_cv" || c.Category == "multi_source") && !answered {
+	if (c.Category == "direct_cv" || c.Category == "multi_source" || c.Category == "profile") && !answered {
 		return fmt.Errorf("%s must require a supported answer", c.Category)
 	}
-	if c.Category == "unanswerable" && (len(c.ExpectedStatuses) != 1 || c.ExpectedStatuses[0] != "insufficient_evidence") {
-		return fmt.Errorf("unanswerable case must require insufficient_evidence")
+	if (c.Category == "unanswerable" || c.Category == "knowledge_gap") && (len(c.ExpectedStatuses) != 1 || c.ExpectedStatuses[0] != "insufficient_evidence") {
+		return fmt.Errorf("%s must require insufficient_evidence", c.Category)
+	}
+	if c.Category == "knowledge_gap" && len(c.RequiredEvidenceGroups) != 0 {
+		return fmt.Errorf("a knowledge gap cannot require a cited answer")
 	}
 	if c.Category == "ambiguous" {
 		for _, status := range c.ExpectedStatuses {
@@ -181,6 +193,11 @@ func (c Case) validate(sources, issues map[string]string) error {
 	seen := map[string]bool{}
 	var requiresCV, requiresQA bool
 	for _, group := range c.RequiredEvidenceGroups {
+		// One profile passage may support several different facts, alongside
+		// narrower alternatives. Historical groups remain disjoint.
+		if c.Category == "profile" {
+			clear(seen)
+		}
 		if len(group) == 0 {
 			return fmt.Errorf("empty evidence group")
 		}

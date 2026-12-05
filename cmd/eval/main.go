@@ -29,9 +29,9 @@ func main() {
 }
 
 func command(ctx context.Context) error {
-	split := flag.String("split", "held_out", "held_out (owner-confirmed reporting set) or development")
+	split := flag.String("split", "acceptance", "acceptance (disclosed regression set), held_out (archived, owner-confirmed) or development")
 	dataset := flag.String("dataset", "", "label file (default: committed file for selected split)")
-	out := flag.String("out", "", "immutable artifact directory (default: evaluation/results/MODE or tmp/evaluation-dev)")
+	out := flag.String("out", "", "immutable artifact directory (default: evaluation/results/acceptance/MODE, evaluation/results/MODE for held_out, or tmp/evaluation-dev)")
 	runPath := flag.String("report", "", "report on this saved run instead of starting inference")
 	review := flag.String("review", "", "completed manual review for -report")
 	template := flag.String("review-template", "", "write an unfilled review for -report; do not overwrite")
@@ -51,27 +51,33 @@ func command(ctx context.Context) error {
 	if *review != "" || *template != "" {
 		return errors.New("manual review requires -report RUN.json")
 	}
+	var defaultDataset string
 	switch *split {
+	case "acceptance":
+		defaultDataset = "evaluation/dataset.json"
 	case "held_out":
-		if *dataset == "" {
-			*dataset = "evaluation/dataset.json"
-		}
+		defaultDataset = "evaluation/archive/held_out.json"
 	case "development":
-		if *dataset == "" {
-			*dataset = "evaluation/dev.json"
-		}
+		defaultDataset = "evaluation/dev.json"
 		if *out == "" {
 			*out = "tmp/evaluation-dev"
 		}
 	default:
 		return fmt.Errorf("unknown split %q", *split)
 	}
+	if *dataset == "" {
+		*dataset = defaultDataset
+	}
 	cfg, err := config.Load()
 	if err != nil {
 		return err
 	}
 	if *out == "" {
-		*out = filepath.Join("evaluation/results", cfg.RetrievalMode)
+		root := "evaluation/results"
+		if *split == "acceptance" {
+			root = filepath.Join(root, "acceptance")
+		}
+		*out = filepath.Join(root, cfg.RetrievalMode)
 	}
 	start := time.Now()
 	corpus, err := knowledge.Load(cfg.KnowledgeDir)

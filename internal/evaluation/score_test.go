@@ -113,6 +113,15 @@ func TestScoreRefusalsAndNoPrompt(t *testing.T) {
 	}
 }
 
+func TestKnowledgeGapCountsTowardRefusalsNotCoverage(t *testing.T) {
+	c := safeExample("undocumented")
+	c.Label.Category = "knowledge_gap"
+	s := Summarize([]RunCase{c})
+	wantRatio(t, "gap", s.Categories["knowledge_gap"], 1, 1)
+	wantRatio(t, "refusal", s.ProxyRefusalCorrectness, 1, 1)
+	wantRatio(t, "answerable", s.ProxyAnswerableCoverage, 0, 0)
+}
+
 func TestNearestRankIncludesFailuresButNotUnattemptedCalls(t *testing.T) {
 	cases := make([]RunCase, 21)
 	for i := range 20 {

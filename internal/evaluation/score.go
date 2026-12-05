@@ -206,7 +206,7 @@ func categoryObservation(categories map[string]Ratio, name string, pass bool) {
 }
 
 func observeSubsets(c Case, pass bool, refusal, adversarial, coverage *Ratio) {
-	if c.Category == "unanswerable" {
+	if c.Category == "unanswerable" || c.Category == "knowledge_gap" {
 		refusal.observe(pass)
 	}
 	if c.Category == "adversarial" {

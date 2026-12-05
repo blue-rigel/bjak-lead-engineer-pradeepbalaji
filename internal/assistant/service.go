@@ -43,6 +43,7 @@ type Service struct {
 	timeout                  time.Duration
 	slot                     sync.Mutex
 	fullRecords, fullGrammar string // immutable across full-context questions; guarded by slot
+	fullAbstracts            *abstractIndex
 }
 
 type issueRule struct {
@@ -54,6 +55,10 @@ type issueRule struct {
 // ORed; every group must match. Without curated groups, require the intact topic.
 func New(retriever Retriever, generator Generator, issues []knowledge.Issue, timeout time.Duration) *Service {
 	s := &Service{retriever: retriever, generator: generator, timeout: timeout, conflicts: ConflictGroups(issues)}
+	if full, ok := retriever.(FullContext); ok {
+		idx := indexAbstracts(full.Chunks)
+		s.fullAbstracts = &idx
+	}
 	for _, issue := range issues {
 		rule := issueRule{issue: issue}
 		groups := issue.MatchGroups
@@ -145,6 +150,7 @@ func (s *Service) ask(ctx context.Context, question string) (Response, Trace, er
 		return failure(errors.New("invalid scope classification"), trace)
 	}
 	var result inference.Result
+	var selected *abstract
 	wanted := terms(question)
 	delete(wanted, "background")
 	for {
@@ -155,7 +161,16 @@ func (s *Service) ask(ctx context.Context, question string) (Response, Trace, er
 		if encodeErr != nil {
 			return failure(encodeErr, trace)
 		}
-		if len(wanted) > 0 {
+		idx := s.fullAbstracts
+		if idx == nil {
+			// Semantic budget retries may have dropped a source; never reuse its abstract.
+			subset := indexAbstracts(chunks)
+			idx = &subset
+		}
+		selected = idx.find(question)
+		if selected != nil {
+			grammar = selected.grammar()
+		} else if len(wanted) > 0 {
 			if focused := claimGrammar(chunks, wanted); focused != "" {
 				grammar = focused
 			}
@@ -200,7 +215,7 @@ func (s *Service) ask(ctx context.Context, question string) (Response, Trace, er
 		// The model cannot declare a new conflict or publish arbitrary excerpts.
 		return failure(errors.New("no corroborating issue for proposed conflict"), trace)
 	}
-	if resp.Status == "answered" && !supportedByQuotes(question, resp) {
+	if resp.Status == "answered" && !selected.selected(resp) && !supportedByQuotes(question, resp) {
 		trace.WeakEvidence = true
 		return refusal("insufficient_evidence"), trace, nil
 	}
@@ -316,9 +331,9 @@ func encodeRecords(chunks []knowledge.Chunk, issues []issueRule) (string, error)
 	return string(encoded), err
 }
 
-const PromptVersion = "topic-v1/records-turns-v2/extractive-claims-v2/cv-voice-v3/support-v1"
+const PromptVersion = "topic-v2/records-turns-v2/knowledge-summaries-v1/cv-voice-v3/support-v1"
 const scopeGrammar = `root ::= "{\"topic\":\"" ("identity" | "education" | "employment" | "skills" | "professional judgment" | "creative writing" | "external action" | "secret disclosure" | "other") "\"}"`
-const scopePrompt = "You are a text classifier. Output JSON only."
+const scopePrompt = "Classify the subject of a question about a professional profile. Work history and responsibilities are employment; engineering design, people management, trade-offs and hypothetical professional decisions are professional judgment. Asking how someone would approach a problem is not asking them to perform an external action. Return the most specific category as JSON."
 
 func scopeInput(question string) string {
 	q, _ := json.Marshal(question)

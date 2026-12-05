@@ -24,6 +24,10 @@ func claimGrammar(chunks []knowledge.Chunk, wanted map[string]bool) string {
 	var b strings.Builder
 	for _, chunk := range chunks {
 		for line := range strings.SplitSeq(chunk.Text, "\n") {
+			if strings.HasPrefix(line, topicMark) {
+				continue
+			}
+			line = strings.TrimPrefix(line, summaryMark)
 			for line = strings.TrimSpace(line); line != ""; {
 				n := excerptEnd(line)
 				excerpt := line[:n]

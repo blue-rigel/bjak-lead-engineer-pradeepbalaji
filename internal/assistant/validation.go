@@ -244,7 +244,8 @@ func (p *proposalReader) reference() (Reference, *knowledge.Chunk) {
 			}
 			if strings.Contains(c.Text, ref.Quote) {
 				p.checks.ValidReferences++
-				if len(ref.ID) > maxIDBytes || utf8.RuneCountInString(ref.Quote) > maxTextRunes {
+				size := utf8.RuneCountInString(ref.Quote)
+				if len(ref.ID) > maxIDBytes || (size > maxTextRunes && (size > maxSummaryRunes || !isSummary(c.Text, ref.Quote))) {
 					p.faults++
 				}
 				return ref, c
@@ -280,6 +281,8 @@ func (p *proposalReader) claim() {
 	// first-person attribution to arbitrary model text, even with a real quote.
 	if count != 1 || origin == nil || strings.TrimSpace(claim.Text) == "" || claim.Text != extractText(claim.Evidence[0].Quote) {
 		p.faults++
+	} else if quote := claim.Evidence[0].Quote; isSummary(origin.Text, quote) {
+		claim.Text = quote // the source already provides the complete user-facing wording
 	} else {
 		claim.Text = interviewClaim(claim.Evidence[0].Quote, origin.Source)
 	}
