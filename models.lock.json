@@ -1,0 +1,51 @@
+{
+  "go": "1.27.4",
+  "yzma": {
+    "module": "github.com/hybridgroup/yzma",
+    "version": "v1.35.0",
+    "revision": "4dd041fcfbc9c4ed74916c8c9b6be5da744186ab",
+    "module_sum": "h1:4g8nuoxL5sK20PCoWLf2beUCDLiAOfIeNgflBH+GtYs=",
+    "compatibility": "https://github.com/hybridgroup/yzma/blob/4dd041fcfbc9c4ed74916c8c9b6be5da744186ab/README.md#L245-L268",
+    "attribution": "Copyright (c) The Hybrid Group and friends. Apache-2.0; includes MIT-licensed portions of gollama.cpp, Copyright (c) 2025 Lucio Tarantino.",
+    "notices": [
+      {
+        "filename": "yzma.LICENSE",
+        "url": "https://raw.githubusercontent.com/hybridgroup/yzma/4dd041fcfbc9c4ed74916c8c9b6be5da744186ab/LICENSE",
+        "sha256": "3b45394652c42955cfbac625d814c86df260dac8a720171bf634e9bc2a4867ba"
+      },
+      {
+        "filename": "Apache-2.0.txt",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      },
+      {
+        "filename": "gollama.cpp.LICENSE",
+        "url": "https://raw.githubusercontent.com/dianlight/gollama.cpp/6376d0d4e0a2d59f6f048a7c1ca121a5c1129604/LICENSE",
+        "sha256": "34cce1950abfe8996efbc5d4adf223787cbe01f569fd07e703750d9aa873cf30"
+      }
+    ]
+  },
+  "native": {
+    "project": "ggml-org/llama.cpp",
+    "version": "b12921",
+    "revision": "08dc1cea9e96f2f6fab5ba0dcb29d5f2b802090d",
+    "platform": "linux/amd64",
+    "backend": "CPU",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12921/llama-b12921-bin-ubuntu-x64.tar.gz",
+    "sha256": "f88c2001fa3ed6bd1cb8f230291f73b42e454ab6139423dbda069cef287a3763",
+    "installed_manifest_sha256": "91954b4f41ef7557279e23e14cdbb46b3069c341c00afea9de6f707fe03cc3ae",
+    "license": "MIT; LICENSE is extracted unchanged from the archive",
+    "attribution": "Copyright (c) 2023-2026 The ggml authors"
+  },
+  "generation": {
+    "repository": "LiquidAI/LFM2.5-1.2B-Instruct-GGUF",
+    "revision": "8ed288026e23958ad9dfa92d53ed773a8eee7125",
+    "filename": "LFM2.5-1.2B-Instruct-Q4_K_M.gguf",
+    "quantization": "Q4_K_M",
+    "bytes": 730895168,
+    "sha256": "b1b3de114215d9507409a662a501a631095a479a419584e8a2ded6304b19b4f5",
+    "license": "LFM Open License v1.0",
+    "license_sha256": "5188f2b355da20647257a3156db5834c794e5fb5e6d8dc4d4cdbb3180e75b85b",
+    "attribution": "LFM2.5-1.2B-Instruct by Liquid AI, Inc.; unmodified official GGUF. Include the accompanying LICENSE when redistributing the weights. Section 5 restricts commercial use; review the terms before using or distributing."
+  }
+}

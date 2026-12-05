@@ -3,13 +3,26 @@ package config
 import "testing"
 
 func TestLoad(t *testing.T) {
+	defaults := Config{ServerHost: "127.0.0.1", ServerPort: 8080, RetrievalMode: "full", KnowledgeDir: "./knowledge",
+		YZMALib: "./lib", GenerationModelPath: "./models/LFM2.5-1.2B-Instruct-Q4_K_M.gguf",
+		ModelContextSize: 4096, ModelMaxOutputTokens: 384, ModelThreads: 2, ModelTopK: 50,
+		RequestTimeoutSeconds: 60, ModelTemperature: float64(float32(0.1)), ModelRepeatPenalty: float64(float32(1.05)), ModelSeed: 42}
+	override := defaults
+	override.ServerHost, override.ServerPort, override.KnowledgeDir, override.ModelThreads = "::1", 65535, "/reviewed", 4
 	for _, tc := range []struct {
 		name string
 		env  map[string]string
 		want Config
 	}{
-		{"defaults", nil, Config{"127.0.0.1", 8080, "full", "./knowledge"}},
-		{"overrides", map[string]string{"SERVER_HOST": "::1", "SERVER_PORT": "65535", "KNOWLEDGE_DIR": "/reviewed"}, Config{"::1", 65535, "full", "/reviewed"}},
+		{"defaults", nil, defaults},
+		{"overrides", map[string]string{"SERVER_HOST": "::1", "SERVER_PORT": "65535", "KNOWLEDGE_DIR": "/reviewed", "MODEL_THREADS": "4"}, override},
+		{"empty library path", map[string]string{"YZMA_LIB": ""}, Config{}},
+		{"non-CPU runtime", map[string]string{"MODEL_GPU_LAYERS": "1"}, Config{}},
+		{"unbounded request", map[string]string{"REQUEST_TIMEOUT_SECONDS": "0"}, Config{}},
+		{"no prompt space", map[string]string{"MODEL_CONTEXT_SIZE": "384"}, Config{}},
+		{"invalid seed", map[string]string{"MODEL_SEED": "-1"}, Config{}},
+		{"nonfinite temperature", map[string]string{"MODEL_TEMPERATURE": "NaN"}, Config{}},
+		{"invalid penalty", map[string]string{"MODEL_REPEAT_PENALTY": "0"}, Config{}},
 		{"blank knowledge directory", map[string]string{"KNOWLEDGE_DIR": " "}, Config{}},
 		{"blank host", map[string]string{"SERVER_HOST": " "}, Config{}},
 		{"blank port", map[string]string{"SERVER_PORT": ""}, Config{}},

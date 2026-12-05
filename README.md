@@ -2,9 +2,17 @@
 
 A planned local Go application for answering interview questions from an owner-reviewed CV and interview Q&A. Answers should cite their sources and say when the evidence is missing or contradictory.
 
-Run `make test` with Go 1.27.4 to check configuration and knowledge ingestion. Tests use synthetic documents, not candidate records. No models or credentials are needed. `.env.example` lists the active settings; configuration reads the process environment, not `.env`. Full context (`RETRIEVAL_MODE=full`) is the only accepted mode.
+Run `make test` with Go 1.27.4. The corpus loader has synthetic unit fixtures; the evaluation contract is checked against the real corpus. Unit tests do not require models or credentials.
 
-Model setup, smoke tests, indexing, the HTTP server, and evaluation are pending. `test` is the only Make target implemented.
+## Local generation smoke test
+
+On Linux x86-64, run `make setup` from the repository root to install the pinned CPU runtime and LFM2.5-1.2B-Instruct Q4_K_M weights in [`models.lock.json`](models.lock.json). Setup needs Go, Bash, curl, jq, GNU tar and coreutils; the runtime needs glibc, libstdc++, libgomp and libffi. The model alone is 731 MB. Downloads are checksum-verified and stay out of Git. The lockfile identifies each license; review Liquid’s model terms before redistribution or commercial use.
+
+Run `make smoke` for a local compatibility check. On Linux 7.3.7 x86-64 (Ryzen 7 5700X, two inference threads), yzma v1.35.0 and llama.cpp b12921 returned `Violet`, `amber` and grammar-constrained `{"color":"blue"}` on three independent requests. The loaded library reports `1.1.0-dev`; the release archive hash pins the build. Only the weights are reused; each request gets a fresh context and sampler. Timeouts are checked between native calls and cannot interrupt a call already running.
+
+The defaults need no `.env`. To customize them, copy `.env.example` to `.env`: for `make setup` and `make smoke`, command-line settings override `.env`, which overrides the shell. For example, `make smoke MODEL_THREADS=4`. Direct Go invocations read only the process environment.
+
+The [evaluation contract](evaluation/README.md) defines the held-out and development splits. The smoke test uses neither. Label review is pending; no answer-quality metrics have been measured. The HTTP server, semantic index and evaluation runner are later milestones.
 
 ## Knowledge sources
 

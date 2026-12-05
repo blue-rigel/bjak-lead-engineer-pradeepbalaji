@@ -2,16 +2,22 @@ package config
 
 import (
 	"fmt"
+	"math"
 	"os"
 	"strconv"
 	"strings"
 )
 
 type Config struct {
-	ServerHost    string
-	ServerPort    int
-	RetrievalMode string
-	KnowledgeDir  string
+	ServerHost                                           string
+	ServerPort                                           int
+	RetrievalMode                                        string
+	KnowledgeDir                                         string
+	YZMALib, GenerationModelPath                         string
+	ModelContextSize, ModelMaxOutputTokens, ModelThreads int
+	ModelGPULayers, ModelTopK, RequestTimeoutSeconds     int
+	ModelTemperature, ModelRepeatPenalty                 float64
+	ModelSeed                                            uint32
 }
 
 func Load() (Config, error) {
@@ -41,5 +47,50 @@ func load(lookup func(string) (string, bool)) (Config, error) {
 	if strings.TrimSpace(dir) == "" {
 		return Config{}, fmt.Errorf("KNOWLEDGE_DIR must not be blank")
 	}
-	return Config{ServerHost: host, ServerPort: port, RetrievalMode: mode, KnowledgeDir: dir}, nil
+	c := Config{ServerHost: host, ServerPort: port, RetrievalMode: mode, KnowledgeDir: dir,
+		YZMALib:             setting("YZMA_LIB", "./lib"),
+		GenerationModelPath: setting("GENERATION_MODEL_PATH", "./models/LFM2.5-1.2B-Instruct-Q4_K_M.gguf")}
+	if strings.TrimSpace(c.YZMALib) == "" || strings.TrimSpace(c.GenerationModelPath) == "" {
+		return Config{}, fmt.Errorf("YZMA_LIB and GENERATION_MODEL_PATH must not be blank")
+	}
+	for _, opt := range []struct {
+		key, fallback string
+		min, max      int
+		dst           *int
+	}{
+		{"MODEL_CONTEXT_SIZE", "4096", 2, 32768, &c.ModelContextSize},
+		{"MODEL_MAX_OUTPUT_TOKENS", "384", 1, 32767, &c.ModelMaxOutputTokens},
+		{"MODEL_THREADS", "2", 1, 1024, &c.ModelThreads},
+		{"MODEL_GPU_LAYERS", "0", 0, 0, &c.ModelGPULayers},
+		{"MODEL_TOP_K", "50", 1, math.MaxInt32, &c.ModelTopK},
+		{"REQUEST_TIMEOUT_SECONDS", "60", 1, math.MaxInt32, &c.RequestTimeoutSeconds},
+	} {
+		n, err := strconv.Atoi(setting(opt.key, opt.fallback))
+		if err != nil || n < opt.min || n > opt.max {
+			return Config{}, fmt.Errorf("%s must be an integer in [%d, %d]", opt.key, opt.min, opt.max)
+		}
+		*opt.dst = n
+	}
+	if c.ModelMaxOutputTokens >= c.ModelContextSize {
+		return Config{}, fmt.Errorf("MODEL_MAX_OUTPUT_TOKENS must leave room for a prompt in MODEL_CONTEXT_SIZE")
+	}
+	for _, opt := range []struct {
+		key, fallback string
+		dst           *float64
+	}{
+		{"MODEL_TEMPERATURE", "0.1", &c.ModelTemperature},
+		{"MODEL_REPEAT_PENALTY", "1.05", &c.ModelRepeatPenalty},
+	} {
+		v, err := strconv.ParseFloat(setting(opt.key, opt.fallback), 32)
+		if err != nil || math.IsNaN(v) || math.IsInf(v, 0) || v < 0 || (opt.key == "MODEL_REPEAT_PENALTY" && v == 0) {
+			return Config{}, fmt.Errorf("invalid %s: expected a finite sampling parameter", opt.key)
+		}
+		*opt.dst = v
+	}
+	seed, err := strconv.ParseUint(setting("MODEL_SEED", "42"), 10, 32)
+	if err != nil {
+		return Config{}, fmt.Errorf("MODEL_SEED: %w", err)
+	}
+	c.ModelSeed = uint32(seed)
+	return c, nil
 }
