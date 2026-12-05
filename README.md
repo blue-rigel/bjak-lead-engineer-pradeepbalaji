@@ -44,7 +44,7 @@ Use `make eval-semantic MODEL_THREADS=6 EVAL_ARGS="-split development"` for a de
 
 ## Offline evaluation
 
-`make eval-full EVAL_ARGS="-split development"` exercises the same service on the development split. `make eval-full` defaults to the owner-confirmed held-out split. The [first full-context baseline](evaluation/results/full/M07.md) records the 20-case result, failures, latency and limitations. To inspect it without rerunning inference, use the [offline report and review commands](evaluation/README.md#running-and-reviewing).
+`make eval-full EVAL_ARGS="-split development"` exercises the development split. `make eval-full MODEL_THREADS=6` and `make eval-semantic MODEL_THREADS=6` run the owner-confirmed held-out split. The [M11 comparison](evaluation/results/M11.md) records both immutable runs, per-case assessments and cost. Both passed 2/20 automated checks. Semantic cut warm p95 from 44.73 s to 11.92 s but supplied only 11/13 required evidence groups, versus 13/13 for full. Keep the simpler `full` reference default; **neither mode meets the release bar**. Human output review remains pending. Use the [offline report commands](evaluation/README.md#running-and-reviewing) to inspect the results without running inference again.
 
 ## Knowledge sources
 
