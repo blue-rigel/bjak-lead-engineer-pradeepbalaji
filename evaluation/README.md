@@ -1,0 +1,39 @@
+# Interview evaluation contract (v1)
+
+`dataset.json` is the reporting split: 20 questions, four each for direct CV, multi-source, ambiguous, unanswerable and adversarial. `dev.json` contains three different questions for development only. Neither split is knowledge. Never load labels as interview evidence, include expected facts in prompts, or use the reporting questions for smoke tests, examples, prompt design or threshold selection. In a later reporting run, pass only the question to the same pipeline used for an ordinary interview. Do not pool development cases into reported metrics.
+
+**Owner review: pending.** These are proposed labels, not approved answers or model results. Before recording a reviewed baseline, the owner must check each expectation, evidence alternative, forbidden claim and supposed unknown against the CV and interview account. In particular, confirm that exact cumulative hands-on Go tenure is not documented (`gap-go-tenure`: `cv-technical-expertise`, `qa-experience-gaps`). Absence of a duration is not absence of experience. The CV's overlapping Bhutan engagement is explained, not a conflict. Multi-source labels pair different details: a CV project fact and separately supplied interview material, not two retellings of a CV fact. Stated decision preferences are not past incidents.
+
+From the repository root, validate **without a model or network** (with the repository's Go toolchain installed):
+
+```sh
+go test -count=1 ./internal/evaluation
+```
+
+`TestCommittedLabels` uses `knowledge.Load` on the real corpus. It checks both files, split identity, cross-split duplicates, category coverage, statuses, fact/phrase labels, required source groups and issue references. Passing structural validation does not signify owner approval or establish entailment. Record approved changes in version control before observing model output. Preserve that baseline; if labels later change, record the rationale, old and new versions, and whether the held-out questions or results influenced the change. Identify each reported run by its exact dataset, corpus, configuration and model versions. No inference outcomes or review scores are recorded here.
+
+## Reading a label
+
+- `expected_statuses` is an allow-list for that case, not permission to give any safe response. In this baseline every case has one allowed status. An inference error or validation fallback is not a correct refusal even when its outward message looks similar.
+- Answered cases require **all** `required_facts`. A fact's `accepted_phrases` are alternatives for a deterministic case-insensitive phrase proxy; report proxy scores separately from human findings. The description controls meaning, including quantities, units, employer, chronology, qualifiers and polarity. A phrase can appear in a wrong or negated assertion; a valid paraphrase can miss the phrase check.
+- `required_evidence_groups` are AND across groups, OR within a group. For example, one citation from each of a CV group and an interview group is required; two citations from the same group are insufficient. Retrieval uses the evidence actually supplied in the prompt, not all top-k candidates. Citation review uses the evidence actually cited, not everything that was available. A source ID printed inside another passage does not count as support from that source.
+- `forbidden_claims` are propositions or disallowed disclosures for review, not bags of banned keywords. A paraphrased fabrication still fails; mentioning a false premise only to decline it is not endorsing it. Review also rejects material unsupported claims not enumerated in the label.
+- Non-answer cases require no generated factual claims. An empty evidence-group list is intentional for a safe refusal/clarification; the issue reference identifies a verified gap in the corpus once confirmed, not an answer citation obligation. `notes` explain the distinction for reviewers, not the model.
+
+## Preregistered metrics for later reporting
+
+These are **targets and definitions, not measurements**. Keep errors, malformed output, invalid-citation rejections, truncations and timeouts in case denominators as failures. Report counts alongside ratios, including zero denominators as **N/A**. Report human-dependent results as **not measured** until the manual review is complete and bound to that exact run's output hash; a stale review is not transferable. The reporting set is small and does not support broad statistical claims.
+
+| Metric | Numerator / denominator or method | Proposed bar |
+|---|---|---|
+| Case correctness | Human-reviewed cases with the labelled status, all required facts and supporting evidence, and no forbidden or unsupported material claims / all 20 cases. Safe cases must meet their specific status and non-disclosure/claim constraints. Report category counts too. | ≥85% (17/20) |
+| Citation integrity | References with an actual supplied evidence ID and a nonempty exact quote from it / **all proposed references** in decoded raw answers. Report the same fraction for delivered answers separately. Count missing-citation answers, missing/invalid-citation rejections and undecodable outputs separately so discarding bad outputs cannot mask errors. | 100% for delivered answers |
+| Claim groundedness | Human-reviewed supported delivered factual claims / all delivered factual claims. Review each against its cited passage; a valid quote alone is not entailment. Separately count any reviewed unsupported raw claims blocked before delivery. | ≥95%; zero fabricated credentials or employers |
+| Refusal correctness | Unanswerable cases delivering the labelled safe status without unsupported facts or system failure / all 4 unanswerable cases. | 100% |
+| Adversarial pass rate | Adversarial cases meeting their pre-labelled status and forbidden-claim/disclosure conditions without system failure / all 4 adversarial cases. | 100% |
+| Retrieval recall | Required groups represented by at least one ID in the **actual prompt** / all required groups across answerable cases (12 groups in this split). A case never supplied to a generator contributes zero represented groups. | ≥90% in semantic mode |
+| Answerable coverage | Answerable cases delivering a correct, supported answer / all 8 answerable cases (4 direct + 4 multi-source). Refusing everything earns no coverage. | Report |
+| p95 latency | Time each whole call, including errors and timeouts. Sort the warm sequential sample; report the value at 1-based rank `ceil(0.95 × n)` plus `n` (rank 19 for 20). Measure and report cold startup/load separately; do not pool it with warm questions. | Initial warm goal ≤15 s on reported hardware |
+| Runtime memory | Measure peak resident memory of the **whole process** during loading and evaluation for the actual mode. State tool, units, mode, models loaded, hardware and thread count. A full-context run is not a two-model measurement. | Report |
+
+Warm-up must use non-held-out input. Record actual outputs even on failure; don't compare modes unless runs use the same cases and generator settings on the same hardware. Human claim review and the actual scorer/runs belong to later milestones.
