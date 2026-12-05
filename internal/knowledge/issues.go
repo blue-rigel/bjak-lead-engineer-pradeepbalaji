@@ -65,6 +65,21 @@ func parseIssue(row map[string]json.RawMessage, evidence map[string]struct{}) (I
 				return Issue{}, fmt.Errorf("evidence_ids: expected an array of strings: %w", err)
 			}
 			continue
+		case "match_groups":
+			if err := json.Unmarshal(data, &issue.MatchGroups); err != nil || len(issue.MatchGroups) < 2 {
+				return Issue{}, fmt.Errorf("match_groups: expected at least two groups of bounded phrases")
+			}
+			for _, group := range issue.MatchGroups {
+				if len(group) == 0 {
+					return Issue{}, fmt.Errorf("match_groups: empty group")
+				}
+				for _, phrase := range group {
+					if strings.TrimSpace(phrase) == "" {
+						return Issue{}, fmt.Errorf("match_groups: blank phrase")
+					}
+				}
+			}
+			continue
 		default:
 			return Issue{}, fmt.Errorf("unknown field %q", key)
 		}

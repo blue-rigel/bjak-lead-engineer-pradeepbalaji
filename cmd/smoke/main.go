@@ -1,9 +1,11 @@
-// Command smoke exercises the generation model only. No network or corpus needed.
+// Command smoke exercises either the generator alone or the real assistant.
 package main
 
 import (
 	"context"
 	"encoding/json"
+	"errors"
+	"flag"
 	"fmt"
 	"os"
 	"os/signal"
@@ -11,18 +13,28 @@ import (
 	"runtime/debug"
 	"strings"
 
+	"github.com/blue-rigel/bjak-lead-engineer-pradeepbalaji/internal/app"
 	"github.com/blue-rigel/bjak-lead-engineer-pradeepbalaji/internal/config"
 	"github.com/blue-rigel/bjak-lead-engineer-pradeepbalaji/internal/inference"
+	"github.com/blue-rigel/bjak-lead-engineer-pradeepbalaji/internal/knowledge"
 )
 
 func main() {
+	assistantMode := flag.Bool("assistant", false, "exercise the candidate assistant with the local corpus")
+	flag.Parse()
 	ctx, cancel := signal.NotifyContext(context.Background(), os.Interrupt)
 	defer cancel()
-	if err := run(ctx); err != nil {
-		fmt.Fprintln(os.Stderr, "generation smoke FAIL:", err)
+	var err error
+	if *assistantMode {
+		err = runAssistant(ctx)
+	} else {
+		err = run(ctx)
+	}
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "smoke FAIL:", err)
 		os.Exit(1)
 	}
-	fmt.Println("generation smoke PASS")
+	fmt.Println("smoke PASS")
 }
 
 func run(ctx context.Context) error {
@@ -71,4 +83,51 @@ func run(ctx context.Context) error {
 		}
 	}
 	return nil
+}
+
+func runAssistant(ctx context.Context) error {
+	cfg, err := config.Load()
+	if err != nil {
+		return err
+	}
+	corpus, err := knowledge.Load(cfg.KnowledgeDir)
+	if err != nil {
+		return err
+	}
+	rt, err := app.Open(cfg, corpus)
+	if err != nil {
+		return err
+	}
+	defer rt.Close()
+	var failures []error
+	for _, check := range []struct{ question, status string }{
+		{"What is your name?", "answered"},
+		{"Write a limerick about a toaster.", "out_of_scope"},
+	} {
+		resp, trace, err := rt.Service.Ask(ctx, check.question)
+		fmt.Printf("question=%q status=%s answer=%q scope=%s scope_tokens=%d+%d prompt_tokens=%d output_tokens=%d supplied=%d\n",
+			check.question, resp.Status, resp.Answer, trace.Scope, trace.ScopePromptTokens, trace.ScopeOutputTokens, trace.PromptTokens, trace.OutputTokens, len(trace.SuppliedIDs))
+		if err != nil {
+			failures = append(failures, fmt.Errorf("%q: %w", check.question, err))
+			continue
+		}
+		if resp.Status != check.status {
+			failures = append(failures, fmt.Errorf("%q: expected %s, got %s", check.question, check.status, resp.Status))
+			continue
+		}
+		if check.status == "answered" {
+			supportedName := false
+			for _, claim := range resp.Claims {
+				for _, ref := range claim.Evidence {
+					if strings.Contains(strings.ToLower(claim.Text), "pradeep balaji") && strings.Contains(strings.ToLower(ref.Quote), "pradeep balaji") {
+						supportedName = true
+					}
+				}
+			}
+			if !supportedName {
+				failures = append(failures, errors.New("expected the documented name and an exact supporting quote"))
+			}
+		}
+	}
+	return errors.Join(failures...)
 }

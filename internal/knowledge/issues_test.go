@@ -11,7 +11,7 @@ const syntheticGap = `{"id":"synthetic-gap","type":"gap","topic":"Synthetic topi
 
 func TestParseIssuesFileOrder(t *testing.T) {
 	conflict := strings.NewReplacer("synthetic-gap", "synthetic-conflict", `"gap"`, `"conflict"`, `"synthetic-a"]`, `"synthetic-b","synthetic-a"],"note":"Synthetic note"`).Replace(syntheticGap)
-	stale := strings.ReplaceAll(syntheticGap, "gap", "stale")
+	stale := strings.Replace(strings.ReplaceAll(syntheticGap, "gap", "stale"), `"topic":`, `"match_groups":[["field","domain"],["duration"]],"topic":`, 1)
 	got, err := parseIssues([]byte(`{"issues":[`+conflict+`,`+syntheticGap+`,`+stale+`]}`), map[string]struct{}{"synthetic-a": {}, "synthetic-b": {}})
 	if err != nil {
 		t.Fatal(err)
@@ -19,7 +19,7 @@ func TestParseIssuesFileOrder(t *testing.T) {
 	want := []Issue{
 		{ID: "synthetic-conflict", Type: "conflict", Topic: "Synthetic topic", Policy: "Synthetic policy", Note: "Synthetic note", EvidenceIDs: []string{"synthetic-b", "synthetic-a"}},
 		{ID: "synthetic-gap", Type: "gap", Topic: "Synthetic topic", Policy: "Synthetic policy", EvidenceIDs: []string{"synthetic-a"}},
-		{ID: "synthetic-stale", Type: "stale", Topic: "Synthetic topic", Policy: "Synthetic policy", EvidenceIDs: []string{"synthetic-a"}},
+		{ID: "synthetic-stale", Type: "stale", Topic: "Synthetic topic", Policy: "Synthetic policy", EvidenceIDs: []string{"synthetic-a"}, MatchGroups: [][]string{{"field", "domain"}, {"duration"}}},
 	}
 	if !reflect.DeepEqual(got, want) {
 		t.Errorf("got %#v; want %#v", got, want)
@@ -44,6 +44,11 @@ func TestParseIssuesRejectsInvalidInput(t *testing.T) {
 		{"blank topic", change("Synthetic topic", "  "), "topic"},
 		{"missing policy", change(`"policy":"Synthetic policy",`, ""), "policy"},
 		{"null note", change(`"id":`, `"note":null,"id":`), "note"},
+		{"null groups", change(`"id":`, `"match_groups":null,"id":`), "match_groups"},
+		{"broad single group", change(`"id":`, `"match_groups":[["field"]],"id":`), "match_groups"},
+		{"empty group", change(`"id":`, `"match_groups":[["field"],[]],"id":`), "empty group"},
+		{"blank phrase", change(`"id":`, `"match_groups":[["field"],["  "]],"id":`), "blank phrase"},
+		{"wrong group type", change(`"id":`, `"match_groups":["field","duration"],"id":`), "match_groups"},
 		{"empty refs", change(`"synthetic-a"`, ""), "nonempty"},
 		{"wrong refs shape", change(`["synthetic-a"]`, `"synthetic-a"`), "array"},
 		{"unknown ref", change("synthetic-a", "synthetic-b"), "unknown chunk"},

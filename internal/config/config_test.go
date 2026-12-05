@@ -5,8 +5,8 @@ import "testing"
 func TestLoad(t *testing.T) {
 	defaults := Config{ServerHost: "127.0.0.1", ServerPort: 8080, RetrievalMode: "full", KnowledgeDir: "./knowledge",
 		YZMALib: "./lib", GenerationModelPath: "./models/LFM2.5-1.2B-Instruct-Q4_K_M.gguf",
-		ModelContextSize: 4096, ModelMaxOutputTokens: 384, ModelThreads: 2, ModelTopK: 50,
-		RequestTimeoutSeconds: 60, ModelTemperature: float64(float32(0.1)), ModelRepeatPenalty: float64(float32(1.05)), ModelSeed: 42}
+		ModelContextSize: 12288, ModelMaxOutputTokens: 384, ModelThreads: 2, ModelTopK: 50,
+		RequestTimeoutSeconds: 180, ModelTemperature: float64(float32(0.1)), ModelRepeatPenalty: float64(float32(1.05)), ModelSeed: 42}
 	override := defaults
 	override.ServerHost, override.ServerPort, override.KnowledgeDir, override.ModelThreads = "::1", 65535, "/reviewed", 4
 	for _, tc := range []struct {

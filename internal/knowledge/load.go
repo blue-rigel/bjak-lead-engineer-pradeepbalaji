@@ -22,6 +22,9 @@ type Issue struct {
 	Topic       string   `json:"topic"`
 	Policy      string   `json:"policy"`
 	Note        string   `json:"note,omitempty"`
+	// MatchGroups is AND across groups and OR across bounded phrases in each group.
+	// Without groups, only the literal issue topic can trigger deterministic handling.
+	MatchGroups [][]string `json:"match_groups,omitempty"`
 }
 
 type Corpus struct {

@@ -1,0 +1,6 @@
+root ::= "{" ws "\"status\"" ws ":" ws (answered | refusal) ws "}"
+answered ::= "\"answered\"" comma claims-key "[" ws claim (comma claim){0,2} ws "]"
+refusal ::= "\"" ("insufficient_evidence" | "clarification_required" | "conflicting_evidence" | "out_of_scope") "\"" comma claims-key "[" ws "]"
+claims-key ::= "\"claims\"" ws ":" ws
+comma ::= ws "," ws
+ws ::= [ \t\n\r]{0,4}

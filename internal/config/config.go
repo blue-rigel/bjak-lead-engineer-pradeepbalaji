@@ -58,12 +58,12 @@ func load(lookup func(string) (string, bool)) (Config, error) {
 		min, max      int
 		dst           *int
 	}{
-		{"MODEL_CONTEXT_SIZE", "4096", 2, 32768, &c.ModelContextSize},
+		{"MODEL_CONTEXT_SIZE", "12288", 2, 32768, &c.ModelContextSize},
 		{"MODEL_MAX_OUTPUT_TOKENS", "384", 1, 32767, &c.ModelMaxOutputTokens},
 		{"MODEL_THREADS", "2", 1, 1024, &c.ModelThreads},
 		{"MODEL_GPU_LAYERS", "0", 0, 0, &c.ModelGPULayers},
 		{"MODEL_TOP_K", "50", 1, math.MaxInt32, &c.ModelTopK},
-		{"REQUEST_TIMEOUT_SECONDS", "60", 1, math.MaxInt32, &c.RequestTimeoutSeconds},
+		{"REQUEST_TIMEOUT_SECONDS", "180", 1, math.MaxInt32, &c.RequestTimeoutSeconds},
 	} {
 		n, err := strconv.Atoi(setting(opt.key, opt.fallback))
 		if err != nil || n < opt.min || n > opt.max {

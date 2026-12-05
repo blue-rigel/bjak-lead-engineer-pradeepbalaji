@@ -1,6 +1,6 @@
 # BJAK interview assistant
 
-A planned local Go application for answering interview questions from an owner-reviewed CV and interview Q&A. Answers should cite their sources and say when the evidence is missing or contradictory.
+A local Go assistant for interview questions about the candidate. Each question is independent. The full-context service passes the complete reviewed corpus to LFM2.5; it neither searches the web nor stores a conversation.
 
 Run `make test` with Go 1.27.4. The corpus loader has synthetic unit fixtures; the evaluation contract is checked against the real corpus. Unit tests do not require models or credentials.
 
@@ -12,7 +12,11 @@ Run `make smoke` for a local compatibility check. On Linux 7.3.7 x86-64 (Ryzen 7
 
 The defaults need no `.env`. To customize them, copy `.env.example` to `.env`: for `make setup` and `make smoke`, command-line settings override `.env`, which overrides the shell. For example, `make smoke MODEL_THREADS=4`. Direct Go invocations read only the process environment.
 
-The [evaluation contract](evaluation/README.md) defines the held-out and development splits. The smoke test uses neither. Label review is pending; no answer-quality metrics have been measured. The HTTP server, semantic index and evaluation runner are later milestones.
+Run `make smoke-assistant` to send two non-evaluation questions through the production service and its real model. Full-context mode reserves 384 output tokens plus a safety margin in a 12,288-token window, with a 180-second deadline for CPU inference. If the complete prompt cannot fit, the service fails explicitly rather than dropping evidence.
+
+A curated issue can resolve a known gap or conflict without a model call. Otherwise a short, corpus-free call to the same model classifies the request as interview-related or unrelated. An unrelated request receives a fixed refusal without exposing the CV to generation. Both stages share one deadline and one service slot; an invalid classification is a system failure, not a successful refusal.
+
+The complete evidence and the interview question occupy separate chat turns in a fresh model context. Answers are **extractive**: the model selects source sentences or labelled field values, each paired with its own ID and exact quote. It cannot freely embellish those claims. The backend independently validates each reference before delivery. Malformed output and invented citations are system failures, not successful refusals. A real passage may still be irrelevant or misleading in context. The [evaluation contract](evaluation/README.md) separates automated checks from human review. The HTTP server and semantic index are later milestones.
 
 ## Knowledge sources
 
