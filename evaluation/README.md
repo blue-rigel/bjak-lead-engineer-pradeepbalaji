@@ -16,6 +16,8 @@ go test -count=1 ./internal/evaluation
 
 `make eval` uses the configured assistant. `make eval-full` selects full context. Both default to the reporting set and refuse to run it while `owner_review` is `pending`. After reviewing the labels and unknowns, the owner can commit `"owner_review": "confirmed"` in the corresponding dataset. Do not mark a dataset confirmed solely to exercise the command.
 
+The [M07 baseline](results/full/M07.md) links the immutable first full-context run, diagnostic examples and measured latency. Its outputs have not received a human review.
+
 For a development-only run, use `make eval-full EVAL_ARGS="-split development"`. Only the question reaches the assistant. Development artifacts default to `tmp/evaluation-dev/`, separate from reporting artifacts under `evaluation/results/full/`. A failed mandatory check returns a nonzero exit status **after** saving the run. Raw generations are sensitive offline diagnostics, not user-facing answers; inspect before sharing.
 
 Report and review a saved run without opening a model:

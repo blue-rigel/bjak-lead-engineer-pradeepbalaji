@@ -20,7 +20,7 @@ The model selects source passages; it does not improvise a biography. The backen
 
 ## Offline evaluation
 
-`make eval-full EVAL_ARGS="-split development"` exercises the same service on the development split. `make eval` and `make eval-full` reserve the held-out split for owner-confirmed labels. The runner saves per-case inputs, responses, validation diagnostics, timings, and fingerprints before returning failure for a failed run. See the [evaluation run and review commands](evaluation/README.md#running-and-reviewing) to recompute scores without inference. No held-out baseline is recorded at this milestone.
+`make eval-full EVAL_ARGS="-split development"` exercises the same service on the development split. `make eval-full` defaults to the owner-confirmed held-out split. The [first full-context baseline](evaluation/results/full/M07.md) records the 20-case result, failures, latency and limitations. To inspect it without rerunning inference, use the [offline report and review commands](evaluation/README.md#running-and-reviewing).
 
 ## Knowledge sources
 
