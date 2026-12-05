@@ -13,7 +13,9 @@ pin() { jq -er "$1" models.lock.json; }
 lib=${YZMA_LIB:-./lib}
 name=$(pin .generation.filename)
 model=${GENERATION_MODEL_PATH:-./models/$name}
-mkdir -p -- "$lib" "$(dirname -- "$model")" tmp bin
+embedding_name=$(pin .embedding.filename)
+embedding=${EMBEDDING_MODEL_PATH:-./models/$embedding_name}
+mkdir -p -- "$lib" "$(dirname -- "$model")" "$(dirname -- "$embedding")" tmp bin
 
 # Temporary downloads live on the destination filesystem, so interrupted or bad
 # downloads never replace an installed file. Only remove our own staging paths.
@@ -26,6 +28,11 @@ fetch() {
     printf 'Fetching %s\n' "$dest" >&2
     part=$(mktemp -- "$dest.part.XXXXXX")
     temporary+=("$part")
+    # A cached Hub redirect can contain an expired CDN signature. Ask for a
+    # fresh redirect when weights are needed; the revision and hash stay fixed.
+    if [[ $url == https://huggingface.co/*/resolve/*.gguf ]]; then
+        url+="?download=true&nonce=$(date +%s)-${part##*.}"
+    fi
     curl -fLsS --proto '=https' --proto-redir '=https' --retry 3 --connect-timeout 20 -o "$part" "$url"
     matches "$part" "$hash" || die "SHA-256 mismatch for $url; existing file not replaced."
     chmod 644 "$part"
@@ -35,9 +42,12 @@ fetch() {
 base="https://huggingface.co/$(pin .generation.repository)/resolve/$(pin .generation.revision)"
 fetch "$base/LICENSE" "$(pin .generation.license_sha256)" "$model.LICENSE"
 fetch "$base/$name" "$(pin .generation.sha256)" "$model"
+base="https://huggingface.co/$(pin .embedding.repository)/resolve/$(pin .embedding.revision)"
+fetch "$(pin .embedding.license_url)" "$(pin .embedding.license_sha256)" "$embedding.LICENSE"
+fetch "$base/$embedding_name" "$(pin .embedding.sha256)" "$embedding"
 
 # The official archive has no per-file manifest. Pin the hash of the sorted
-# sha256sum listing (including SONAME aliases) for the generation-only subset.
+# sha256sum listing (including SONAME aliases) for the CPU inference subset.
 native_digest() (cd -- "$1" && sha256sum LICENSE lib*.so* | sha256sum)
 expected="$(pin .native.installed_manifest_sha256)  -"
 if [[ $(native_digest "$lib" 2>/dev/null) != "$expected" ]]; then
@@ -76,4 +86,4 @@ fi
 while IFS=$'\t' read -r file url hash; do
     fetch "$url" "$hash" "bin/$file"
 done < <(pin '.yzma.notices[] | [.filename,.url,.sha256] | @tsv')
-printf 'Installed pinned CPU generation runtime in %s and verified %s.\n' "$lib" "$model"
+printf 'Installed pinned CPU runtime in %s and verified %s and %s.\n' "$lib" "$model" "$embedding"

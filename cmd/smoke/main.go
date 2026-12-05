@@ -1,4 +1,4 @@
-// Command smoke exercises either the generator alone or the real assistant.
+// Command smoke exercises the local models or the production interview service.
 package main
 
 import (
@@ -82,7 +82,7 @@ func run(ctx context.Context) error {
 			}
 		}
 	}
-	return nil
+	return smokeEmbeddings(ctx, cfg)
 }
 
 func runAssistant(ctx context.Context) error {

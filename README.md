@@ -4,11 +4,13 @@ A local Go assistant that takes the candidate’s side of a job interview and an
 
 Run `make test` with Go 1.27.4. The corpus loader has synthetic unit fixtures; the evaluation contract is checked against the real corpus. Unit tests do not require models or credentials.
 
-## Local generation smoke test
+## Local models
 
-On Linux x86-64, run `make setup` from the repository root to install the pinned CPU runtime and LFM2.5-1.2B-Instruct Q4_K_M weights in [`models.lock.json`](models.lock.json). Setup needs Go, Bash, curl, jq, GNU tar and coreutils; the runtime needs glibc, libstdc++, libgomp and libffi. The model alone is 731 MB. Downloads are checksum-verified and stay out of Git. The lockfile identifies each license; review Liquid’s model terms before redistribution or commercial use.
+On Linux x86-64, `make setup` installs the pinned CPU runtime, LFM2.5-1.2B-Instruct Q4_K_M (731 MB) and the text-only [EmbeddingGemma 2 Q8_0](https://huggingface.co/ggml-org/embeddinggemma-2-GGUF) (310 MB). These are weight sizes, not runtime memory. Setup needs Go, Bash, curl, jq, GNU tar and coreutils; the runtime needs glibc, libstdc++, libgomp and libffi. Downloads are checksum-verified and kept out of Git. See [`models.lock.json`](models.lock.json) for revisions and license terms, including Liquid’s commercial-use restrictions.
 
 Run `make smoke` for a local compatibility check. On Linux 7.3.7 x86-64 (Ryzen 7 5700X, two inference threads), yzma v1.35.0 and llama.cpp b12921 returned `Violet`, `amber` and grammar-constrained `{"color":"blue"}` on three independent requests. The loaded library reports `1.1.0-dev`; the release archive hash pins the build. Only the weights are reused; each request gets a fresh context and sampler. Timeouts are checked between native calls and cannot interrupt a call already running.
+
+The same smoke command checks real document and query embeddings: related passages must outrank unrelated passages and repeating a question after another request must reproduce its direction. No chat template or multimodal projector is used for embeddings.
 
 The defaults need no `.env`. To customize them, copy `.env.example` to `.env`: runtime Make targets use command-line settings ahead of `.env`, which overrides the shell. For example, `make smoke MODEL_THREADS=4`. Direct Go invocations read only the process environment.
 
@@ -16,7 +18,11 @@ Run `make smoke-assistant` to send two non-evaluation questions through the prod
 
 A curated issue can resolve a known gap or conflict without a model call. Otherwise a short, corpus-free call to the same model classifies the request as interview-related or unrelated. An unrelated request receives a fixed refusal without exposing the CV to generation. Both stages share one deadline and one service slot; an invalid classification is a system failure, not a successful refusal.
 
-The model selects source passages; it does not improvise a biography. The backend verifies each selection, then presents it in the interviewee’s voice: a `Name:` field becomes “My name is …”, while a team’s “we” stays “we.” When a passage cannot safely be restated as personal experience, the assistant quotes it explicitly. Citation text and the raw model trace always keep the original wording. A real passage may still be irrelevant in context; the [evaluation contract](evaluation/README.md) separates automated checks from human review. The HTTP server and semantic index are later milestones.
+The model selects source passages; it does not improvise a biography. The backend verifies each selection, then presents it in the interviewee’s voice: a `Name:` field becomes “My name is …”, while a team’s “we” stays “we.” When a passage cannot safely be restated as personal experience, the assistant quotes it explicitly. Citation text and the raw model trace keep the original wording. A real passage may still be irrelevant in context; the [evaluation contract](evaluation/README.md) separates automated checks from human review.
+
+## Offline knowledge index
+
+`make index` embeds the reviewed corpus into `data/knowledge-index.json` without loading LFM2.5. Documents use `title: … | text: …`; questions use `task: question answering | query: …`. Each document has a pooled, L2-normalized 768-dimensional vector. Rebuild after source, issue-policy, model, runtime or preprocessing changes; use a new `KNOWLEDGE_INDEX_PATH` for a new artifact rather than overwriting the prior version. Treat indexes as private unless the underlying evidence is approved for sharing.
 
 ## Offline evaluation
 

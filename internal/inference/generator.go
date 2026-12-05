@@ -1,4 +1,4 @@
-// Package inference owns the process-local llama.cpp generation backend.
+// Package inference owns the process-local llama.cpp models and backend.
 package inference
 
 import (
@@ -17,7 +17,6 @@ import (
 )
 
 var (
-	backend        sync.Mutex // yzma's function table and backend registry are process-global
 	ErrBusy        = errors.New("inference slot occupied")
 	ErrBudget      = errors.New("token budget exceeded")
 	ErrOutputLimit = errors.New("generation truncated at output limit")
@@ -40,27 +39,16 @@ type chatFrame struct {
 	tokens   int
 }
 
-// Open uses a validated config. Only one Generator can own the backend at a time.
+// Open uses a validated config. A Generator may share the backend with an Embedder.
 func Open(cfg config.Config) (_ *Generator, err error) {
-	if !backend.TryLock() {
-		return nil, ErrBusy
+	if err := acquireBackend(cfg.YZMALib, generationSlot); err != nil {
+		return nil, err
 	}
 	defer func() {
 		if err != nil {
-			backend.Unlock()
+			releaseBackend(generationSlot)
 		}
 	}()
-	if err := llama.Load(cfg.YZMALib); err != nil {
-		return nil, fmt.Errorf("load native libraries: %w", err)
-	}
-	defer func() {
-		if err != nil {
-			llama.Close()
-		}
-	}()
-	if err := llama.Init(); err != nil {
-		return nil, fmt.Errorf("initialize native backend: %w", err)
-	}
 	p := llama.ModelDefaultParams()
 	p.NGpuLayers = 0
 	model, err := llama.ModelLoadFromFile(cfg.GenerationModelPath, p)
@@ -147,8 +135,7 @@ func (g *Generator) Close() {
 	if g.model != 0 {
 		llama.ModelFree(g.model)
 		g.model = 0
-		llama.Close()
-		backend.Unlock()
+		releaseBackend(generationSlot)
 	}
 }
 

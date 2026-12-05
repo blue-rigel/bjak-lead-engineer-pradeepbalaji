@@ -37,6 +37,18 @@
     "license": "MIT; LICENSE is extracted unchanged from the archive",
     "attribution": "Copyright (c) 2023-2026 The ggml authors"
   },
+  "embedding": {
+    "repository": "ggml-org/embeddinggemma-2-GGUF",
+    "revision": "6ea3e3a309d12a4779cfda98b8c19800d2d5da71",
+    "filename": "embeddinggemma-2-Q8_0.gguf",
+    "quantization": "Q8_0",
+    "bytes": 309855456,
+    "sha256": "2188ac1deca4b77dffefd603c2776a9d76d9d74ec01841392982ebb840b09135",
+    "license": "Apache-2.0",
+    "license_url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+    "license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "attribution": "EmbeddingGemma 2 by Google (google/embeddinggemma-2 at f9972ac22e696a105c482202646979e33e4b5a1e), converted to GGUF and quantized by ggml-org. Text weights distributed unchanged under Apache License 2.0."
+  },
   "generation": {
     "repository": "LiquidAI/LFM2.5-1.2B-Instruct-GGUF",
     "revision": "8ed288026e23958ad9dfa92d53ed773a8eee7125",

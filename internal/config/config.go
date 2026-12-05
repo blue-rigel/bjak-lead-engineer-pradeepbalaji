@@ -14,6 +14,8 @@ type Config struct {
 	RetrievalMode                                        string
 	KnowledgeDir                                         string
 	YZMALib, GenerationModelPath                         string
+	EmbeddingModelPath, KnowledgeIndexPath               string
+	EmbeddingContextSize, RetrievalTopK                  int
 	ModelContextSize, ModelMaxOutputTokens, ModelThreads int
 	ModelGPULayers, ModelTopK, RequestTimeoutSeconds     int
 	ModelTemperature, ModelRepeatPenalty                 float64
@@ -48,6 +50,8 @@ func load(lookup func(string) (string, bool)) (Config, error) {
 		return Config{}, fmt.Errorf("KNOWLEDGE_DIR must not be blank")
 	}
 	c := Config{ServerHost: host, ServerPort: port, RetrievalMode: mode, KnowledgeDir: dir,
+		EmbeddingModelPath:  setting("EMBEDDING_MODEL_PATH", "./models/embeddinggemma-2-Q8_0.gguf"),
+		KnowledgeIndexPath:  setting("KNOWLEDGE_INDEX_PATH", "./data/knowledge-index.json"),
 		YZMALib:             setting("YZMA_LIB", "./lib"),
 		GenerationModelPath: setting("GENERATION_MODEL_PATH", "./models/LFM2.5-1.2B-Instruct-Q4_K_M.gguf")}
 	if strings.TrimSpace(c.YZMALib) == "" || strings.TrimSpace(c.GenerationModelPath) == "" {
@@ -58,6 +62,8 @@ func load(lookup func(string) (string, bool)) (Config, error) {
 		min, max      int
 		dst           *int
 	}{
+		{"EMBEDDING_CONTEXT_SIZE", "1024", 2, 8192, &c.EmbeddingContextSize},
+		{"RETRIEVAL_TOP_K", "5", 1, math.MaxInt32, &c.RetrievalTopK},
 		{"MODEL_CONTEXT_SIZE", "12288", 2, 32768, &c.ModelContextSize},
 		{"MODEL_MAX_OUTPUT_TOKENS", "384", 1, 32767, &c.ModelMaxOutputTokens},
 		{"MODEL_THREADS", "2", 1, 1024, &c.ModelThreads},

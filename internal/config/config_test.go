@@ -5,6 +5,7 @@ import "testing"
 func TestLoad(t *testing.T) {
 	defaults := Config{ServerHost: "127.0.0.1", ServerPort: 8080, RetrievalMode: "full", KnowledgeDir: "./knowledge",
 		YZMALib: "./lib", GenerationModelPath: "./models/LFM2.5-1.2B-Instruct-Q4_K_M.gguf",
+		EmbeddingModelPath: "./models/embeddinggemma-2-Q8_0.gguf", KnowledgeIndexPath: "./data/knowledge-index.json", EmbeddingContextSize: 1024, RetrievalTopK: 5,
 		ModelContextSize: 12288, ModelMaxOutputTokens: 384, ModelThreads: 2, ModelTopK: 50,
 		RequestTimeoutSeconds: 180, ModelTemperature: float64(float32(0.1)), ModelRepeatPenalty: float64(float32(1.05)), ModelSeed: 42}
 	override := defaults
@@ -17,6 +18,9 @@ func TestLoad(t *testing.T) {
 		{"defaults", nil, defaults},
 		{"overrides", map[string]string{"SERVER_HOST": "::1", "SERVER_PORT": "65535", "KNOWLEDGE_DIR": "/reviewed", "MODEL_THREADS": "4"}, override},
 		{"empty library path", map[string]string{"YZMA_LIB": ""}, Config{}},
+		{"zero embedding context", map[string]string{"EMBEDDING_CONTEXT_SIZE": "0"}, Config{}},
+		{"embedding beyond model limit", map[string]string{"EMBEDDING_CONTEXT_SIZE": "8193"}, Config{}},
+		{"no retrieval slots", map[string]string{"RETRIEVAL_TOP_K": "0"}, Config{}},
 		{"non-CPU runtime", map[string]string{"MODEL_GPU_LAYERS": "1"}, Config{}},
 		{"unbounded request", map[string]string{"REQUEST_TIMEOUT_SECONDS": "0"}, Config{}},
 		{"no prompt space", map[string]string{"MODEL_CONTEXT_SIZE": "384"}, Config{}},
