@@ -1,0 +1,12 @@
+{
+  "issues": [
+    {
+      "id": "fixture-gap",
+      "type": "gap",
+      "evidence_ids": ["fixture-inventory"],
+      "topic": "number of cards in the synthetic fixture",
+      "policy": "do_not_infer_missing_value",
+      "note": "Test fixture only: the inventory does not specify a count."
+    }
+  ]
+}

@@ -11,6 +11,7 @@ type Config struct {
 	ServerHost    string
 	ServerPort    int
 	RetrievalMode string
+	KnowledgeDir  string
 }
 
 func Load() (Config, error) {
@@ -36,5 +37,9 @@ func load(lookup func(string) (string, bool)) (Config, error) {
 	if mode != "full" {
 		return Config{}, fmt.Errorf("RETRIEVAL_MODE must be full; semantic retrieval is not implemented")
 	}
-	return Config{ServerHost: host, ServerPort: port, RetrievalMode: mode}, nil
+	dir := setting("KNOWLEDGE_DIR", "./knowledge")
+	if strings.TrimSpace(dir) == "" {
+		return Config{}, fmt.Errorf("KNOWLEDGE_DIR must not be blank")
+	}
+	return Config{ServerHost: host, ServerPort: port, RetrievalMode: mode, KnowledgeDir: dir}, nil
 }
